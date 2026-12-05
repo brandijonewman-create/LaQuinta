@@ -123,8 +123,8 @@ export default function QuizFlow() {
         </h2>
         <p className="text-foreground/70 mt-3 leading-relaxed">
           Optional. Drop your name and email and we&rsquo;ll keep your top-three matches on file
-          so you can revisit them. We do not sell or share your information. No automated
-          marketing emails, we&rsquo;ll follow up directly.
+          so you can revisit them. Your details go to this site&rsquo;s Collaborators as our
+          <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
         </p>
 
         <div className="mt-8 space-y-4">

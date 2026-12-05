@@ -31,7 +31,7 @@ export default function ContextualContactForm({
     headline || `Interested in ${subject}?`;
   const derivedIntro =
     intro ||
-    `Send us a note. We'll reply within one business day with information tailored to your interest in ${subject}. Your note is private, no automated marketing emails and no third-party lists.`;
+    `Send us a note. We'll reply within one business day with information tailored to your interest in ${subject}. Your note may go to the Collaborator featured on this page, as our Privacy Policy explains.`;
 
   const onChange = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 

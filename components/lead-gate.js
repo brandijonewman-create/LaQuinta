@@ -78,7 +78,7 @@ export default function LeadGate({ assetSlug, assetTitle, downloadUrl, children 
         Continue to {assetTitle}.
       </h2>
       <p className="text-sm text-foreground/70 leading-relaxed mb-6">
-        Please share your name, email, and phone number to continue{downloadUrl ? '. The PDF downloads as soon as you submit' : ''}. Your details are used only for this request, no automated marketing emails, no third-party lists.
+        Please share your name, email, and phone number to continue{downloadUrl ? '. The PDF downloads as soon as you submit' : ''}. Your details go to this site's Collaborators as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
       </p>
 
       <form onSubmit={onSubmit} className="space-y-4">
@@ -110,7 +110,7 @@ export default function LeadGate({ assetSlug, assetTitle, downloadUrl, children 
         </Button>
 
         <p className="text-[10px] uppercase tracking-[0.18em] text-foreground/45 text-center pt-2">
-          Your details are used only to unlock this guide. We do not sell or share your information.
+          Your details go to this site's Collaborators. See our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a>.
         </p>
       </form>
     </div>

@@ -124,32 +124,19 @@ export default function MarketReportZipPage({ params }) {
               <div>
                 <h2 className="font-serif text-3xl text-palm mb-4">What this quarter looked like</h2>
                 <p className="text-foreground/80 leading-relaxed">
-                  Q3 2026 played out as expected for La Quinta, the summer-soft pattern that the 92253 ZIP runs through every year. Triple-digit heat clears the snowbird population, foot traffic at private clubs drops, and the higher end of the market goes effectively dormant from late June through mid-September. The transactions that did close were primarily primary-residence buyers and a handful of opportunistic second-home deals where sellers were motivated.
-                </p>
-                <p className="text-foreground/80 leading-relaxed mt-4">
-                  The most active segment was the $700K–$1.4M band, historic La Quinta Country Club, Trilogy at La Quinta, and Duna La Quinta. Days on market lengthened modestly versus Q2; price reductions were more common than in spring but remained moderate (typically 3–5%, not the 10%+ corrections seen in the broader Coachella Valley in 2020–2022).
+                  Q3 is the off season in La Quinta&rsquo;s golf communities. Most of them are second-home markets, so buyer activity and new listings follow the winter season, and summer quarters are usually the quietest of the year. That is why this report compares year over year rather than quarter over quarter.
                 </p>
               </div>
 
               <div>
-                <h2 className="font-serif text-3xl text-palm mb-4">By club</h2>
-                <ul className="space-y-3 text-foreground/80">
-                  <li><strong className="text-palm">PGA West:</strong> Widest range, broadest activity. Condo segment most active. Stadium and Norman-course homes held value best.</li>
-                  <li><strong className="text-palm">La Quinta Country Club:</strong> Steady volume. The historic-club discount versus newer construction continues to attract heritage buyers.</li>
-                  <li><strong className="text-palm">Andalusia, The Hideaway, Tradition:</strong> Slow summer typical of the upper-mid market. Listings carried into Q4.</li>
-                  <li><strong className="text-palm">The Madison Club, The Quarry:</strong> Effectively dormant, typical pattern.</li>
-                </ul>
-              </div>
-
-              <div>
-                <h2 className="font-serif text-3xl text-palm mb-4">What we expect in Q4</h2>
+                <h2 className="font-serif text-3xl text-palm mb-4">What to watch in Q4</h2>
                 <p className="text-foreground/80 leading-relaxed">
-                  The Q4 ramp typically begins in mid-to-late October as snowbirds return. Inventory tends to firm, days on market shorten, and the upper-mid market reactivates first. Watch the $1.5M–$3M range at PGA West, Andalusia, and Mountain View, those are typically the early indicators of how the high season will price.
+                  Activity in La Quinta&rsquo;s golf communities usually builds as seasonal residents return in the fall. Compare Q4 with Q4 of last year, not with Q3, and ask a California-licensed realtor for current comparables in the community you are considering.
                 </p>
               </div>
 
               <p className="text-foreground/55 italic text-sm pt-4 border-t border-border">
-                Ranges are built from CARETS/CRMLS data. Confirm specifics with a licensed agent before transacting.
+                Ranges are estimates for general information, not an appraisal. Verify with a licensed California real estate professional before you buy or sell.
               </p>
             </div>
           </LeadGate>
