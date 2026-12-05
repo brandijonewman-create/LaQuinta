@@ -39,7 +39,7 @@ const faqs = [
   },
   {
     q: 'Are paid placements labeled?',
-    a: 'Yes. Articles about a paying Collaborator carry the "Sponsored" label.',
+    a: 'Yes. Every page carries this footer line: "Some businesses featured on this site are Collaborators who support it." Links to a Collaborator\'s website are marked as paid links.',
   },
   {
     q: 'What happens after I pay?',

@@ -58,9 +58,9 @@ function build() {
     `${site.name} is a lifestyle guide to La Quinta, California ` +
       `(${market.county}). It covers the private golf communities, the ` +
       `architects who built them, and the desert life around them. The ` +
-      `site is owned and operated by ${owner.name}. Listings, private ` +
-      `showings, and buyer representation are reserved for one ` +
-      `California-licensed realtor partner, selected by invitation.`
+      `site is owned and operated by ${owner.name}. Buying and selling ` +
+      `inquiries go to one California-licensed realtor, the site's ` +
+      `Real Estate Collaborator.`
   );
   out.push('');
 
@@ -140,7 +140,7 @@ function build() {
   // ---- Exclusive Market Partner slot ------------------------------------
   out.push('## Exclusive Market Partner slot');
   out.push('');
-  out.push(line('/#become-our-partner', 'La Quinta Exclusive Market Partner, by invitation', 'The Exclusive Market Partner slot for La Quinta is filled by invitation. One California-licensed realtor per city site. The invited partner provides their active listings for on-site home search and, where possible, introductions to home builders and other tier-one operators. Every buyer inquiry on this site routes to the signed partner.'));
+  out.push(line('/#become-our-partner', 'La Quinta Real Estate Collaborator', 'One California-licensed realtor per site, exclusive. The Real Estate Collaborator receives every buying and selling inquiry from the site, the weekly subscriber list and one article a month. Founding rate $39 a month or $300 a year.'));
   out.push('');
 
   // ---- Legal --------------------------------------------------------------

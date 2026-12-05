@@ -5,7 +5,7 @@ import Disclaimer from '@/components/shared/disclaimer';
 
 export const metadata = {
   title: 'La Quinta Home Valuation',
-  description: 'Request an honest range valuation for a La Quinta golf home. Delivered by a California-licensed partner agent. No automated AVM.',
+  description: 'Request an honest range valuation for a La Quinta golf home. Delivered by a California-licensed realtor. No automated AVM.',
   alternates: { canonical: '/home-valuation' },
 };
 
@@ -15,7 +15,7 @@ export default function ValuationPage() {
       <PageHero
         eyebrow="Home Valuation"
         title="Honest range valuation for your La Quinta home."
-        subtitle="A no-cost range opinion delivered by a partner California-licensed agent. No automated AVM gimmicks."
+        subtitle="A no-cost range opinion delivered by a California-licensed realtor. No automated AVM gimmicks."
       />
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Home Valuation' }]} />

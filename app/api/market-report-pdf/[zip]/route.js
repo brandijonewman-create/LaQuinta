@@ -34,7 +34,7 @@ const REPORT_DATA = {
     outlook:
       'The Q4 ramp typically begins in mid-to-late October as snowbirds return. Inventory tends to firm, days on market shorten, and the upper-mid market reactivates first. Watch the $1.5M–$3M range at PGA West, Andalusia, and Mountain View, those are typically the early indicators of how the high season will price.',
     disclaimer:
-      'Ranges are sourced from CARETS/CRMLS via our partner California-licensed realtor. Confirm specifics with a licensed agent before transacting. Not an appraisal.',
+      'Ranges are built from CARETS/CRMLS data. Confirm specifics with a licensed agent before transacting. Not an appraisal.',
   },
 };
 

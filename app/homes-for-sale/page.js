@@ -28,7 +28,7 @@ export default function HomesForSaleIndex() {
       <PageHero
         eyebrow="Homes for Sale"
         title="Where to find current La Quinta listings."
-        subtitle="This site is a lifestyle guide to La Quinta’s golf communities. Current listings, private showings, and buyer representation are handled by a licensed California real-estate professional. Tell us what you’re looking for and we’ll put you in touch with our partner agent."
+        subtitle="This site is a lifestyle guide to La Quinta’s golf communities. Current listings, private showings, and buyer representation are handled by a licensed California real-estate professional. Tell us what you’re looking for and we’ll put you in touch with a California-licensed realtor."
       />
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Homes for Sale' }]} />

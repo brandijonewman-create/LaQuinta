@@ -106,20 +106,20 @@ export function FeaturedRealtorSlot() {
                 href="#partner-inquiry"
                 className="inline-flex items-center gap-2 bg-gold text-palm font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-gold/90 transition-colors"
               >
-                Request the brief <ArrowUpRight size={15} />
+                Claim the Realtor spot <ArrowUpRight size={15} />
               </a>
               <Link
-                href="/about"
+                href="/collaborators"
                 className="inline-flex items-center gap-2 border border-gold/60 text-gold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-gold/15 transition-colors"
               >
-                About the Network <ArrowUpRight size={15} />
+                See the Collaborator offer <ArrowUpRight size={15} />
               </Link>
             </div>
           </div>
 
           {/* Meta / positioning side */}
           <div className="border-l border-gold/25 lg:pl-12">
-            <div className="text-[11px] uppercase tracking-[0.28em] text-gold/90 mb-4">The Slot</div>
+            <div className="text-[11px] uppercase tracking-[0.28em] text-gold/90 mb-4">The Realtor Spot</div>
             <dl className="space-y-5">
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">Market</dt>
@@ -138,33 +138,33 @@ export function FeaturedRealtorSlot() {
                 <dd className="text-sm text-sand-50 mt-1">
                   <span className="inline-flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-                    Open, by invitation
+                    One spot. Open now
                   </span>
                 </dd>
               </div>
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">Terms</dt>
                 <dd className="mt-1">
-                  <span className="font-serif text-xl text-sand-50 block">Exclusive strategic partnership</span>
-                  <span className="text-xs text-sand-50/65 block mt-0.5">Shared in a private conversation with the invited partner.</span>
+                  <span className="font-serif text-xl text-sand-50 block">$39 a month or $300 a year</span>
+                  <span className="text-xs text-sand-50/65 block mt-0.5">Founding rate, locked for life while you stay. Cancel anytime.</span>
                 </dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">What the partner provides</dt>
+                <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">How it works</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Their active listings, every photo and all the detail, for the on-site home search, plus, where the opportunity arises, warm introductions to home builders, developers, and other tier-one operators who fit the same buyer profile.
+                  Apply, we confirm the one spot by hand, then we email the checkout link. Our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
                 </dd>
               </div>
               <div>
-                <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">What the partner receives</dt>
+                <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">What you receive</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Every buyer inquiry from the site, a featured presence across the guide, and their active listings surfaced on the homepage, on community pages, and inside the editorial articles.
+                  Every buying and selling inquiry from the site, the subscriber list every week, one article a month about your practice, and a place as the local expert in our editorial articles.
                 </dd>
               </div>
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">Requirements</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Active California DRE license, La Quinta market fluency, active listings we can feature, and a brokerage relationship that supports independent lead sourcing.
+                  Active California DRE license, La Quinta market experience, and your own IDX search on your website.
                 </dd>
               </div>
             </dl>

@@ -14,7 +14,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="A lifestyle guide to La Quinta."
-        subtitle={`${site.name} covers La Quinta’s private golf communities, the architects who built them, and the desert life around them. Listings and buyer representation are reserved for one California-licensed realtor partner, selected by invitation.`}
+        subtitle={`${site.name} covers La Quinta’s private golf communities, the architects who built them, and the desert life around them. Buying and selling inquiries go to one California-licensed realtor, our Real Estate Collaborator.`}
       />
 
       <section className="container py-16 lg:py-24">
@@ -27,7 +27,7 @@ export default function AboutPage() {
               {site.name} is owned and operated by <strong className="text-palm">{owner.fullName}</strong>. The site is part of the Golf Lifestyle Network, a group of single-city publications, each written for the buyer who wants a clear picture of the communities before a showing is arranged.
             </p>
             <p>
-              We publish lifestyle context: architecture, membership, and daily character. Listings, tours, and representation are reserved for one invited local realtor partner in each market.
+              We publish lifestyle context: architecture, membership, and daily character. Each site has one Real Estate Collaborator, a licensed local realtor who receives every buying and selling inquiry from the site.
             </p>
 
             <h2 className="font-serif text-3xl text-palm pt-6">Meet the owner and creator</h2>
