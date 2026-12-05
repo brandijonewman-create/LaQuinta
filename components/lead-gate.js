@@ -41,10 +41,12 @@ export default function LeadGate({ assetSlug, assetTitle, downloadUrl, children 
       if (!res.ok || !data?.ok) throw new Error(data?.error || 'Submission failed.');
       setUnlocked(true);
       setStatus('success');
-      // Auto-trigger download if available
-      if (downloadUrl) {
+      // Auto-trigger download if available. The server returns the gated
+      // file URL (tied to this lead); the page never links the file directly.
+      const fileUrl = data.downloadUrl || '';
+      if (downloadUrl && fileUrl) {
         const a = document.createElement('a');
-        a.href = downloadUrl;
+        a.href = fileUrl;
         a.download = '';
         a.target = '_blank';
         document.body.appendChild(a);
@@ -76,7 +78,7 @@ export default function LeadGate({ assetSlug, assetTitle, downloadUrl, children 
         Continue to {assetTitle}.
       </h2>
       <p className="text-sm text-foreground/70 leading-relaxed mb-6">
-        Please share your name, email, and phone number to continue{downloadUrl ? '. We will email you a PDF copy of the document' : ''}. Your details are used only for this request, no automated marketing emails, no third-party lists.
+        Please share your name, email, and phone number to continue{downloadUrl ? '. The PDF downloads as soon as you submit' : ''}. Your details are used only for this request, no automated marketing emails, no third-party lists.
       </p>
 
       <form onSubmit={onSubmit} className="space-y-4">

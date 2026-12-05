@@ -9,6 +9,11 @@ const nextConfig = {
   experimental: {
     // Remove if not using Server Components
     serverComponentsExternalPackages: ['mongodb'],
+    // Gated PDFs live outside /public and ship only with the API function
+    // that checks the lead before serving them.
+    outputFileTracingIncludes: {
+      '/api/[[...path]]': ['./private/downloads/**/*'],
+    },
   },
   webpack(config, { dev }) {
     if (dev) {
@@ -54,16 +59,17 @@ const nextConfig = {
         destination: 'https://laquintagolflifestyle.com/:path*',
         statusCode: 301,
       },
-    ];
-  },
-  async rewrites() {
-    return [
-      // The public "market-report" PDF URL is a stable, Google-crawlable
-      // pathname; internally we generate it on demand via a Node API
-      // route so no static file is required in /public/downloads.
+      // Every download sits behind a lead form: old direct PDF links go to
+      // the matching form page.
       {
         source: '/downloads/la-quinta-market-report-:zip-q3-2026.pdf',
-        destination: '/api/market-report-pdf/:zip',
+        destination: '/market-reports/:zip',
+        permanent: true,
+      },
+      {
+        source: '/downloads/community-guide-:slug.pdf',
+        destination: '/downloads/community-guide-:slug',
+        permanent: true,
       },
     ];
   },

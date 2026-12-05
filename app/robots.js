@@ -5,9 +5,8 @@ export default function robots() {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/downloads/la-quinta-market-report-'],
-        // Only the lead-gated community-guide PDFs are blocked; quarterly
-        // market-report PDFs are allowed so Google can index them.
+        allow: ['/'],
+        // Every PDF sits behind a lead form and is served only from /api/.
         disallow: ['/downloads/community-guide-', '/api/'],
       },
     ],

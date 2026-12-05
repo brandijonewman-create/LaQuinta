@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
+import { readFile } from 'fs/promises';
+import pathLib from 'path';
 import { quizCollection, valuationCollection, leadCollection } from '@/lib/mongodb';
 import { scoreQuiz } from '@/lib/quiz-matcher';
 import { getMagnet } from '@/lib/lead-magnets';
@@ -9,6 +11,15 @@ import { rateLimit, maybePrune } from '@/lib/rate-limit';
 const PASSPHRASE = process.env.LEADS_ACCESS_KEY || process.env.LEAD_RETRIEVAL_PASSPHRASE || '';
 const CSV_KEY = process.env.LEADS_ACCESS_KEY || '';
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || '';
+
+// Gated downloads: PDFs live in /private/downloads (never public) and are
+// served only to a visitor holding the id of a lead saved for that file in
+// the last 30 days (long enough for the emailed re-download link).
+const DOWNLOAD_DIR = pathLib.join(process.cwd(), 'private', 'downloads');
+const DOWNLOAD_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+function gatedDownloadUrl(slug, leadId) {
+  return `/api/files/${encodeURIComponent(slug)}?lead=${encodeURIComponent(leadId)}`;
+}
 
 const json = (body, init = {}) => NextResponse.json(body, init);
 const err  = (msg, status = 400) => json({ ok: false, error: msg }, { status });
@@ -74,6 +85,11 @@ async function handleLeadsGate(request) {
   };
   try { await (await leadCollection()).insertOne(doc); } catch { return err('Database error.', 500); }
 
+  // Market report PDFs are generated per ZIP and served only with this lead id.
+  const report = /^market-report:(\d{5})-q3-2026$/.exec(assetSlug);
+  if (report) {
+    return json({ ok: true, id: doc.id, downloadUrl: `/api/market-report-pdf/${report[1]}?lead=${encodeURIComponent(doc.id)}` });
+  }
   return json({ ok: true, id: doc.id });
 }
 
@@ -288,7 +304,7 @@ async function handleLeadsMagnet(request) {
   };
   try { await (await leadCollection()).insertOne(submission); } catch { return err('Database error.', 500); }
 
-  const downloadUrl = magnet.file;
+  const downloadUrl = gatedDownloadUrl(slug, submission.id);
 
   // Fire-and-forget email sends; do not block response.
   Promise.allSettled([
@@ -406,12 +422,40 @@ async function handleLeadsExportCsv(request) {
   } catch { return new Response('Database error', { status: 500 }); }
 }
 
+// ---- GET /api/files/<slug>?lead=<id>, gated lead magnet PDF ----
+async function handleGatedFile(request, slug) {
+  const magnet = getMagnet(slug);
+  const back = new URL(magnet ? `/downloads/${slug}` : '/downloads', request.url);
+  if (!magnet) return NextResponse.redirect(back, 302);
+  const leadId = cleanString(new URL(request.url).searchParams.get('lead'), 100);
+  if (!leadId) return NextResponse.redirect(back, 302);
+  const since = new Date(Date.now() - DOWNLOAD_WINDOW_MS).toISOString();
+  let lead = null;
+  try {
+    lead = await (await leadCollection()).findOne({ id: leadId, type: 'quiz-magnet', slug, createdAt: { $gte: since } });
+  } catch { return new Response('Database error', { status: 500 }); }
+  if (!lead) return NextResponse.redirect(back, 302);
+  let file;
+  try { file = await readFile(pathLib.join(DOWNLOAD_DIR, pathLib.basename(magnet.file))); }
+  catch { return new Response('File not found', { status: 404 }); }
+  return new Response(file, {
+    status: 200,
+    headers: {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `attachment; filename="${pathLib.basename(magnet.file)}"`,
+      'Cache-Control': 'private, no-store',
+      'X-Robots-Tag': 'noindex, nofollow',
+    },
+  });
+}
+
 // ---- Router ----
 export async function GET(request, { params }) {
   const path = (params?.path || []).join('/');
   if (path === '')                  return json({ ok: true, service: 'La Quinta Golf Lifestyle API', endpoints: ['POST /api/contact','POST /api/quiz/score','POST /api/quiz','POST /api/valuation','POST /api/leads','POST /api/leads/magnet','POST /api/leads/gate','POST /api/collaborate','GET /api/leads?key=...','GET /api/leads/export.csv?key=...'] });
   if (path === 'leads')             return handleLeadRetrieval(request);
   if (path === 'leads/export.csv')  return handleLeadsExportCsv(request);
+  if (path.startsWith('files/'))    return handleGatedFile(request, path.slice('files/'.length));
   return err('Not found.', 404);
 }
 export async function POST(request, { params }) {
