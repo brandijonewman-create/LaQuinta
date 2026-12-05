@@ -20,12 +20,12 @@ export const metadata = {
 };
 
 const collaboratorFeatures = [
-  'One business per category on the site, exclusive',
-  'Every sign-up for your category, sent to you instantly',
-  'Our subscriber list, every week',
+  'Your category, exclusively yours on this site',
+  "Every lead from your category's guide, sent to you the moment it arrives",
+  'Our full subscriber list, emailed to you weekly',
   'One article a month about your business, written by our team',
-  'A contributor to our editorial articles, quoted as the local expert',
-  'Founding rate locked for life while you stay a Collaborator',
+  'Featured as the local expert in our editorial articles',
+  'Your founding rate stays locked as long as you stay a Collaborator',
 ];
 
 const faqs = [
@@ -105,7 +105,7 @@ export default function CollaboratorsPage() {
           </div>
 
           <div className="border-2 border-gold bg-sand-50 p-8 flex flex-col">
-            <div className="editorial-eyebrow">Collaborator</div>
+            <div className="editorial-eyebrow">Founding Collaborator</div>
             <div className="font-serif text-4xl text-palm mt-4">
               $39<span className="text-lg text-foreground/60"> a month</span>
             </div>
@@ -123,13 +123,13 @@ export default function CollaboratorsPage() {
                 href={STRIPE_MONTHLY}
                 className="inline-flex justify-center px-6 py-3 bg-palm text-sand-50 text-sm font-semibold uppercase tracking-[0.14em] hover:bg-palm/90"
               >
-                Start monthly
+                Claim your category
               </a>
               <a
                 href={STRIPE_ANNUAL}
                 className="inline-flex justify-center px-6 py-3 border border-palm text-palm text-sm uppercase tracking-[0.14em] hover:bg-palm hover:text-sand-50"
               >
-                Pay yearly, save $168
+                Claim yearly, save $168
               </a>
             </div>
           </div>
