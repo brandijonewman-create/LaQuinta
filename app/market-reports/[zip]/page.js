@@ -102,7 +102,7 @@ export default function MarketReportZipPage({ params }) {
           <LeadGate
             assetSlug={`market-report:${params.zip}-q3-2026`}
             assetTitle={`the Q3 2026 La Quinta ${params.zip} Market Report`}
-            downloadUrl={`/downloads/la-quinta-market-report-${params.zip}-q3-2026.pdf`}
+            downloadUrl="gated"
           >
             <div className="space-y-8">
               <Disclaimer />

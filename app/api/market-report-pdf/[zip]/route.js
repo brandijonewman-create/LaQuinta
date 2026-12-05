@@ -1,6 +1,8 @@
-// Dynamic market-report PDF generator. Requests to
-// /downloads/la-quinta-market-report-:zip-q3-2026.pdf are rewritten (see
-// next.config.js) to /api/market-report-pdf/:zip and served here.
+// Dynamic market-report PDF generator, behind the lead form. The report page
+// (/market-reports/:zip) posts to /api/leads/gate, which returns
+// /api/market-report-pdf/:zip?lead=<id>. The PDF is served only for a lead
+// saved for this report in the last 30 days; anything else goes back to the
+// report page and its form. Old /downloads/...pdf links redirect there too.
 //
 // The PDF is generated on demand from the same summary data that appears
 // on /market-reports/:zip. No fabricated numbers, ranges only. This
@@ -9,6 +11,9 @@
 
 import PDFDocument from 'pdfkit';
 import { MARKET_REPORT_COPY } from '@/lib/content/thin-page-copy';
+import { leadCollection } from '@/lib/mongodb';
+
+const DOWNLOAD_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -151,12 +156,27 @@ function buildPdf(zip, data, copy) {
   });
 }
 
-export async function GET(_request, { params }) {
+export async function GET(request, { params }) {
   const zip = params?.zip;
   const data = REPORT_DATA[zip];
   const copy = MARKET_REPORT_COPY[zip];
   if (!data) {
     return new Response('Market report not found', { status: 404 });
+  }
+  const back = Response.redirect(new URL(`/market-reports/${zip}`, request.url), 302);
+  const leadId = (new URL(request.url).searchParams.get('lead') || '').trim().slice(0, 100);
+  if (!leadId) return back;
+  try {
+    const since = new Date(Date.now() - DOWNLOAD_WINDOW_MS).toISOString();
+    const lead = await (await leadCollection()).findOne({
+      id: leadId,
+      type: 'gated-asset',
+      'payload.assetSlug': `market-report:${zip}-q3-2026`,
+      createdAt: { $gte: since },
+    });
+    if (!lead) return back;
+  } catch {
+    return new Response('Database error', { status: 500 });
   }
   try {
     const pdf = await buildPdf(zip, data, copy);
@@ -164,8 +184,9 @@ export async function GET(_request, { params }) {
       status: 200,
       headers: {
         'Content-Type': 'application/pdf',
-        'Content-Disposition': `inline; filename="la-quinta-market-report-${zip}-q3-2026.pdf"`,
-        'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+        'Content-Disposition': `attachment; filename="la-quinta-market-report-${zip}-q3-2026.pdf"`,
+        'Cache-Control': 'private, no-store',
+        'X-Robots-Tag': 'noindex, nofollow',
       },
     });
   } catch (err) {
