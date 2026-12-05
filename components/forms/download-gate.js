@@ -82,7 +82,7 @@ export default function DownloadGate({ slug, label, community, requirePhone }) {
           {submitting ? 'Sending…' : 'Send me the guide'}
         </Button>
         <p className="text-[11px] text-foreground/55 leading-relaxed">
-          No automated marketing emails. We&rsquo;ll follow up directly. We do not sell or share your information.
+          Your details go to this site&rsquo;s Collaborators as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
         </p>
       </div>
     </form>

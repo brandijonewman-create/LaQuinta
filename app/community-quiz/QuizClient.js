@@ -390,9 +390,8 @@ export default function QuizClient() {
         </h2>
         <p className="text-foreground/75 mt-4 leading-relaxed">
           Your answers are complete. Tell us who to reach and we&rsquo;ll reveal your
-          matched La Quinta community, plus two runners-up, and route
-          you personally to a licensed California professional. No automated marketing
-          emails and we do not sell or share your details.
+          matched La Quinta community, plus two runners-up. Your details go to this
+          site&rsquo;s Collaborators, our Real Estate Collaborator included, as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
         </p>
 
         <form onSubmit={submitGate} className="mt-8 border border-border bg-sand-50 p-6 lg:p-8 space-y-5">
@@ -499,9 +498,8 @@ export default function QuizClient() {
           </div>
 
           <p className="text-[11px] text-foreground/55 leading-relaxed pt-2">
-            Your details are used to introduce you to a licensed California professional
-            and to send the match. No automated marketing emails. We do not sell or share
-            your information.
+            Your details are used to send the match and go to this site&rsquo;s Collaborators,
+            our Real Estate Collaborator included, as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
           </p>
         </form>
       </div>
@@ -650,7 +648,7 @@ export default function QuizClient() {
             </Button>
           </div>
           <p className="text-[11px] text-foreground/55 mt-4 leading-relaxed">
-            No automated marketing emails. We&rsquo;ll follow up directly. We do not sell or share your information.
+            Your details go to this site&rsquo;s Collaborators as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
           </p>
         </form>
       </div>
