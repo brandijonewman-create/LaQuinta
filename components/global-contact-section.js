@@ -6,7 +6,7 @@ import { communities, architects } from '@/lib/site-config';
 
 // Pages that already contain their own primary form or would be inappropriate
 // hosts for a contact form (legal pages, admin, downloads, API, etc.).
-// The homepage ('/') carries the realtor partner-inquiry form as its single
+// The homepage ('/') carries the Real Estate Collaborator inquiry form as its single
 // form, so the global buyer form is suppressed there.
 const EXCLUDED_PATHS = [
   '/',

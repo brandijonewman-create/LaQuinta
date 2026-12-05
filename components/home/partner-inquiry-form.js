@@ -3,7 +3,7 @@ import { partnerRecruitment } from '@/lib/exclusive-partner';
 
 // Homepage-only partner-inquiry section. The invitation pitch above links
 // to #partner-inquiry, and this section anchors a SINGLE realtor
-// "introduce yourself" form (the slot is by invitation but we accept
+// "claim the realtor spot" form (one Real Estate Collaborator per site; we accept
 // self-introductions for consideration).
 //
 // Submissions POST to /api/contact with the partner subject so leads are

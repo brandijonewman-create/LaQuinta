@@ -149,7 +149,7 @@ export default function MarketReportZipPage({ params }) {
               </div>
 
               <p className="text-foreground/55 italic text-sm pt-4 border-t border-border">
-                Ranges are sourced from CARETS/CRMLS via our partner California-licensed realtor. Confirm specifics with a licensed agent before transacting.
+                Ranges are built from CARETS/CRMLS data. Confirm specifics with a licensed agent before transacting.
               </p>
             </div>
           </LeadGate>
