@@ -8,8 +8,11 @@ import { site } from '@/lib/site-config';
 // Free Listing $0. Founding Collaborator $39 a month or $300 a year, one per
 // category, paid through Stripe payment links (market la-quinta, tier collaborator).
 // The realtor is the Real Estate Collaborator at the same price, one per domain.
-const STRIPE_MONTHLY = 'https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J';
-const STRIPE_ANNUAL = 'https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K';
+// Claims go to /collaborators/apply first: we confirm the category is open by
+// hand, then email the Stripe checkout link (Brandi Jo, Dec 5, 2026).
+// Stripe links: monthly https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J, annual https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K
+const STRIPE_MONTHLY = '/collaborators/apply?plan=monthly';
+const STRIPE_ANNUAL = '/collaborators/apply?plan=annual';
 
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
