@@ -48,6 +48,10 @@ const faqs = [
     q: 'What happens after I pay?',
     a: 'We email you within one business day to collect your logo, photos and business details, then publish your listing and schedule your first article.',
   },
+  {
+    q: 'Do you take referral fees or sell ads?',
+    a: 'No. We take no referral fees and run no ads. The site is supported by Collaborators, local businesses that pay a flat monthly fee and add their local expertise to our content.',
+  },
 ];
 
 const faqJsonLd = {
