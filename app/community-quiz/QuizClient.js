@@ -175,6 +175,7 @@ export default function QuizClient() {
       setName(`${gateFirst} ${gateLast}`.trim());
       setEmail(gateEmail);
       if (gatePhone) setPhone(gatePhone);
+      trackEvent('generate_lead', { lead_type: 'community_quiz' });
       trackEvent('quiz_complete', { top_match: data.top?.slug, score: data.top?.score });
     } catch (err) {
       setGateError(err.message || 'Please try again.');
@@ -235,6 +236,7 @@ export default function QuizClient() {
         const data = await r.json();
         if (!data.ok) throw new Error(data.error || 'Submission failed');
         setDownloadUrl('');
+        trackEvent('generate_lead', { lead_type: 'quiz_intro_request' });
         trackEvent('quiz_intro_request', { community: match.top.name });
         setStage('done');
         return;
@@ -257,6 +259,7 @@ export default function QuizClient() {
       const data = await r.json();
       if (!data.ok) throw new Error(data.error || 'Submission failed');
       setDownloadUrl(data.downloadUrl);
+      trackEvent('generate_lead', { lead_type: 'guide_download', magnet_slug: slug });
       trackEvent('lead_capture', { magnet: slug, community: match.top.name });
       // Auto-download
       try {

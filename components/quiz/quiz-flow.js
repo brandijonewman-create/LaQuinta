@@ -52,6 +52,7 @@ export default function QuizFlow() {
       const data = await r.json();
       if (!data.ok) throw new Error(data.error || 'Submission failed.');
       setResults(data.results);
+      if (saveContact) trackEvent('generate_lead', { lead_type: 'community_quiz' });
       trackEvent('quiz_complete', {
         top_match: data.results?.[0]?.slug || 'unknown',
         contacted: saveContact ? 'yes' : 'no',

@@ -56,6 +56,7 @@ export default function ContextualContactForm({
       if (!res.ok || !data.ok) {
         throw new Error(data.error || 'Something went wrong. Please try again.');
       }
+      if (typeof window !== 'undefined' && typeof window.gtag === 'function') { try { window.gtag('event', 'generate_lead', { lead_type: 'contact' }); } catch (_) {} }
       setStatus('ok');
       setForm({ name: '', email: '', phone: '', message: '' });
     } catch (err) {

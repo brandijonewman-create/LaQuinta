@@ -39,6 +39,7 @@ export default function LeadGate({ assetSlug, assetTitle, downloadUrl, children 
       });
       const data = await res.json();
       if (!res.ok || !data?.ok) throw new Error(data?.error || 'Submission failed.');
+      if (typeof window !== 'undefined' && typeof window.gtag === 'function') { try { window.gtag('event', 'generate_lead', { lead_type: 'market_report', asset_slug: assetSlug }); } catch (_) {} }
       setUnlocked(true);
       setStatus('success');
       // Auto-trigger download if available. The server returns the gated

@@ -35,6 +35,7 @@ export default function ClaimCategoryForm({ siteName = '', categories = [], init
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.ok) throw new Error(json.error || 'Something went wrong. Please try again.');
+      if (typeof window !== 'undefined' && typeof window.gtag === 'function') { try { window.gtag('event', 'collaborator_claim', { category: form.category, plan: form.plan || '' }); } catch (_) {} }
       setState({ sending: false, done: true, error: '' });
     } catch (err) {
       setState({ sending: false, done: false, error: err.message });

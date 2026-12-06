@@ -29,6 +29,7 @@ export default function DownloadGate({ slug, label, community, requirePhone }) {
       const data = await r.json();
       if (!data.ok) throw new Error(data.error || 'Submission failed');
       setDownloadUrl(data.downloadUrl);
+      trackEvent('generate_lead', { lead_type: 'guide_download', magnet_slug: slug });
       trackEvent('lead_capture', { magnet: slug, community });
       try {
         const a = document.createElement('a');

@@ -23,6 +23,7 @@ export default function LeadMagnetForm({ magnetSlug, magnetLabel }) {
       });
       const data = await r.json();
       if (!data.ok) throw new Error(data.error || 'Submission failed.');
+      trackEvent('generate_lead', { lead_type: 'guide_download', magnet_slug: magnetSlug });
       trackEvent('lead_capture', { magnet: magnetSlug });
       setDone(true);
     } catch (err) {

@@ -28,6 +28,7 @@ export default function ValuationForm() {
       });
       const data = await r.json();
       if (!data.ok) throw new Error(data.error || 'Submission failed.');
+      trackEvent('generate_lead', { lead_type: 'home_valuation' });
       trackEvent('valuation_request', { community: form.community || 'unknown' });
       setDone(true);
     } catch (err) {
