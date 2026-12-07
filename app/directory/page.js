@@ -120,7 +120,7 @@ export default function DirectoryPage() {
         <div className="mt-16 bg-sand-50 border border-border p-8">
           <h2 className="font-serif text-2xl text-palm">About these listings</h2>
           <p className="mt-4 text-foreground/75 leading-relaxed">
-            Free listings come from each business&rsquo;s own public Google Business Profile, checked {updatedLabel()}: located in La Quinta and listed in the category shown, or offering that work in its Google profile. A listing here is not an endorsement. Verify licenses, insurance and references before you hire. Free listings are never paid placements. Some businesses featured on this site are Collaborators who support it. We take no referral fees.
+            Free listings come from each business&rsquo;s own public Google Business Profile, checked {updatedLabel()}: located in La Quinta and listed in the category shown, or offering that work in its Google profile. A few firms based elsewhere are listed because their own websites show completed work in La Quinta golf communities. A listing here is not an endorsement. Verify licenses, insurance and references before you hire. Free listings are never paid placements. Some businesses featured on this site are Collaborators who support it. We take no referral fees.
           </p>
           <p className="mt-4 text-foreground/75 leading-relaxed">
             Own a business here and want it added, changed or removed? Use the form below.
