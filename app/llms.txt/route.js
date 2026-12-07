@@ -70,6 +70,7 @@ function build() {
   out.push(line('/', `${site.name}, homepage`, 'Site overview, featured communities, and latest editorial.'));
   out.push(line('/about', 'About', 'Editorial standards, ownership, and how leads are routed.'));
   out.push(line('/glossary', 'Glossary', 'Definitions of terms used across the site (equity club, HOA, CC&R, etc.).'));
+  out.push(line('/directory', 'Business directory', 'Free listings for La Quinta businesses that serve golf community owners: builders, architects, interior designers, contractors, pool and outdoor living, home theater and wealth management.'));
   out.push('');
 
   // ---- Golf communities ---------------------------------------------------

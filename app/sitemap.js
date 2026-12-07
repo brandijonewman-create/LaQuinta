@@ -56,6 +56,7 @@ const STATIC_PAGES = [
   '/privacy',
   '/terms',
   '/collaborators',
+  '/directory',
 ];
 
 // Filter landing pages (all currently share a single last-content-edit date
@@ -93,6 +94,7 @@ const PAGE_LAST_MODIFIED = {
   '/privacy':              '2026-06-08',
   '/terms':                '2026-06-08',
   '/collaborators':        '2026-12-01',
+  '/directory':            '2026-12-06',
 };
 
 // Per-slug overrides for detail pages whose underlying source isn't a dated
