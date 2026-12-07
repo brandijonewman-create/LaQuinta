@@ -51,6 +51,7 @@ const nextConfig = {
   // https://www.laquintagolflifestyle.com/* are evicted.
   async redirects() {
     return [
+      { source: '/blog/tom-fazio-golf-courses-in-california', destination: '/blog/la-quinta-golf-communities-designed-by-tom-fazio', permanent: true },
       {
         source: '/:path*',
         has: [
