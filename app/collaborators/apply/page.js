@@ -24,7 +24,7 @@ export default function CollaboratorApplyPage({ searchParams }) {
       <section className="container py-16 lg:py-20 max-w-3xl">
         <Breadcrumbs items={[{ label: 'Collaborators', href: '/collaborators' }, { label: 'Apply' }]} />
         <div className="mt-8">
-          <ClaimCategoryForm siteName={site.name} initialPlan={plan} />
+          <ClaimCategoryForm siteName={site.name} initialPlan={plan} initialCategory={typeof searchParams?.category === 'string' ? searchParams.category : ''} />
         </div>
       </section>
     </>

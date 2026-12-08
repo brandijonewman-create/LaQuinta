@@ -13,9 +13,9 @@ const PLANS = [
   { value: 'annual', label: '$300 a year, save $168' },
 ];
 
-export default function ClaimCategoryForm({ siteName = '', categories = [], initialPlan = 'monthly' }) {
+export default function ClaimCategoryForm({ siteName = '', categories = [], initialPlan = 'monthly', initialCategory = '' }) {
   const [form, setForm] = useState({
-    name: '', businessName: '', category: '', email: '', phone: '', website: '',
+    name: '', businessName: '', category: (initialCategory || '').slice(0, 80), email: '', phone: '', website: '',
     plan: initialPlan === 'annual' ? 'annual' : 'monthly', notes: '', _hp: '',
   });
   const [state, setState] = useState({ sending: false, done: false, error: '' });

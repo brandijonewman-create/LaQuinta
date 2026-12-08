@@ -9,7 +9,9 @@ import { getPost, getPostSlugs } from '@/lib/blog';
 import { getCollaborator } from '@/lib/collaborators';
 import { mdxComponents } from '@/components/mdx-components';
 import { JsonLd, articleSchema, faqSchema, breadcrumbSchema } from '@/lib/json-ld';
-import { owner, author } from '@/lib/site-config';
+import { owner, author, site, market } from '@/lib/site-config';
+import { partner } from '@/lib/exclusive-partner';
+import ArticlePromoCards from '@/components/promo/article-promo-cards';
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -104,6 +106,8 @@ export default function BlogPostPage({ params }) {
         <article className="prose-editorial mt-10">
           <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </article>
+
+        <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
 
         {Array.isArray(fm.faq) && fm.faq.length > 0 && (
           <div className="mt-16 border-t border-border pt-10">
