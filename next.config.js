@@ -51,6 +51,9 @@ const nextConfig = {
   // https://www.laquintagolflifestyle.com/* are evicted.
   async redirects() {
     return [
+      { source: '/lifestyle/fritz-burns-park', destination: '/lifestyle/la-quinta-golf-season', permanent: true },
+      { source: '/lifestyle/bear-creek-trail', destination: '/lifestyle/resort-and-public-golf', permanent: true },
+      { source: '/lifestyle/old-town-la-quinta', destination: '/lifestyle/private-club-life', permanent: true },
       { source: '/blog/tom-fazio-golf-courses-in-california', destination: '/blog/la-quinta-golf-communities-designed-by-tom-fazio', permanent: true },
       {
         source: '/:path*',

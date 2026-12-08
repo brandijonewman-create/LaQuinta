@@ -26,11 +26,28 @@ export function generateMetadata({ params }) {
   };
 }
 
-// Minimal Article schema for these editorial neighborhood/lifestyle pieces.
-// Uses today's date as datePublished/dateModified; the source-of-truth is
-// this file's Git history, but Search Console reads schema, not Git.
+// Rich text: a string, or an array of strings and { text, href } links.
+function toPlain(body) {
+  if (!Array.isArray(body)) return body || '';
+  return body.map((part) => (typeof part === 'string' ? part : part.text)).join('');
+}
+
+function RichText({ body }) {
+  if (!Array.isArray(body)) return body;
+  return body.map((part, i) => {
+    if (typeof part === 'string') return <span key={i}>{part}</span>;
+    const external = /^https?:/.test(part.href);
+    return external ? (
+      <a key={i} href={part.href} target="_blank" rel="noopener" className="text-palm underline decoration-terracotta underline-offset-4 hover:text-terracotta">{part.text}</a>
+    ) : (
+      <Link key={i} href={part.href} className="text-palm underline decoration-terracotta underline-offset-4 hover:text-terracotta">{part.text}</Link>
+    );
+  });
+}
+
+// Article schema dated from the page's own published date.
 function lifestyleArticleSchema(slug, page) {
-  const iso = new Date().toISOString().slice(0, 10);
+  const iso = page.published;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -76,6 +93,8 @@ export default function LifestylePage({ params }) {
         eyebrow={page.eyebrow}
         title={page.title}
         subtitle={page.tagline}
+        imageAlt={page.imageAlt}
+        credit="AI-generated image"
       />
 
       <section className="container pt-10 max-w-3xl">
@@ -88,12 +107,12 @@ export default function LifestylePage({ params }) {
       </section>
 
       <section className="container py-10 lg:py-14 max-w-3xl">
-        <p className="text-foreground/85 leading-relaxed text-lg">{page.intro}</p>
+        <p className="text-foreground/85 leading-relaxed text-lg"><RichText body={page.intro} /></p>
 
         {page.sections?.map((s, i) => (
           <div key={i} className="mt-10">
             <h2 className="font-serif text-3xl text-palm mb-3">{s.heading}</h2>
-            <p className="text-foreground/80 leading-relaxed">{s.body}</p>
+            <p className="text-foreground/80 leading-relaxed"><RichText body={s.body} /></p>
           </div>
         ))}
 

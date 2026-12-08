@@ -10,6 +10,8 @@ export default function PageHero({
   title,
   subtitle,
   image,
+  imageAlt,
+  credit,
   variant = 'simple',
   align = 'left',
   children,
@@ -17,8 +19,11 @@ export default function PageHero({
   if (variant === 'image' && image) {
     return (
       <section className="relative h-[68svh] min-h-[560px] w-full overflow-hidden">
-        <img src={image} alt={title} className="absolute inset-0 w-full h-full object-cover" />
+        <img src={image} alt={imageAlt || title} className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 hero-overlay" />
+        {credit && (
+          <span className="absolute bottom-3 right-4 z-10 text-[10px] uppercase tracking-[0.2em] text-white/70">{credit}</span>
+        )}
         <div className="relative h-full container flex flex-col justify-end pt-28 pb-14 lg:pb-20">
           <div className={`max-w-3xl ${align === 'center' ? 'mx-auto text-center' : ''}`}>
             {eyebrow && (

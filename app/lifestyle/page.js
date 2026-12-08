@@ -4,8 +4,8 @@ import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { LIFESTYLE_PAGES } from '@/lib/content/lifestyle-content';
 
 export const metadata = {
-  title: 'La Quinta Lifestyle Guides',
-  description: 'Editorial guides to the La Quinta neighborhoods, parks, trails and districts that anchor daily life in the city, Fritz Burns Park, Bear Creek Trail, Old Town La Quinta and more.',
+  title: 'La Quinta Golf Lifestyle Guides',
+  description: 'The golf lifestyle in La Quinta: the golf season, private club life, and resort and public golf at PGA West and SilverRock.',
   alternates: { canonical: '/lifestyle' },
 };
 
@@ -15,8 +15,8 @@ export default function LifestyleIndexPage() {
     <>
       <PageHero
         eyebrow="Lifestyle"
-        title="Daily life in La Quinta."
-        subtitle="Editorial guides to the neighborhoods, parks, trails and districts that make up the daily life around La Quinta&rsquo;s clubs and gated communities."
+        title="The golf lifestyle in La Quinta."
+        subtitle="How golf households live here: the season, the club and the courses every golfer can play."
       />
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Lifestyle' }]} />
@@ -27,10 +27,11 @@ export default function LifestyleIndexPage() {
               href={`/lifestyle/${slug}`}
               className="group block border border-border bg-white hover:shadow-lg transition-shadow"
             >
-              <div className="aspect-[5/4] overflow-hidden bg-sand-100">
+              <div className="relative aspect-[5/4] overflow-hidden bg-sand-100">
+                <span className="absolute bottom-2 right-3 z-10 text-[9px] uppercase tracking-[0.2em] text-white/80">AI-generated image</span>
                 <img
                   src={p.heroImage}
-                  alt={p.title}
+                  alt={p.imageAlt || p.title}
                   className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
                 />
               </div>
