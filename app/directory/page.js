@@ -3,11 +3,15 @@ import PageHero from '@/components/shared/page-hero';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ContextualContactForm from '@/components/contextual-contact-form';
 import { site } from '@/lib/site-config';
+import ListingLogo from '@/components/shared/listing-logo';
 import {
   DIRECTORY_UPDATED,
   directoryCategories,
   directoryListings,
 } from '@/lib/directory-listings';
+import { directoryLogos } from '@/lib/directory-logos';
+
+const logoFor = (l) => l.logo || (l.cid ? directoryLogos[l.cid] : undefined);
 
 export const metadata = {
   title: 'La Quinta Business Directory',
@@ -28,6 +32,7 @@ function listingSchema(l) {
     name: l.name,
     description: l.description,
     ...(l.website ? { url: l.website } : {}),
+    ...(logoFor(l) ? { logo: logoFor(l) } : {}),
     address: {
       '@type': 'PostalAddress',
       ...(l.street ? { streetAddress: l.street } : {}),
@@ -98,7 +103,9 @@ export default function DirectoryPage() {
             <div className="editorial-eyebrow mb-5"><span className="editorial-rule" />{g.name}</div>
             <ul className="grid gap-4 md:grid-cols-2">
               {g.listings.map((l) => (
-                <li key={`${l.name}-${l.street || l.zip}`} className="border border-border bg-sand-50/40 p-6">
+                <li key={`${l.name}-${l.street || l.zip}`} className="border border-border bg-sand-50/40 p-6 flex gap-4">
+                  <ListingLogo name={l.name} logo={logoFor(l)} />
+                  <div className="min-w-0">
                   <p className="font-serif text-xl text-palm">{l.name}</p>
                   <p className="mt-1 text-sm text-foreground/70">{l.description}</p>
                   {l.website ? (
@@ -111,6 +118,7 @@ export default function DirectoryPage() {
                       Website
                     </a>
                   ) : null}
+                  </div>
                 </li>
               ))}
             </ul>
