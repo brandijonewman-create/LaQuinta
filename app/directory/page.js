@@ -16,7 +16,7 @@ const logoFor = (l) => l.logo || (l.cid ? directoryLogos[l.cid] : undefined);
 export const metadata = {
   title: 'La Quinta Business Directory',
   description:
-    'Local businesses that serve La Quinta golf community owners: builders, architects, interior designers, contractors, pool builders, home theater pros, wealth advisors, estate planning attorneys, banks, mortgage lenders, home watch, private security, med spas, plastic surgeons, longevity medicine and primary care doctors.',
+    'Local businesses that serve La Quinta golf community owners: home services, real estate, insurance and legal, pool and outdoor living, builders and remodelers, health and wellness, dining, pets, shopping and golf.',
   alternates: { canonical: '/directory' },
   robots: { index: true, follow: true },
 };
@@ -69,7 +69,7 @@ export default function DirectoryPage() {
       <PageHero
         eyebrow="Directory"
         title="The businesses behind La Quinta golf living."
-        subtitle={`Builders, architects, designers, contractors, pool and outdoor living pros, home theater installers, wealth advisors, estate planning attorneys, banks, mortgage lenders, home watch, private security, med spas, plastic surgeons, longevity medicine and primary care doctors that serve the golf lifestyle in La Quinta. ${directoryListings.length} businesses in ${groups.length} categories, with more added every week.`}
+        subtitle={`Home services, real estate, insurance and legal, pool and outdoor living, builders and remodelers, health and wellness, dining, pets, shopping and golf businesses that serve the golf lifestyle in La Quinta. ${directoryListings.length} businesses in ${groups.length} categories, with more added every week.`}
       >
         <div className="flex flex-wrap gap-3">
           <a
