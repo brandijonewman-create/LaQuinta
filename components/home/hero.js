@@ -5,14 +5,19 @@ export default function Hero() {
   return (
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
       <img
-        src="/images/hero/homepage-hero.jpg"
-        alt="A manicured desert golf fairway lined with tall palms, framed by the jagged Santa Rosa Mountains under warm golden-hour light"
+        src="/images/hero/homepage-hero-golden-hour.webp"
+        alt="A desert golf green beside a lake at sunset, with palms, bougainvillea, a tile-roofed clubhouse and the Santa Rosa Mountains behind"
+        width={1672}
+        height={941}
         loading="eager"
         fetchpriority="high"
         decoding="async"
         className="absolute inset-0 w-full h-full object-cover"
       />
       <div className="absolute inset-0 hero-overlay" />
+      <span className="absolute bottom-3 right-4 z-10 text-[10px] uppercase tracking-[0.2em] text-white/70">
+        AI-generated image
+      </span>
 
       <div className="relative h-full container flex flex-col justify-end pb-20 lg:pb-28">
         <div className="max-w-3xl animate-fade-up">
