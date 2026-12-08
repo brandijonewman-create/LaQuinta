@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { NAV_PRIMARY, site } from '@/lib/site-config';
 import { Button } from '@/components/ui/button';
+import AnnouncementBand from '@/components/promo/announcement-band';
 
 const DESKTOP_NAV = NAV_PRIMARY.filter((i) => !i.secondary).slice(0, 6);
 
@@ -28,6 +29,7 @@ export default function SiteHeader() {
         scrolled ? 'shadow-lg shadow-palm/20' : ''
       }`}
     >
+      <AnnouncementBand />
       <div className="container flex items-center justify-between h-16 lg:h-20 gap-8 lg:gap-10">
         <Link
           href="/"

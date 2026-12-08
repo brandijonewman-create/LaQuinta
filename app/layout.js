@@ -79,7 +79,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col bg-background text-foreground">
         <Providers>
           <SiteHeader />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pt-9">{children}</main>
           <GlobalContactSection />
           <SiteFooter />
           <QuizFab />
