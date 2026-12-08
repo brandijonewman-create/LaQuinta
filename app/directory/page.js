@@ -2,21 +2,16 @@ import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ContextualContactForm from '@/components/contextual-contact-form';
+import DirectorySearch from '@/components/directory/directory-search';
+import LogoStack from '@/components/directory/logo-stack';
 import { site } from '@/lib/site-config';
-import ListingLogo from '@/components/shared/listing-logo';
-import {
-  DIRECTORY_UPDATED,
-  directoryCategories,
-  directoryListings,
-} from '@/lib/directory-listings';
-import { directoryLogos } from '@/lib/directory-logos';
-
-const logoFor = (l) => l.logo || (l.cid ? directoryLogos[l.cid] : undefined);
+import { DIRECTORY_UPDATED, directoryListings } from '@/lib/directory-listings';
+import { groupsWithCategories, categoriesWithListings, searchIndex } from '@/lib/directory';
 
 export const metadata = {
   title: 'La Quinta Business Directory',
   description:
-    'Local businesses that serve La Quinta golf community owners: home services, real estate, insurance and legal, pool and outdoor living, builders and remodelers, health and wellness, dining, pets, shopping and golf.',
+    'Find local businesses that serve La Quinta golf community owners: golf, real estate, builders, pools, home services, health, dining and more, organized by what you need.',
   alternates: { canonical: '/directory' },
   robots: { index: true, follow: true },
 };
@@ -26,41 +21,18 @@ function updatedLabel() {
   return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
 
-function listingSchema(l) {
-  return {
-    '@type': 'LocalBusiness',
-    name: l.name,
-    description: l.description,
-    ...(l.website ? { url: l.website } : {}),
-    ...(logoFor(l) ? { logo: logoFor(l) } : {}),
-    address: {
-      '@type': 'PostalAddress',
-      ...(l.street ? { streetAddress: l.street } : {}),
-      addressLocality: l.city,
-      addressRegion: 'CA',
-      ...(l.zip ? { postalCode: l.zip } : {}),
-      addressCountry: 'US',
-    },
-  };
-}
-
 export default function DirectoryPage() {
-  const groups = directoryCategories.map((c) => ({
-    ...c,
-    listings: directoryListings
-      .filter((l) => l.category === c.slug)
-      .sort((a, b) => a.name.localeCompare(b.name)),
-  }));
+  const groups = groupsWithCategories();
+  const categories = categoriesWithListings();
+  const index = searchIndex();
+  const total = directoryListings.length;
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'ItemList',
+    '@type': 'CollectionPage',
     name: 'La Quinta Business Directory',
     url: `${site.url}/directory`,
-    numberOfItems: directoryListings.length,
-    itemListElement: [...directoryListings]
-      .sort((a, b) => a.name.localeCompare(b.name))
-      .map((l, i) => ({ '@type': 'ListItem', position: i + 1, item: listingSchema(l) })),
+    hasPart: categories.map((c) => ({ '@type': 'CollectionPage', name: `${c.name} in La Quinta`, url: `${site.url}/directory/${c.slug}` })),
   };
 
   return (
@@ -68,67 +40,61 @@ export default function DirectoryPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <PageHero
         eyebrow="Directory"
-        title="The businesses behind La Quinta golf living."
-        subtitle={`Home services, real estate, insurance and legal, pool and outdoor living, builders and remodelers, health and wellness, dining, pets, shopping and golf businesses that serve the golf lifestyle in La Quinta. ${directoryListings.length} businesses in ${groups.length} categories, with more added every week.`}
+        title="Find the right local pro for La Quinta golf living."
+        subtitle={`${total.toLocaleString('en-US')} La Quinta businesses in ${categories.length} categories, organized by what you need. Search by name or service, or browse below.`}
       >
-        <div className="flex flex-wrap gap-3">
-          <a
-            href="#add-your-business"
-            className="inline-flex justify-center px-6 py-3 bg-palm text-sand-50 text-sm font-semibold uppercase tracking-[0.14em] hover:bg-palm/90"
-          >
-            Add your business free
-          </a>
-          <Link
-            href="/collaborators"
-            className="inline-flex justify-center px-6 py-3 border border-palm text-palm text-sm uppercase tracking-[0.14em] hover:bg-palm hover:text-sand-50"
-          >
-            Become a Collaborator
-          </Link>
+        <div className="max-w-3xl">
+          <DirectorySearch index={index} categories={categories.map(({ slug, name, count }) => ({ slug, name, count }))} />
+        </div>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <a href="#add-your-business" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Add your business free</a>
+          <Link href="/collaborators" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Become a Collaborator</Link>
         </div>
       </PageHero>
 
-      <section className="container py-16 lg:py-24">
+      <section className="container py-10 lg:py-12">
         <Breadcrumbs items={[{ label: 'Directory' }]} />
 
-        <nav aria-label="Directory categories" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <nav aria-label="Directory groups" className="mt-8 flex flex-wrap gap-2">
           {groups.map((g) => (
-            <a key={g.slug} href={`#${g.slug}`} className="text-foreground/75 underline decoration-gold underline-offset-4 hover:text-palm">
-              {g.name} ({g.listings.length})
+            <a key={g.slug} href={`#${g.slug}`} className="border border-border bg-sand-50/60 px-4 py-2 text-sm text-foreground/80 hover:border-palm hover:text-palm">
+              {g.name}
             </a>
           ))}
         </nav>
 
         {groups.map((g) => (
-          <section key={g.slug} id={g.slug} className="scroll-mt-28 mt-14">
-            <div className="editorial-eyebrow mb-5"><span className="editorial-rule" />{g.name}</div>
-            <ul className="grid gap-4 md:grid-cols-2">
-              {g.listings.map((l) => (
-                <li key={`${l.name}-${l.street || l.zip}`} className="border border-border bg-sand-50/40 p-6 flex gap-4">
-                  <ListingLogo name={l.name} logo={logoFor(l)} />
-                  <div className="min-w-0">
-                  <p className="font-serif text-xl text-palm">{l.name}</p>
-                  <p className="mt-1 text-sm text-foreground/70">{l.description}</p>
-                  {l.website ? (
-                    <a
-                      href={l.website}
-                      rel="nofollow noopener"
-                      target="_blank"
-                      className="mt-3 inline-block text-sm text-foreground/80 underline decoration-gold underline-offset-4 hover:text-palm"
-                    >
-                      Website
-                    </a>
-                  ) : null}
-                  </div>
+          <section key={g.slug} id={g.slug} className="scroll-mt-28 mt-16">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
+              <div>
+                <h2 className="font-serif text-3xl text-palm">{g.name}</h2>
+                <p className="mt-1 text-foreground/70">{g.blurb}</p>
+              </div>
+              <p className="text-sm text-foreground/60">{g.count.toLocaleString('en-US')} businesses</p>
+            </div>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {g.categories.map((c) => (
+                <li key={c.slug}>
+                  <Link
+                    href={`/directory/${c.slug}`}
+                    className="group flex h-full items-center justify-between gap-4 border border-border bg-white p-5 transition-colors hover:border-palm"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-serif text-lg leading-snug text-palm group-hover:underline decoration-gold underline-offset-4">{c.name}</span>
+                      <span className="mt-1 block text-sm text-foreground/60">{c.count} {c.count === 1 ? 'business' : 'businesses'}</span>
+                    </span>
+                    <LogoStack logos={c.logos} />
+                  </Link>
                 </li>
               ))}
             </ul>
           </section>
         ))}
 
-        <div className="mt-16 bg-sand-50 border border-border p-8">
+        <div className="mt-20 bg-sand-50 border border-border p-8">
           <h2 className="font-serif text-2xl text-palm">About these listings</h2>
           <p className="mt-4 text-foreground/75 leading-relaxed">
-            Free listings come from each business&rsquo;s own public Google Business Profile, checked {updatedLabel()}: located in La Quinta and listed in the category shown, or offering that work in its Google profile. A few firms based elsewhere are listed because their own websites show completed work in La Quinta golf communities. A listing here is not an endorsement. Verify licenses, insurance and references before you hire. Free listings are never paid placements. Some businesses featured on this site are Collaborators who support it. We take no referral fees.
+            Free listings come from each business&rsquo;s own public Google Business Profile, checked {updatedLabel()}: located in La Quinta and listed in the category shown, or offering that work in its Google profile. Logos are each business&rsquo;s own, from that profile. A few firms based elsewhere are listed because their own websites show completed work in La Quinta golf communities. A listing here is not an endorsement. Verify licenses, insurance and references before you hire. Free listings are never paid placements. Some businesses featured on this site are Collaborators who support it. We take no referral fees.
           </p>
           <p className="mt-4 text-foreground/75 leading-relaxed">
             Own a business here and want it added, changed or removed? Use the form below.
