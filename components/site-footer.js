@@ -50,6 +50,10 @@ export default function SiteFooter() {
             {site.name} is a lifestyle guide operated by {owner.fullName}. We are not a real estate brokerage. Buying and selling inquiries go to one California-licensed realtor, our Real Estate Collaborator. Any community, club, or market figure referenced is informational only.{' '}
             {MARKET_DISCLAIMER}
           </p>
+          <p className="mt-3 text-[11px] text-sand-50/70">
+            Business or club with news in La Quinta? Email{' '}
+            <a href="mailto:news@golflifestyle.net" className="underline">news@golflifestyle.net</a>.
+          </p>
           <p className="mt-3 text-[11px] italic text-sand-50/55">
             Some businesses featured on this site are Collaborators who support it.
           </p>
