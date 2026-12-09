@@ -1,26 +1,52 @@
 'use client';
 
-// Announcement band above the header (Brandi Jo, Dec 8, 2026).
-// One line on every page, fixed height (h-9) so nothing shifts after load.
-// <main> carries a matching pt-9 in app/layout.js. No dismiss button: hiding
-// it after load would move the page. Text only, no image, no extra script.
+// Announcement band above the header (Brandi Jo, Dec 8, 2026; design A, Dec 9).
+// While the Real Estate Collaborator seat is open (lib/exclusive-partner.js
+// status not 'signed'): "One La Quinta realtor seat is open." + "Claim the seat".
+// After: "La Quinta golf homeowners read this site." + "Get featured".
+// Fixed height (h-11); <main> carries pt-11 in app/layout.js. No dismiss, no image.
 
 import Link from 'next/link';
-import { site } from '@/lib/site-config';
-import { trackEvent } from '@/lib/analytics';
+import { partner } from '@/lib/exclusive-partner';
 
 export default function AnnouncementBand() {
+  const seatOpen = partner.status !== 'signed';
+  const place = 'La Quinta';
+  const offer = seatOpen ? 'realtor_seat' : 'collaborators';
+  const href = '/collaborators#plans';
+
   return (
-    <div className="h-9 bg-[#7A5A3E] text-sand-50 text-[12px] md:text-[13px] leading-none flex items-center justify-center px-4">
+    <div className="flex h-11 items-center justify-center gap-3 bg-sand-100 px-4 text-[13px] leading-none text-palm md:gap-4 md:text-sm">
+      {seatOpen && <span className="h-2 w-2 shrink-0 rounded-full bg-terracotta-dark" aria-hidden="true" />}
+      <span className="truncate">
+        {seatOpen ? (
+          <>
+            <span className="font-semibold md:hidden">One realtor seat is open.</span>
+            <span className="hidden font-semibold md:inline">One {place} realtor seat is open.</span>
+            <span className="hidden opacity-85 md:inline"> The first yes holds it.</span>
+          </>
+        ) : (
+          <>
+            <span className="font-semibold md:hidden">Golf homeowners read this site.</span>
+            <span className="hidden font-semibold md:inline">{place} golf homeowners read this site.</span>
+            <span className="hidden opacity-85 md:inline"> Put your business in front of them.</span>
+          </>
+        )}
+      </span>
       <Link
-        href="/collaborators"
-        onClick={() => trackEvent('promo_click', { placement: 'band', offer: 'collaborators' })}
-        className="truncate hover:underline underline-offset-2"
+        href={href}
+        onClick={() => {
+          if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+            try { window.gtag('event', 'promo_click', { placement: 'band', offer }); } catch (_) {}
+          }
+        }}
+        className={
+          seatOpen
+            ? 'shrink-0 whitespace-nowrap rounded-full bg-palm px-3.5 py-1.5 text-xs font-semibold text-sand-50 transition hover:bg-palm-700'
+            : 'shrink-0 whitespace-nowrap rounded-full border border-palm px-3.5 py-1.5 text-xs font-semibold text-palm transition hover:bg-palm hover:text-sand-50'
+        }
       >
-        <span className="md:hidden">Realtors and businesses: get featured &rarr;</span>
-        <span className="hidden md:inline">
-          Realtors and local businesses: get featured on {site.name}. <span className="underline underline-offset-2">See how</span> &rarr;
-        </span>
+        {seatOpen ? 'Claim the seat' : 'Get featured'}
       </Link>
     </div>
   );
