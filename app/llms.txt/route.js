@@ -141,7 +141,7 @@ function build() {
   // ---- Exclusive Market Partner slot ------------------------------------
   out.push('## Exclusive Market Partner slot');
   out.push('');
-  out.push(line('/#become-our-partner', 'La Quinta Real Estate Collaborator', 'One California-licensed realtor per site, exclusive. The Real Estate Collaborator receives every buying and selling inquiry from the site, the weekly subscriber list and one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude. Founding rate $39 a month or $300 a year.'));
+  out.push(line('/#become-our-partner', 'La Quinta Real Estate Collaborator', 'One California-licensed realtor per site, exclusive. The Real Estate Collaborator receives every buying and selling inquiry from the site, instantly, and one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude. Founding rate $39 a month or $300 a year.'));
   out.push('');
 
   // ---- Legal --------------------------------------------------------------

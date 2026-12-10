@@ -54,7 +54,6 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
         </p>
         <ul className="mt-4 space-y-2 text-sm text-foreground/85">
           <Point>Every sign-up from your category&rsquo;s guide, sent to you instantly</Point>
-          <Point>Our subscriber list, emailed weekly</Point>
           <Point>One SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude</Point>
           <Point>Featured as the local expert in our articles</Point>
         </ul>

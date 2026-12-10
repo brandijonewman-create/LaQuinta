@@ -17,7 +17,7 @@ const STRIPE_ANNUAL = 'https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K';
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
   description:
-    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every sign-up for your category, our subscriber list weekly and one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, for $39 a month.',
+    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every sign-up for your category, instantly, and one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, for $39 a month.',
   alternates: { canonical: '/collaborators' },
   robots: { index: true, follow: true },
 };
@@ -25,7 +25,6 @@ export const metadata = {
 const collaboratorFeatures = [
   'Your category, exclusively yours on this site',
   "Every lead from your category's guide, sent to you the moment it arrives",
-  'Our full subscriber list, emailed to you weekly',
   'One SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude',
   'Featured as the local expert in our editorial articles',
   'Your founding rate stays locked as long as you stay a Collaborator',
@@ -146,7 +145,7 @@ export default function CollaboratorsPage() {
           <div className="editorial-eyebrow">Real Estate Collaborator</div>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
-            $39 a month or $300 a year, the same founding rate as every Collaborator. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, our subscriber list every week, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+            $39 a month or $300 a year, the same founding rate as every Collaborator. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
             href={STRIPE_MONTHLY}

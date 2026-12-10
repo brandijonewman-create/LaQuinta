@@ -34,9 +34,6 @@ export default function PrivacyPage() {
             <li>
               To share your details with the site&rsquo;s paid Collaborators. When you sign up for a guide or offer in a business category, we send your sign-up to that category&rsquo;s Collaborator right away. When you ask about buying or selling a home, including a home valuation request, we send it to the site&rsquo;s Real Estate Collaborator, the one California-licensed realtor featured on the site, when one is in place.
             </li>
-            <li>
-              Each week we share our subscriber list with the site&rsquo;s paid Collaborators. The list includes the name, email address, phone number and community preferences you give us. To stay off that list, tell us through the contact form.
-            </li>
             <li>To measure traffic and improve the site.</li>
           </ul>
 
