@@ -158,7 +158,7 @@ export function FeaturedRealtorSlot() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">What you receive</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Every buying and selling inquiry from the site, the subscriber list every week, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and a place as the local expert in our editorial articles.
+                  Every buying and selling inquiry from the site, instantly, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and a place as the local expert in our editorial articles.
                 </dd>
               </div>
               <div>
