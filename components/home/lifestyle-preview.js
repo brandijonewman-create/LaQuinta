@@ -6,19 +6,19 @@ const pillars = [
     eyebrow: 'The Architects',
     title: 'Pete Dye, Tom Fazio, Arnold Palmer, and the routings that shaped La Quinta.',
     href: '/architects',
-    image: 'https://images.pexels.com/photos/8334036/pexels-photo-8334036.jpeg',
+    image: '/images/blog/lq-cover-dye-vs-fazio-la-quinta.webp',
   },
   {
     eyebrow: 'The Map',
     title: 'An interactive lifestyle map: clubs, neighborhoods, hiking, and Old Town.',
     href: '/desert-lifestyle-map',
-    image: 'https://images.unsplash.com/photo-1621881806763-1b8128f374a7',
+    image: '/images/communities/the-cove-at-la-quinta.webp',
   },
   {
     eyebrow: 'The Guides',
     title: 'Long-form guides: starting with the 2026 La Quinta Buyer&rsquo;s Guide.',
     href: '/guides',
-    image: 'https://images.unsplash.com/photo-1590912550141-1448da2bd5da',
+    image: '/images/blog/lq-cover-prop-13-for-la-quinta-buyers.webp',
   },
 ];
 
@@ -46,6 +46,7 @@ export default function LifestylePreview() {
             href={p.href}
             className="group relative block aspect-[3/4] overflow-hidden bg-sand-100"
           >
+            <span className="absolute top-3 right-4 z-10 text-[9px] uppercase tracking-[0.2em] text-white/80">AI-generated image</span>
             <img
               src={p.image}
               alt={p.eyebrow}

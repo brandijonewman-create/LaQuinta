@@ -70,6 +70,8 @@ export default function CommunityDetailPage({ params }) {
       <PageHero
         variant="image"
         image={content.image}
+        imageAlt={`AI-generated golden hour scene representing ${community.name} in La Quinta`}
+        credit="AI-generated image"
         eyebrow={community.city}
         title={community.name}
         subtitle={content.tagline}
@@ -339,6 +341,7 @@ export default function CommunityDetailPage({ params }) {
               return (
                 <Link key={r.slug} href={`/communities/${r.slug}`} className="group block">
                   <div className="relative aspect-[4/3] overflow-hidden bg-sand-100">
+                    <span className="absolute top-2 right-3 z-10 text-[9px] uppercase tracking-[0.2em] text-white/80">AI-generated image</span>
                     <img src={rc.image} alt={r.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-5">

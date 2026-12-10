@@ -10,7 +10,7 @@ const communities = [
     name: 'The Madison Club',
     architect: 'Tom Fazio',
     priceRange: '$4M – $30M+',
-    image: '/images/communities/the-madison-club.jpg',
+    image: '/images/communities/the-madison-club.webp',
     blurb: 'La Quinta\u2019s most discreet ultra-luxury enclave behind a Fazio routing.',
     zip: 'La Quinta, CA 92253',
   },
@@ -19,7 +19,7 @@ const communities = [
     name: 'The Hideaway',
     architect: 'Pete Dye & Clive Clark',
     priceRange: '$2M – $10M',
-    image: '/images/communities/the-hideaway.jpg',
+    image: '/images/communities/the-hideaway.webp',
     blurb: 'Two cohesive courses behind a single gate, one of La Quinta\u2019s tightest.',
     zip: 'La Quinta, CA 92253',
   },
@@ -28,7 +28,7 @@ const communities = [
     name: 'PGA West',
     architect: 'Dye, Nicklaus, Norman & Weiskopf',
     priceRange: '$500K – $15M+',
-    image: '/images/communities/pga-west.jpg',
+    image: '/images/communities/pga-west.webp',
     blurb: 'Six courses, four architects, and La Quinta\u2019s widest price band, condos to estates behind one master-planned gate.',
     zip: 'La Quinta, CA 92253',
   },
@@ -37,7 +37,7 @@ const communities = [
     name: 'Andalusia Country Club',
     architect: 'Rees Jones',
     priceRange: '$1.4M – $6M',
-    image: '/images/communities/andalusia-country-club.jpg',
+    image: '/images/communities/andalusia-country-club.webp',
     blurb: 'Newer Rees Jones design at La Quinta\u2019s southern edge with big mountain views.',
     zip: 'La Quinta, CA 92253',
   },
@@ -46,7 +46,7 @@ const communities = [
     name: 'The Tradition Golf Club',
     architect: 'Arnold Palmer',
     priceRange: '$2M – $12M',
-    image: '/images/communities/the-tradition-golf-club.jpg',
+    image: '/images/communities/the-tradition-golf-club.webp',
     blurb: 'Arnold Palmer\u2019s walkable design, mature, quiet, tightly held.',
     zip: 'La Quinta, CA 92253',
   },
@@ -55,7 +55,7 @@ const communities = [
     name: 'La Quinta Country Club',
     architect: 'Lawrence Hughes (1959)',
     priceRange: '$700K – $4M',
-    image: '/images/communities/la-quinta-country-club.jpg',
+    image: '/images/communities/la-quinta-country-club.webp',
     blurb: 'The original La Quinta club, walking distance to the resort and the Cove.',
     zip: 'La Quinta, CA 92253',
   },
@@ -64,7 +64,7 @@ const communities = [
     name: 'The Quarry at La Quinta',
     architect: 'Tom Fazio',
     priceRange: '$3M – $15M',
-    image: '/images/communities/the-quarry-at-la-quinta.jpg',
+    image: '/images/communities/the-quarry-at-la-quinta.webp',
     blurb: 'A second Fazio routing on a dramatic granite-quarry site, private and closely held.',
     zip: 'La Quinta, CA 92253',
   },
@@ -104,7 +104,8 @@ export default function FeaturedCommunities() {
             href={`/communities/${c.slug}`}
             className="group overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-2xl border border-palm/10 transition-all"
           >
-            <div className="aspect-[5/4] overflow-hidden bg-sand-100">
+            <div className="relative aspect-[5/4] overflow-hidden bg-sand-100">
+              <span className="absolute bottom-2 right-3 z-10 text-[9px] uppercase tracking-[0.2em] text-white/80">AI-generated image</span>
               <img
                 src={c.image}
                 alt={c.name}
