@@ -13,7 +13,7 @@ export default function AnnouncementBand() {
   const seatOpen = partner.status !== 'signed';
   const place = 'La Quinta';
   const offer = seatOpen ? 'realtor_seat' : 'collaborators';
-  const href = '/collaborators#plans';
+  const href = 'https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J';
 
   return (
     <div className="flex h-11 items-center justify-center gap-3 bg-sand-100 px-4 text-[13px] leading-none text-palm md:gap-4 md:text-sm">
