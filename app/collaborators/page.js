@@ -8,11 +8,11 @@ import { site } from '@/lib/site-config';
 // Free Listing $0. Founding Collaborator $39 a month or $300 a year, one per
 // category, paid through Stripe payment links (market la-quinta, tier collaborator).
 // The realtor is the Real Estate Collaborator at the same price, one per domain.
-// Claims go to /collaborators/apply first: we confirm the category is open by
-// hand, then email the Stripe checkout link (Brandi Jo, Dec 5, 2026).
-// Stripe links: monthly https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J, annual https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K
-const STRIPE_MONTHLY = '/collaborators/apply?plan=monthly';
-const STRIPE_ANNUAL = '/collaborators/apply?plan=annual';
+// Every buy button opens Stripe checkout directly. No application step
+// (Brandi Jo, Dec 9, 2026: claude/decision-2026-12-09-direct-checkout.md).
+// Checkout asks the business category; a duplicate category is refunded.
+const STRIPE_MONTHLY = 'https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J';
+const STRIPE_ANNUAL = 'https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K';
 
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
@@ -46,7 +46,7 @@ const faqs = [
   },
   {
     q: 'What happens after I pay?',
-    a: 'We email you within one business day to collect your logo, photos and business details, then publish your listing and schedule your first article.',
+    a: 'We email you to collect your logo, photos and business details, then publish your listing and schedule your first article.',
   },
   {
     q: 'Do you take referral fees or sell ads?',
@@ -148,12 +148,12 @@ export default function CollaboratorsPage() {
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
             $39 a month or $300 a year, the same founding rate as every Collaborator. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, our subscriber list every week, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
-          <Link
-            href="/#become-our-partner"
+          <a
+            href={STRIPE_MONTHLY}
             className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
           >
-            Claim the Realtor spot
-          </Link>
+            Claim the Realtor spot, $39 a month
+          </a>
         </div>
 
         <div className="mt-16 max-w-3xl">

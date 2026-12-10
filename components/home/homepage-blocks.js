@@ -103,7 +103,7 @@ export function FeaturedRealtorSlot() {
 
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <a
-                href="#partner-inquiry"
+                href="https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J"
                 className="inline-flex items-center gap-2 bg-gold text-palm font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-gold/90 transition-colors"
               >
                 Claim the Realtor spot <ArrowUpRight size={15} />
@@ -152,7 +152,7 @@ export function FeaturedRealtorSlot() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">How it works</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Apply, we confirm the one spot by hand, then we email the checkout link. Our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+                  Claim the spot and check out in one step. Our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
                 </dd>
               </div>
               <div>

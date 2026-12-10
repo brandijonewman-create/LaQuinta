@@ -1,32 +1,12 @@
-import PageHero from '@/components/shared/page-hero';
-import Breadcrumbs from '@/components/shared/breadcrumbs';
-import ClaimCategoryForm from '@/components/collaborators/ClaimCategoryForm';
-import { site } from '@/lib/site-config';
+import { redirect } from 'next/navigation';
 
-// Founding Collaborator claim (Brandi Jo, Dec 5, 2026): every Collaborator
-// applies here. We confirm the category is open, then email the checkout link.
-export const metadata = {
-  title: 'Claim Your Category: Founding Collaborator',
-  description: `Claim your business category on ${site.name}. One business per category, $39 a month or $300 a year, founding rate locked while you stay.`,
-  alternates: { canonical: '/collaborators/apply' },
-  robots: { index: true, follow: true },
-};
+// No application step (Brandi Jo, Dec 9, 2026: claude/decision-2026-12-09-direct-checkout.md).
+// Old /collaborators/apply links go straight to the La Quinta Stripe checkout.
+const STRIPE_MONTHLY = 'https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J';
+const STRIPE_ANNUAL = 'https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K';
+
+export const metadata = { robots: { index: false, follow: false } };
 
 export default function CollaboratorApplyPage({ searchParams }) {
-  const plan = searchParams?.plan === 'annual' ? 'annual' : 'monthly';
-  return (
-    <>
-      <PageHero
-        eyebrow="Founding Collaborator"
-        title="Claim your category."
-        subtitle="One business holds each category. Tell us yours. We confirm it is open, then email your checkout link within one business day."
-      />
-      <section className="container py-16 lg:py-20 max-w-3xl">
-        <Breadcrumbs items={[{ label: 'Collaborators', href: '/collaborators' }, { label: 'Apply' }]} />
-        <div className="mt-8">
-          <ClaimCategoryForm siteName={site.name} initialPlan={plan} initialCategory={typeof searchParams?.category === 'string' ? searchParams.category : ''} />
-        </div>
-      </section>
-    </>
-  );
+  redirect(searchParams?.plan === 'annual' ? STRIPE_ANNUAL : STRIPE_MONTHLY);
 }
