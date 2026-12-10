@@ -1,20 +1,19 @@
 'use client';
 
-// Small link/button visitors can click to re-open the consent banner.
-// Emits a custom event that <ConsentAndAnalytics /> listens for.
+// Footer link that turns Google Analytics off for this visitor (no pop-up).
+// <ConsentAndAnalytics /> listens for the event and stores the choice.
+
+import { useState } from 'react';
 
 export default function FooterConsentLink({ className = '' }) {
-  function reopen() {
-    try {
-      window.localStorage.removeItem('lqgl_analytics_consent');
-    } catch {
-      /* no-op */
-    }
-    window.dispatchEvent(new Event('lqgl:consent-reopen'));
+  const [done, setDone] = useState(false);
+  function optOut() {
+    window.dispatchEvent(new Event('lqgl:analytics-opt-out'));
+    setDone(true);
   }
   return (
-    <button type="button" onClick={reopen} className={className}>
-      Cookie preferences
+    <button type="button" onClick={optOut} className={className} disabled={done}>
+      {done ? 'Analytics off' : 'Opt out of analytics'}
     </button>
   );
 }

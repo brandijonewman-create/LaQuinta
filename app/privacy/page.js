@@ -42,7 +42,7 @@ export default function PrivacyPage() {
 
           <h2 className="font-serif text-2xl text-palm">4. Services we use</h2>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Google Analytics</strong>: aggregate traffic measurement, after you consent where consent is required.</li>
+            <li><strong>Google Analytics</strong>: aggregate traffic measurement. You can turn it off with the &ldquo;Opt out of analytics&rdquo; link in the footer.</li>
             <li><strong>Mapbox</strong>: draws the interactive lifestyle map.</li>
             <li><strong>Resend</strong>: sends the emails you request, such as guide confirmations.</li>
             <li><strong>MongoDB Atlas</strong>: stores the information you submit through our forms.</li>
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
 
           <h2 className="font-serif text-2xl text-palm">5. Cookies</h2>
           <p>
-            The site uses cookies for analytics and to remember your choices. You can change your choice any time through the cookie preferences link in the footer, or by clearing cookies in your browser.
+            The site uses cookies for analytics and to remember your choices. You can turn analytics off any time with the &ldquo;Opt out of analytics&rdquo; link in the footer, or by clearing cookies in your browser.
           </p>
 
           <h2 className="font-serif text-2xl text-palm">6. Your choices</h2>
