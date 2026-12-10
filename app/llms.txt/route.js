@@ -138,10 +138,10 @@ function build() {
   out.push(line('/golf-clubs', 'Golf clubs directory', 'Directory of La Quinta private golf clubs.'));
   out.push('');
 
-  // ---- Exclusive Market Partner slot ------------------------------------
-  out.push('## Exclusive Market Partner slot');
+  // ---- Real Estate Collaborator ------------------------------------------
+  out.push('## Real Estate Collaborator');
   out.push('');
-  out.push(line('/#become-our-partner', 'La Quinta Real Estate Collaborator', 'One California-licensed realtor per site, exclusive. The Real Estate Collaborator receives every buying and selling inquiry from the site, the weekly subscriber list and one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude. Founding rate $39 a month or $300 a year.'));
+  out.push(line('/collaborators#realtor', 'La Quinta Real Estate Collaborator', 'One California-licensed realtor per site, exclusive. The Real Estate Collaborator receives every buying and selling inquiry from the site, the weekly subscriber list and one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude. Founding rate $39 a month or $300 a year.'));
   out.push('');
 
   // ---- Legal --------------------------------------------------------------

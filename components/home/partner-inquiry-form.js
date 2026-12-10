@@ -1,8 +1,8 @@
 import ContextualContactForm from '@/components/contextual-contact-form';
 import { partnerRecruitment } from '@/lib/exclusive-partner';
 
-// Homepage-only partner-inquiry section. The invitation pitch above links
-// to #partner-inquiry, and this section anchors a SINGLE realtor
+// Realtor-spot form, on /collaborators below the plans (moved from the home
+// page Dec 9, 2026). The Real Estate Collaborator block links to #partner-inquiry, and this section anchors a SINGLE realtor
 // "claim the realtor spot" form (one Real Estate Collaborator per site; we accept
 // self-introductions for consideration).
 //

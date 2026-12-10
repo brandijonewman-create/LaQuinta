@@ -3,16 +3,17 @@ import PageHero from '@/components/shared/page-hero';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ContextualContactForm from '@/components/contextual-contact-form';
 import { site } from '@/lib/site-config';
+import PartnerInquiryForm from '@/components/home/partner-inquiry-form';
 
 // Collaborators: the network offer (hub, Dec 4, 2026).
 // Free Listing $0. Founding Collaborator $39 a month or $300 a year, one per
 // category, paid through Stripe payment links (market la-quinta, tier collaborator).
 // The realtor is the Real Estate Collaborator at the same price, one per domain.
-// Claims go to /collaborators/apply first: we confirm the category is open by
-// hand, then email the Stripe checkout link (Brandi Jo, Dec 5, 2026).
-// Stripe links: monthly https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J, annual https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K
-const STRIPE_MONTHLY = '/collaborators/apply?plan=monthly';
-const STRIPE_ANNUAL = '/collaborators/apply?plan=annual';
+// Business buttons open the La Quinta Stripe checkout directly (network rule,
+// Dec 9, 2026: "She pays"). Claude checks one-per-category after payment.
+// The realtor spot is one seat, so it stays a short form on this page (#realtor).
+const STRIPE_MONTHLY = 'https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J';
+const STRIPE_ANNUAL = 'https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K';
 
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
@@ -142,18 +143,18 @@ export default function CollaboratorsPage() {
           </div>
         </div>
 
-        <div className="mt-12 border border-border bg-white p-8">
+        <div id="realtor" className="mt-12 border border-border bg-white p-8 scroll-mt-40">
           <div className="editorial-eyebrow">Real Estate Collaborator</div>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
             $39 a month or $300 a year, the same founding rate as every Collaborator. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, our subscriber list every week, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
-          <Link
-            href="/#become-our-partner"
-            className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
+          <a
+            href="#partner-inquiry"
+            className="mt-6 inline-flex justify-center px-6 py-3 bg-palm text-sand-50 text-sm font-semibold uppercase tracking-[0.14em] hover:bg-palm/90"
           >
             Claim the Realtor spot
-          </Link>
+          </a>
         </div>
 
         <div className="mt-16 max-w-3xl">
@@ -168,6 +169,8 @@ export default function CollaboratorsPage() {
           </dl>
         </div>
       </section>
+
+      <PartnerInquiryForm />
 
       <div className="bg-sand-50/40 border-t border-border">
         <ContextualContactForm

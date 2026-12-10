@@ -19,7 +19,7 @@ export default function IntroBlock() {
             From the Fazio routings of The Madison Club and The Quarry to the Pete Dye course at The Hideaway and Arnold Palmer&rsquo;s walkable design at The Tradition, La Quinta holds a rare collection of championship private golf inside one city. We cover each community, its architect, its membership, its daily character, so you can decide where you belong before you tour.
           </p>
           <p className="text-foreground/75 text-base md:text-lg leading-relaxed mt-5">
-            We&rsquo;re a lifestyle guide, not a brokerage. Buying and selling inquiries go to one California-licensed realtor, our Real Estate Collaborator. The spot is open now, see the <a href="/#become-our-partner" className="underline decoration-terracotta underline-offset-4 hover:text-terracotta">For Realtors</a> section.
+            We&rsquo;re a lifestyle guide, not a brokerage. Buying and selling inquiries go to one California-licensed realtor, our Real Estate Collaborator. The spot is open now, see <a href="/collaborators#realtor" className="underline decoration-terracotta underline-offset-4 hover:text-terracotta">the Real Estate Collaborator spot</a>.
           </p>
         </div>
       </div>
