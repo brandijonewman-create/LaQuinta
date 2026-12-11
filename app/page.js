@@ -22,9 +22,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <CommunityMapSnippet />
       <IntroBlock />
       <FeaturedCommunities />
-      <CommunityMapSnippet />
       <FeaturedRealtorSlot />
       <PartnerInquiryForm />
       <QuizCta />
