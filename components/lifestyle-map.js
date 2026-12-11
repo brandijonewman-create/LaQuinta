@@ -9,7 +9,8 @@ const TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || '';
 
 const COLOR = { club: '#B45D3C', place: '#C8A24A', trail: '#1F3A2E' };
 
-export default function LifestyleMap() {
+// snippet: home page version (Dec 11, 2026), clubs only, shorter, no legend.
+export default function LifestyleMap({ snippet = false }) {
   const node = useRef(null);
   const map = useRef(null);
 
@@ -26,7 +27,7 @@ export default function LifestyleMap() {
     map.current.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
 
     map.current.on('load', () => {
-      for (const p of mapPoints) {
+      for (const p of (snippet ? mapPoints.filter((x) => x.type === 'club') : mapPoints)) {
         const el = document.createElement('div');
         el.style.cssText = `width:${p.type==='club'?16:11}px;height:${p.type==='club'?16:11}px;border-radius:50%;background:${COLOR[p.type]||'#1F3A2E'};border:2px solid #FAF6EE;box-shadow:0 1px 4px rgba(26,23,20,0.3);cursor:pointer;`;
         const popupHtml = p.href
@@ -52,12 +53,12 @@ export default function LifestyleMap() {
 
   return (
     <div className="relative">
-      <div ref={node} className="w-full h-[68vh] min-h-[460px] border border-border" />
-      <div className="mt-5 flex flex-wrap gap-5 text-xs uppercase tracking-[0.18em] text-foreground/65">
+      <div ref={node} className={snippet ? 'w-full h-[440px] border border-border' : 'w-full h-[68vh] min-h-[460px] border border-border'} />
+      {!snippet && <div className="mt-5 flex flex-wrap gap-5 text-xs uppercase tracking-[0.18em] text-foreground/65">
         <span className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-full" style={{background: COLOR.club, border:'2px solid #FAF6EE'}} />Private Club</span>
         <span className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-full" style={{background: COLOR.place, border:'2px solid #FAF6EE'}} />Landmark</span>
         <span className="flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-full" style={{background: COLOR.trail, border:'2px solid #FAF6EE'}} />Trailhead</span>
-      </div>
+      </div>}
     </div>
   );
 }
