@@ -104,12 +104,13 @@ export default function FeaturedCommunities() {
             href={`/communities/${c.slug}`}
             className="group overflow-hidden rounded-xl bg-white shadow-sm hover:shadow-2xl border border-palm/10 transition-all"
           >
-            <div className="aspect-[5/4] overflow-hidden bg-sand-100">
+            <div className="relative aspect-[5/4] overflow-hidden bg-sand-100">
               <img
                 src={c.image}
                 alt={c.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
+              <span className="absolute bottom-2 right-3 z-10 text-[9px] uppercase tracking-[0.2em] text-white/80 [text-shadow:_0_1px_3px_rgba(0,0,0,0.7)]">AI-generated image</span>
             </div>
             <div className="p-6">
               <div className="flex items-center justify-between mb-2 gap-3">

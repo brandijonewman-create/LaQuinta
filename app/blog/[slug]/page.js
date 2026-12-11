@@ -67,7 +67,7 @@ export default function BlogPostPage({ params }) {
       <JsonLd data={faqData} />
       <JsonLd data={crumbData} />
 
-      <PageHero variant="image" image={fm.cover} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt} />
+      <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt} />
       <section className="container py-16 lg:py-24 max-w-3xl">
         <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: fm.title }]} />
 

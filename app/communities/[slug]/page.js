@@ -70,6 +70,7 @@ export default function CommunityDetailPage({ params }) {
       <PageHero
         variant="image"
         image={content.image}
+        credit={content.image && content.image.startsWith('/images/communities/') ? 'AI-generated image' : undefined}
         eyebrow={community.city}
         title={community.name}
         subtitle={content.tagline}
@@ -341,6 +342,7 @@ export default function CommunityDetailPage({ params }) {
                   <div className="relative aspect-[4/3] overflow-hidden bg-sand-100">
                     <img src={rc.image} alt={r.name} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
+                    <span className="absolute top-3 right-3 z-10 text-[9px] uppercase tracking-[0.2em] text-white/80 [text-shadow:_0_1px_3px_rgba(0,0,0,0.7)]">AI-generated image</span>
                     <div className="absolute bottom-0 left-0 right-0 p-5">
                       <div className="font-serif text-xl text-white">{r.name}</div>
                       <div className="text-[10px] uppercase tracking-[0.22em] text-sand-50/80 mt-1">{r.architect || r.city}</div>
