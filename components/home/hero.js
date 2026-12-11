@@ -55,6 +55,12 @@ export default function Hero() {
             >
               <Link href="/community-quiz">Find Your Lifestyle Profile</Link>
             </Button>
+            <a
+              href="#community-map"
+              className="inline-flex items-center gap-2 rounded-full bg-gold/95 hover:bg-gold text-palm h-12 px-7 text-sm uppercase tracking-[0.18em] font-medium transition-colors"
+            >
+              See the Community Map
+            </a>
           </div>
         </div>
       </div>
