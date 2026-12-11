@@ -38,6 +38,13 @@ export default function LifestyleMap({ snippet = false }) {
           .setPopup(new mapboxgl.Popup({ offset: 14, closeButton: false }).setHTML(popupHtml))
           .addTo(map.current);
       }
+      // Fit every club on screen (phones included).
+      const clubs = mapPoints.filter((x) => x.type === 'club');
+      if (clubs.length > 1) {
+        const b = new mapboxgl.LngLatBounds();
+        clubs.forEach((c) => b.extend([c.lon, c.lat]));
+        map.current.fitBounds(b, { padding: 50, maxZoom: 13.5, duration: 0 });
+      }
     });
 
     return () => { map.current?.remove(); map.current = null; };
