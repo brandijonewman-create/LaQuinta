@@ -12,7 +12,10 @@ const fs = require('fs');
 const path = require('path');
 const PDFDocument = require('pdfkit');
 
-const OUT_DIR = path.join(__dirname, '..', 'public', 'downloads');
+// Guides are served from /private/downloads through /api/files (gated).
+// ONLY=<slug> rebuilds one guide.
+const OUT_DIR = path.join(__dirname, '..', 'private', 'downloads');
+const ONLY = process.env.ONLY || '';
 if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const SITE   = 'La Quinta Golf Lifestyle';
@@ -92,15 +95,17 @@ const communities = [
     next: ['Visit in cool-season daylight to evaluate the topography', 'Ask for resale comp context (inventory is thin)'],
   },
   {
-    slug: 'la-quinta-country-club', name: 'La Quinta Country Club', city: 'La Quinta, CA', architect: 'Lawrence Hughes (1959)',
-    intro: 'The original La Quinta club, founded 1959, walking distance to the Cove and Old Town. Mid-century neighborhood fabric.',
-    glance: ['Architect: Lawrence Hughes', 'Course: 18-hole private', 'Style: Classic mid-century traditional', 'Membership: Equity', 'Real estate: Mid-century + classic Spanish, mature lots', 'Founded: 1959'],
-    why: ['Oldest private club in the city; predates every other La Quinta private.', 'Walkable to Old Town and the Cove — unique among La Quinta privates.', 'Multi-generational membership culture.', 'Most accessible historical initiation tier among La Quinta privates — verify current.'],
-    golf: ['Walk the routing — it is intentionally short and shaded.', 'Ask about restoration history.'],
-    club: 'Equity membership with active social and family programming. Confirm current initiation, dues, and waitlist directly.',
-    realEstate: 'Most architecturally varied streetscape of the seven La Quinta privates. Mid-century single-story originals, classic Spanish-Mediterranean, and recent custom remodels. Mature landscaping is dominant.',
-    fits: ['Walkability-prioritizing primary or seasonal buyer', 'Family / multi-generational buyer', 'Mid-century / Old Town fabric enthusiast'],
-    next: ['Walk the neighborhood on a Saturday morning', 'Verify HOA and parcel-level tax history with the agent'],
+    // Rebuilt Dec 11, 2026 from the club's own sites (lqcc.org, laquintacc.com),
+    // the SCGA history (Feb 2020) and the PGA Tour (Nov 23, 2026). No fees printed.
+    slug: 'la-quinta-country-club', name: 'La Quinta Country Club', city: 'La Quinta, CA', architect: 'Lawrence Hughes (1959); refined by Damian Pascuzzo (1999)',
+    intro: 'The private, member-owned club at 77-750 Avenue 50, established in 1959 and a host of the Coachella Valley\u2019s PGA Tour event since 1960. Not to be confused with La Quinta Resort and Club.',
+    glance: ['Address: 77-750 Avenue 50, La Quinta, CA 92253', 'Established: 1959; dedicated by President Eisenhower in October 1960', 'Course: 18 holes, par 72, 7,060 yards on about 130 acres (SCGA, 2020)', 'Architect: Lawrence Hughes; refined by Damian Pascuzzo in 1999', 'Club: private, member-owned; membership limited, Board approval', 'Categories: Regular Golf, Junior Executive (up to 50), Social', 'Clubhouse: Santa Barbara style, updated 2023'],
+    why: ['Six decades of PGA Tour history: co-host since 1960, from the Bob Hope Desert Classic to The American Express.', 'Tour scoring history on the member course: Adam Hadwin 59 (2017), Phil Mickelson 60 (2019).', 'Still on the schedule: named for the PGA Tour Challenger Series event that begins in 2028.', 'Full club life beyond golf: dining with a Wine Room and Chef\u2019s Table events, fitness, day spa, pickleball and bocce.', 'Home and membership are independent, so you choose each on its own terms.'],
+    golf: ['Ask how tee times are booked in the January to April season.', 'Ask about guest rules and guest fees if you plan to host.', 'Walk the course during The American Express in January (spectator tickets have covered the club; check with the host).'],
+    club: 'The club lists three categories: Regular Golf, Junior Executive (up to 50 years) and Social. Membership is limited and every applicant is approved by the Board of Directors. The club does not publish its initiation fee or dues. Contact the Membership Director through the club\u2019s website for current figures and any waitlist.',
+    realEstate: 'The SCGA history describes the club as the centerpiece of a residential community from its start. The club states that membership and homeownership on the property are independent of one another: a home here does not include membership, and membership does not require a home here. Confirm HOA structure, property taxes and pricing with a California-licensed real estate professional before you make an offer.',
+    fits: ['The golf household that wants a member club with deep PGA Tour history', 'The buyer who wants to choose a home and a membership separately', 'The couple where one plays and one does not: Social membership covers the clubhouse, dining, fitness and spa'],
+    next: ['Request current membership categories and fees in writing from the Membership Director', 'Confirm separately what the home costs and what the membership costs', 'Ask a California-licensed realtor for recent sales near the club', 'Take the community quiz at laquintagolflifestyle.com/community-quiz to compare clubs'],
   },
 ];
 
@@ -179,7 +184,7 @@ function body(doc, txt) {
 }
 function spacer(doc) { doc.moveDown(0.6); }
 
-for (const c of communities) {
+for (const c of communities.filter((x) => !ONLY || x.slug === ONLY)) {
   const outPath = path.join(OUT_DIR, `community-guide-${c.slug}.pdf`);
   const doc = new PDFDocument({ size: 'LETTER', margin: 56, info: { Title: `${c.name} — La Quinta`, Author: 'Brandi Jo Newman, owner and creator', Subject: `${c.name} Guide`, Producer: SITE } });
   const stream = fs.createWriteStream(outPath);

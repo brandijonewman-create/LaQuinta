@@ -8,6 +8,7 @@ import { communities, architects } from '@/lib/site-config';
 import { getCommunityContent } from '@/lib/content/community-content';
 import { ArrowUpRight } from 'lucide-react';
 import { JsonLd, placeSchema, faqSchema, breadcrumbSchema } from '@/lib/json-ld';
+import { magnetForCommunity } from '@/lib/lead-magnets';
 
 // Short-form disclaimer used in the compact sidebar Price Band card. The
 // long-form MARKET_DISCLAIMER already appears via <Disclaimer /> in the main
@@ -30,14 +31,15 @@ export function generateMetadata({ params }) {
   // template suffix isn't appended, keeping every title < 60 chars.
   const hasLocality = /la quinta/i.test(community.name);
   const base = hasLocality ? community.name : `${community.name}, La Quinta`;
-  const seoTitle = `${base} | Homes & Real Estate`;
+  const seoTitle = content.seoTitle || `${base} | Homes & Real Estate`;
+  const description = content.metaDescription || content.tagline;
   return {
     title: { absolute: seoTitle },
-    description: content.tagline,
+    description,
     alternates: { canonical: `/communities/${params.slug}` },
     openGraph: {
       title: seoTitle,
-      description: content.tagline,
+      description,
       images: content.image ? [content.image] : [],
       type: 'article',
     },
@@ -48,6 +50,7 @@ export default function CommunityDetailPage({ params }) {
   const community = communities.find((c) => c.slug === params.slug);
   if (!community) notFound();
   const content = getCommunityContent(params.slug);
+  const magnet = magnetForCommunity(community.slug);
   const related = communities.filter((c) => c.slug !== community.slug).slice(0, 3);
   const linkedArchitects = architects.filter((a) =>
     (community.architect || '').toLowerCase().includes(a.name.toLowerCase().split(' ')[0])
@@ -295,6 +298,19 @@ export default function CommunityDetailPage({ params }) {
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {magnet && (
+              <div className="bg-sand-50 border border-gold p-6">
+                <div className="text-xs uppercase tracking-[0.28em] text-terracotta mb-3">Free Guide</div>
+                <div className="font-serif text-2xl text-palm leading-tight mb-3">{magnet.label}</div>
+                <p className="text-sm text-foreground/75 leading-relaxed mb-4">
+                  The course, the club, the homes and the questions to ask before you commit, in one printable guide.
+                </p>
+                <Button asChild className="rounded-none bg-palm text-sand-50 hover:bg-palm-700 w-full">
+                  <Link href={`/downloads/community-guide-${community.slug}`}>Get the Free Guide</Link>
+                </Button>
               </div>
             )}
 
