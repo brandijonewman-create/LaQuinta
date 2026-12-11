@@ -4,6 +4,7 @@ import { FeaturedRealtorSlot } from '@/components/home/homepage-blocks';
 import PartnerInquiryForm from '@/components/home/partner-inquiry-form';
 import FeaturedCommunities from '@/components/home/featured-communities';
 import LifestylePreview from '@/components/home/lifestyle-preview';
+import CommunityMapSnippet from '@/components/home/community-map-snippet';
 import QuizCta from '@/components/home/quiz-cta';
 import LatestJournal from '@/components/home/latest-journal';
 
@@ -21,6 +22,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <CommunityMapSnippet />
       <IntroBlock />
       <FeaturedCommunities />
       <FeaturedRealtorSlot />
