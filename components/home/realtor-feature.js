@@ -69,6 +69,23 @@ export default function RealtorFeature() {
             {k.brokerage} &middot; {k.license} &middot; {k.office}
           </p>
 
+          {k.socials?.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <span className="text-[11px] uppercase tracking-[0.24em] text-gold">Follow Kathy</span>
+              {k.socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-xs uppercase tracking-[0.2em] text-palm border-b border-palm/40 pb-0.5 hover:text-gold hover:border-gold transition-colors"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
+          )}
+
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={k.agentPage}
