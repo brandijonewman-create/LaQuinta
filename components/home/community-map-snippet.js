@@ -17,7 +17,7 @@ export default function CommunityMapSnippet() {
             Find your golf community.
           </h2>
           <p className="text-foreground/70 mt-5 text-base md:text-lg leading-relaxed">
-            La Quinta&rsquo;s private golf clubs on one map. Tap a club to open its profile.
+            Twelve La Quinta golf communities on one map. Tap a name to open its guide.
           </p>
         </div>
         <Link

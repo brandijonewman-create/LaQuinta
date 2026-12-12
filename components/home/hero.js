@@ -33,17 +33,15 @@ export default function Hero() {
           </h1>
 
           <p className="text-sand-50/85 text-lg md:text-xl mt-8 max-w-2xl leading-relaxed">
-            A lifestyle guide to every gated, golf, and lifestyle community in
-            La Quinta, from the flagship private clubs to the semi-private,
-            resort, and active-adult neighborhoods around them. One editorial
-            guide, published by the Golf Lifestyle Network.
+            Every golf community in La Quinta, from the flagship private clubs
+            to the resort and active-adult neighborhoods around them.
           </p>
 
           <div className="mt-10 flex flex-wrap gap-3">
             <Button
               asChild
               size="lg"
-              className="rounded-none bg-sand-50 text-palm hover:bg-white h-12 px-7 text-sm uppercase tracking-[0.18em]"
+              className="rounded-full bg-sand-50 text-palm hover:bg-white h-12 px-7 text-sm uppercase tracking-[0.18em]"
             >
               <Link href="/communities">Explore Communities</Link>
             </Button>
@@ -51,7 +49,7 @@ export default function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="rounded-none border-white/70 bg-transparent text-white hover:bg-white hover:text-palm h-12 px-7 text-sm uppercase tracking-[0.18em]"
+              className="rounded-full border-white/70 bg-transparent text-white hover:bg-white hover:text-palm h-12 px-7 text-sm uppercase tracking-[0.18em]"
             >
               <Link href="/community-quiz">Find Your Lifestyle Profile</Link>
             </Button>
