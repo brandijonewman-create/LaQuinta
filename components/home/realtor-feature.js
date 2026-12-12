@@ -4,8 +4,8 @@ import { partner } from '@/lib/exclusive-partner';
 
 // Home page Real Estate Collaborator feature (preview, Dec 12, 2026).
 // Facts from Kathy Schowe's own agent page (californialifestylerealty.com,
-// checked Dec 8, 2026). Photo spot holds a monogram until Kathy sends a
-// headshot she owns.
+// checked Dec 8, 2026). Photo: her own headshot from her agent page;
+// falls back to a monogram if no photo is set.
 export default function RealtorFeature() {
   const k = partner.signed;
   if (partner.status !== 'signed' || !k) return null;
@@ -21,14 +21,24 @@ export default function RealtorFeature() {
     <section id="your-realtor" className="bg-sand-100 scroll-mt-24">
       <div className="container py-20 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-4">
-          <div
-            className="aspect-[4/5] w-full max-w-sm mx-auto rounded-sm bg-palm flex flex-col items-center justify-center text-sand-50"
-            role="img"
-            aria-label={`Photo of ${k.name} coming soon`}
-          >
-            <span className="font-serif text-7xl tracking-wide">KS</span>
-            <span className="mt-4 text-[10px] uppercase tracking-[0.28em] text-gold">Photo coming soon</span>
-          </div>
+          {k.photo ? (
+            <img
+              src={k.photo}
+              alt={`${k.name}, ${k.brokerage}`}
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/5] w-full max-w-sm mx-auto rounded-sm object-cover object-top bg-palm"
+            />
+          ) : (
+            <div
+              className="aspect-[4/5] w-full max-w-sm mx-auto rounded-sm bg-palm flex flex-col items-center justify-center text-sand-50"
+              role="img"
+              aria-label={`Photo of ${k.name} coming soon`}
+            >
+              <span className="font-serif text-7xl tracking-wide">KS</span>
+              <span className="mt-4 text-[10px] uppercase tracking-[0.28em] text-gold">Photo coming soon</span>
+            </div>
+          )}
         </div>
 
         <div className="lg:col-span-8">
