@@ -12,6 +12,9 @@ import { JsonLd, articleSchema, faqSchema, breadcrumbSchema } from '@/lib/json-l
 import { owner, author, site, market } from '@/lib/site-config';
 import { partner } from '@/lib/exclusive-partner';
 import ArticlePromoCards from '@/components/promo/article-promo-cards';
+import FeaturedServiceBlock from '@/components/promo/featured-service-block';
+import { featuredServiceFor } from '@/lib/featured-service';
+import { getCategory } from '@/lib/directory';
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -49,6 +52,17 @@ export default function BlogPostPage({ params }) {
   const post = getPost(params.slug);
   if (!post) notFound();
   const fm = post.frontmatter;
+
+  // Featured service spot after the TLDR and at the bottom (Dec 13, 2026).
+  const service = featuredServiceFor({ title: fm.title, keyword: fm.keyword, featuredService: fm.featuredService });
+  const featured = service ? {
+    service,
+    place: market.region,
+    directoryHref: getCategory(service.dir) ? `/directory/${service.dir}` : null,
+    collaborator: service.realtor && partner.status === 'signed' && partner.signed?.name
+      ? { name: partner.signed.name, url: partner.signed.idxUrl || partner.signed.website || null }
+      : null,
+  } : null;
 
   // Author: every article is attributed to the site's publisher until
   // additional strategic partners contribute. Rendered as plain text (the
@@ -103,9 +117,13 @@ export default function BlogPostPage({ params }) {
           </div>
         )}
 
+        {featured && <FeaturedServiceBlock {...featured} placement="top" />}
+
         <article className="prose-editorial mt-10">
           <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </article>
+
+        {featured && <FeaturedServiceBlock {...featured} placement="bottom" />}
 
         <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
 
