@@ -14,12 +14,45 @@ export function generateMetadata({ params }) {
   const a = architects.find((x) => x.slug === params.slug);
   if (!a) return {};
   const content = getArchitectContent(params.slug);
-  const description = content.hero || `Profile of course architect ${a.name} and his La Quinta work.`;
+  const description = content.seoDescription || content.hero || `Profile of course architect ${a.name} and his La Quinta work.`;
   return {
-    title: `${a.name} | course architect`,
+    // A profile may carry its own search title (60 characters or fewer);
+    // `absolute` keeps the site-name suffix off so the full title fits.
+    title: content.seoTitle ? { absolute: content.seoTitle } : `${a.name} | course architect`,
     description,
     alternates: { canonical: `/architects/${params.slug}` },
   };
+}
+
+// Render [text](url) links inside profile copy. External links open in a new
+// tab; internal paths use next/link. Plain strings pass through unchanged.
+function InlineText({ text }) {
+  if (typeof text !== 'string' || !text.includes('](')) return text ?? null;
+  const parts = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  let m;
+  let i = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    const [, label, href] = m;
+    const cls = 'underline decoration-terracotta underline-offset-2 hover:text-terracotta';
+    parts.push(
+      href.startsWith('/') ? (
+        <Link key={i++} href={href} className={cls}>{label}</Link>
+      ) : (
+        <a key={i++} href={href} className={cls} target="_blank" rel="noopener noreferrer">{label}</a>
+      )
+    );
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+// Strip [text](url) to text for JSON-LD and meta fields.
+function plain(text) {
+  return typeof text === 'string' ? text.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') : text;
 }
 
 // A profile is considered "deep" when we have written a fully-expanded page:
@@ -49,7 +82,7 @@ export default function ArchitectDetailPage({ params }) {
     '@type': 'Person',
     name: architect.name,
     jobTitle: 'Golf course architect',
-    description: content.summary,
+    description: plain(content.summary),
     knowsAbout: architect.signatureCourses,
     url: `${site.url}/architects/${architect.slug}`,
   };
@@ -59,7 +92,7 @@ export default function ArchitectDetailPage({ params }) {
     { name: architect.name, url: `/architects/${architect.slug}` },
   ]);
   const faqData = Array.isArray(content.faqs) && content.faqs.length > 0
-    ? faqSchema(content.faqs)
+    ? faqSchema(content.faqs.map((f) => ({ q: plain(f.q), a: plain(f.a) })))
     : null;
 
   return (
@@ -80,6 +113,14 @@ export default function ArchitectDetailPage({ params }) {
             { label: architect.name },
           ]}
         />
+        {content.updated && (
+          <p className="mt-4 text-xs uppercase tracking-[0.22em] text-foreground/55">
+            Updated{' '}
+            <time dateTime={content.updated}>
+              {new Date(`${content.updated}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+            </time>
+          </p>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-10">
           <article className="lg:col-span-8 space-y-12">
@@ -105,7 +146,7 @@ export default function ArchitectDetailPage({ params }) {
                 <div className="space-y-5">
                   {content.careerArc.map((para, i) => (
                     <p key={i} className="text-foreground/80 leading-relaxed text-lg">
-                      {para}
+                      <InlineText text={para} />
                     </p>
                   ))}
                 </div>
@@ -128,7 +169,7 @@ export default function ArchitectDetailPage({ params }) {
                   {content.designSignatures.map((s, i) => (
                     <div key={i} className="border-b border-border pb-4">
                       <dt className="font-serif text-xl text-palm">{s.label}</dt>
-                      <dd className="text-foreground/80 leading-relaxed mt-1">{s.detail}</dd>
+                      <dd className="text-foreground/80 leading-relaxed mt-1"><InlineText text={s.detail} /></dd>
                     </div>
                   ))}
                 </dl>
@@ -163,16 +204,31 @@ export default function ArchitectDetailPage({ params }) {
                       {c.playCharacter && (
                         <p className="text-foreground/80 leading-relaxed">
                           <span className="text-[11px] uppercase tracking-[0.22em] text-foreground/55 mr-2">Play character</span>
-                          {c.playCharacter}
+                          <InlineText text={c.playCharacter} />
                         </p>
                       )}
                       {c.whatToNotice && (
                         <p className="text-foreground/80 leading-relaxed mt-3">
                           <span className="text-[11px] uppercase tracking-[0.22em] text-foreground/55 mr-2">What to notice</span>
-                          {c.whatToNotice}
+                          <InlineText text={c.whatToNotice} />
                         </p>
                       )}
                     </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Playing the courses: access, restorations, where to live */}
+            {Array.isArray(content.playing) && content.playing.length > 0 && (
+              <div>
+                <div className="editorial-eyebrow mb-4"><span className="editorial-rule" />Playing the Courses</div>
+                <h2 className="font-serif text-3xl text-palm mb-5">Playing {architect.name}’s La Quinta courses</h2>
+                <div className="space-y-5">
+                  {content.playing.map((para, i) => (
+                    <p key={i} className="text-foreground/80 leading-relaxed text-lg">
+                      <InlineText text={para} />
+                    </p>
                   ))}
                 </div>
               </div>
@@ -183,7 +239,7 @@ export default function ArchitectDetailPage({ params }) {
               <div>
                 <div className="editorial-eyebrow mb-4"><span className="editorial-rule" />Design Philosophy</div>
                 <h2 className="font-serif text-3xl text-palm mb-5">What the routings are trying to do</h2>
-                <p className="text-foreground/80 leading-relaxed text-lg">{content.philosophy}</p>
+                <p className="text-foreground/80 leading-relaxed text-lg"><InlineText text={content.philosophy} /></p>
               </div>
             )}
 
@@ -196,7 +252,7 @@ export default function ArchitectDetailPage({ params }) {
                   {content.otherNotableWork.map((item, i) => (
                     <li key={i} className="flex gap-3 text-foreground/80 leading-relaxed">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta" />
-                      <span>{item}</span>
+                      <span><InlineText text={item} /></span>
                     </li>
                   ))}
                 </ul>
@@ -212,7 +268,7 @@ export default function ArchitectDetailPage({ params }) {
                   {content.comparisons.map((c, i) => (
                     <div key={i} className="border-b border-border pb-4">
                       <dt className="font-serif text-xl text-palm">vs {c.against}</dt>
-                      <dd className="text-foreground/80 leading-relaxed mt-1">{c.note}</dd>
+                      <dd className="text-foreground/80 leading-relaxed mt-1"><InlineText text={c.note} /></dd>
                     </div>
                   ))}
                 </dl>
@@ -227,7 +283,7 @@ export default function ArchitectDetailPage({ params }) {
                   {content.faqs.map((q, i) => (
                     <div key={i} className="border-b border-border pb-6">
                       <dt className="font-serif text-xl text-palm">{q.q}</dt>
-                      <dd className="text-foreground/75 leading-relaxed mt-2">{q.a}</dd>
+                      <dd className="text-foreground/75 leading-relaxed mt-2"><InlineText text={q.a} /></dd>
                     </div>
                   ))}
                 </dl>
