@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { architects, communities, site } from '@/lib/site-config';
 import { getArchitectContent } from '@/lib/content/architect-content';
@@ -104,8 +105,9 @@ export default function ArchitectDetailPage({ params }) {
       <PageHero
         eyebrow="Course Architect"
         title={architect.name}
-        subtitle={content.hero || content.summary}
-      />
+        subtitle={content.hero || content.summary}>
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs
           items={[
@@ -290,6 +292,8 @@ export default function ArchitectDetailPage({ params }) {
               </div>
             )}
 
+            <RealtorHeroCard tone="light" placement="after_faq" />
+
             {/* Search intents chip cloud */}
             {Array.isArray(content.searchIntents) && content.searchIntents.length > 0 && (
               <div className="border-t border-border pt-10">
@@ -312,6 +316,7 @@ export default function ArchitectDetailPage({ params }) {
           </article>
 
           <aside className="lg:col-span-4 space-y-8">
+            <RealtorHeroCard tone="light" stacked placement="sidebar" />
             {architect.signatureCourses?.length > 0 && (
               <div className="bg-sand-50 border border-border p-6">
                 <div className="editorial-eyebrow mb-4"><span className="editorial-rule" />La Quinta Courses</div>

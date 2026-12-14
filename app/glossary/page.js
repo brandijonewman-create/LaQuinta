@@ -1,4 +1,5 @@
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 
 export const metadata = {
@@ -21,7 +22,9 @@ const terms = [
 export default function GlossaryPage() {
   return (
     <>
-      <PageHero eyebrow="Glossary" title="Terms used on this site." subtitle="Golf-club and California-real-estate terminology used across La Quinta Golf Lifestyle." />
+      <PageHero eyebrow="Glossary" title="Terms used on this site." subtitle="Golf-club and California-real-estate terminology used across La Quinta Golf Lifestyle.">
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Glossary' }]} />
         <dl className="mt-10 divide-y divide-border border-y border-border">

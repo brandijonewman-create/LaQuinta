@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { communities } from '@/lib/site-config';
 import { ArrowUpRight } from 'lucide-react';
@@ -16,8 +17,9 @@ export default function GolfClubsIndex() {
       <PageHero
         eyebrow="Golf Clubs"
         title="The seven private clubs of La Quinta."
-        subtitle="Private membership clubs are the heart of La Quinta golf. Public and resort access lives elsewhere in the city: we&rsquo;ll cover both."
-      />
+        subtitle="Private membership clubs are the heart of La Quinta golf. Public and resort access lives elsewhere in the city: we&rsquo;ll cover both.">
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Golf Clubs' }]} />
         <div className="editorial-eyebrow mt-10 mb-5"><span className="editorial-rule" />Private (Member-Only)</div>

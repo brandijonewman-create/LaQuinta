@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { LIFESTYLE_PAGES } from '@/lib/content/lifestyle-content';
 
@@ -16,8 +17,9 @@ export default function LifestyleIndexPage() {
       <PageHero
         eyebrow="Lifestyle"
         title="The golf lifestyle in La Quinta."
-        subtitle="How golf households live here: the season, the club and the courses every golfer can play."
-      />
+        subtitle="How golf households live here: the season, the club and the courses every golfer can play.">
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Lifestyle' }]} />
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-10">

@@ -1,4 +1,5 @@
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { owner, site } from '@/lib/site-config';
 
@@ -14,8 +15,9 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="A lifestyle guide to La Quinta."
-        subtitle={`${site.name} covers La Quinta’s private golf communities, the architects who built them, and the desert life around them. Buying and selling inquiries go to one California-licensed realtor, our Real Estate Collaborator.`}
-      />
+        subtitle={`${site.name} covers La Quinta’s private golf communities, the architects who built them, and the desert life around them. Buying and selling inquiries go to one California-licensed realtor, our Real Estate Collaborator.`}>
+        <RealtorHeroCard tone="light" />
+      </PageHero>
 
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'About' }]} />
