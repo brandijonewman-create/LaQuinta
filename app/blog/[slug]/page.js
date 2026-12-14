@@ -64,6 +64,8 @@ export default function BlogPostPage({ params }) {
       ? { name: partner.signed.name, url: partner.signed.idxUrl || partner.signed.website || null }
       : null,
   } : null;
+  // Kathy's photo card replaces the text realtor spot (Brandi Jo, Dec 14, 2026).
+  const realtorFeatured = Boolean(featured?.collaborator && featured.service?.realtor);
 
   // Author: every article is attributed to the site's publisher until
   // additional strategic partners contribute. Rendered as plain text (the
@@ -115,13 +117,17 @@ export default function BlogPostPage({ params }) {
           </div>
         )}
 
-        {featured && <FeaturedServiceBlock {...featured} placement="top" />}
+        {featured && (realtorFeatured
+          ? <div className="not-prose my-10"><RealtorHeroCard tone="light" placement="featured_top" /></div>
+          : <FeaturedServiceBlock {...featured} placement="top" />)}
 
         <article className="prose-editorial mt-10">
           <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </article>
 
-        {featured && <FeaturedServiceBlock {...featured} placement="bottom" />}
+        {featured && (realtorFeatured
+          ? <div className="not-prose my-10"><RealtorHeroCard tone="light" placement="featured_bottom" /></div>
+          : <FeaturedServiceBlock {...featured} placement="bottom" />)}
 
         <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
 
@@ -139,7 +145,7 @@ export default function BlogPostPage({ params }) {
           </div>
         )}
 
-        <div className="mt-16"><RealtorHeroCard tone="light" placement="after_faq" /></div>
+        {!realtorFeatured && <div className="mt-16"><RealtorHeroCard tone="light" placement="after_faq" /></div>}
 
 
         <div className="mt-14">
