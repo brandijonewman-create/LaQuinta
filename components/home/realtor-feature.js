@@ -88,7 +88,7 @@ export default function RealtorFeature() {
 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={k.agentPage}
+              href={k.idxUrl || k.agentPage}
               target="_blank"
               rel="noopener"
               className="inline-flex items-center gap-2 rounded-full bg-palm text-sand-50 font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-palm/90 transition-colors"

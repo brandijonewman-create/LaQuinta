@@ -5,7 +5,7 @@ import pathLib from 'path';
 import { quizCollection, valuationCollection, leadCollection } from '@/lib/mongodb';
 import { scoreQuiz } from '@/lib/quiz-matcher';
 import { getMagnet } from '@/lib/lead-magnets';
-import { sendQuizLeadOwnerEmail, sendQuizLeadConfirmationEmail, sendCollaboratorApplicationEmail, sendContactWelcomeEmail, sendContactPartnerEmail } from '@/lib/email';
+import { sendQuizLeadOwnerEmail, sendQuizLeadConfirmationEmail, sendCollaboratorApplicationEmail, sendContactWelcomeEmail, sendContactPartnerEmail, sendRealEstateLeadEmail } from '@/lib/email';
 import { rateLimit, maybePrune } from '@/lib/rate-limit';
 
 const PASSPHRASE = process.env.LEADS_ACCESS_KEY || process.env.LEAD_RETRIEVAL_PASSPHRASE || '';
@@ -84,6 +84,10 @@ async function handleLeadsGate(request) {
     meta: await clientMeta(request),
   };
   try { await (await leadCollection()).insertOne(doc); } catch { return err('Database error.', 500); }
+
+  // Awaited: on Vercel, work left running after the response can be stopped.
+  const sent = await sendRealEstateLeadEmail({ kind: 'download', name, email, phone, rows: [['Download', assetTitle || assetSlug]] }).catch((e) => ({ ok: false, error: e?.message }));
+  console.log('[email/gate]', sent);
 
   // Market report PDFs are generated per ZIP and served only with this lead id.
   const report = /^market-report:(\d{5})-q3-2026$/.exec(assetSlug);
@@ -202,6 +206,12 @@ async function handleQuizGate(request) {
     return err('Database error.', 500);
   }
 
+  const sent = await sendRealEstateLeadEmail({
+    kind: 'community quiz', name: fullName, email, phone,
+    rows: [['Matched community', result?.top?.name], ['Runners-up', (result?.runnersUp || []).map((r) => r.name).join(', ')], ['ZIP', zip]],
+  }).catch((e) => ({ ok: false, error: e?.message }));
+  console.log('[email/quiz-gate]', sent);
+
   return json({ ok: true, id: submission.id, ...result });
 }
 
@@ -254,6 +264,11 @@ async function handleValuation(request) {
     notes: cleanString(body.notes, 2000), meta: await clientMeta(request),
   };
   try { await (await valuationCollection()).insertOne(submission); } catch { return err('Database error.', 500); }
+  const sent = await sendRealEstateLeadEmail({
+    kind: 'home valuation', name: submission.name, email, phone: submission.phone,
+    rows: [['Address', submission.address], ['Community', submission.community], ['Square feet', submission.sqft], ['Beds', submission.beds], ['Baths', submission.baths], ['Notes', submission.notes]],
+  }).catch((e) => ({ ok: false, error: e?.message }));
+  console.log('[email/valuation]', sent);
   return json({ ok: true, id: submission.id });
 }
 
@@ -306,8 +321,8 @@ async function handleLeadsMagnet(request) {
 
   const downloadUrl = gatedDownloadUrl(slug, submission.id);
 
-  // Fire-and-forget email sends; do not block response.
-  Promise.allSettled([
+  // Awaited: on Vercel, work left running after the response can be stopped.
+  await Promise.allSettled([
     sendQuizLeadOwnerEmail({ name, email, phone, matchedCommunity: community, runnersUp, quizAnswers }),
     sendQuizLeadConfirmationEmail({ name, email, matchedCommunity: community, downloadUrl, baseUrl: BASE_URL }),
   ]).then((res) => {
@@ -358,7 +373,7 @@ async function handleContact(request) {
   try { await (await leadCollection()).insertOne(submission); }
   catch { return err('Database error.', 500); }
 
-  Promise.allSettled([
+  await Promise.allSettled([
     sendContactWelcomeEmail({ name, email, subject, message, baseUrl: BASE_URL }),
     sendContactPartnerEmail({ name, email, phone, subject, message, page, baseUrl: BASE_URL }),
   ]).then((res) => {
