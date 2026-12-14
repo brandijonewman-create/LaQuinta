@@ -1,8 +1,15 @@
 import { MARKET_DISCLAIMER } from '@/lib/site-config';
+import { partner } from '@/lib/exclusive-partner';
+
+// Names the Real Estate Collaborator when the seat is signed (Brandi Jo, Dec 14, 2026).
+const k = partner.status === 'signed' ? partner.signed : null;
+const NAMED_DISCLAIMER = k
+  ? `Estimate only. Verify with ${k.name}, our California-licensed realtor (${k.license}), before transacting.`
+  : MARKET_DISCLAIMER;
 import { Info } from 'lucide-react';
 
 export default function Disclaimer({ children, variant = 'card' }) {
-  const message = children || MARKET_DISCLAIMER;
+  const message = children || NAMED_DISCLAIMER;
   if (variant === 'inline') {
     return (
       <p className="text-[11px] uppercase tracking-[0.18em] text-foreground/55 italic">{message}</p>
