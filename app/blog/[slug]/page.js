@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import CollaboratorHeadshot from '@/components/collaborators/collaborator-headshot';
 import { getPost, getPostSlugs } from '@/lib/blog';
@@ -81,7 +82,9 @@ export default function BlogPostPage({ params }) {
       <JsonLd data={faqData} />
       <JsonLd data={crumbData} />
 
-      <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt} />
+      <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
+        <RealtorHeroCard tone="dark" />
+      </PageHero>
       <section className="container py-16 lg:py-24 max-w-3xl">
         <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: fm.title }]} />
 
@@ -140,6 +143,8 @@ export default function BlogPostPage({ params }) {
             </dl>
           </div>
         )}
+
+        <div className="mt-16"><RealtorHeroCard tone="light" placement="after_faq" /></div>
 
         {/* About the Author. Every article is authored by the site's
             publisher until additional strategic partners contribute; links to

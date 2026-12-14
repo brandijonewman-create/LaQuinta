@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ContextualContactForm from '@/components/contextual-contact-form';
 import DirectorySearch from '@/components/directory/directory-search';
@@ -50,6 +51,7 @@ export default function DirectoryPage() {
           <a href="#add-your-business" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Add your business free</a>
           <Link href="/collaborators" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Become a Collaborator</Link>
         </div>
+        <RealtorHeroCard tone="light" />
       </PageHero>
 
       <section className="container py-10 lg:py-12">

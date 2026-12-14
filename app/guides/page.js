@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { getAllGuides } from '@/lib/blog';
 import { ArrowUpRight } from 'lucide-react';
@@ -25,6 +26,7 @@ export default function GuidesIndexPage() {
         >
           Find Your Lifestyle Profile <ArrowUpRight size={14} />
         </Link>
+        <RealtorHeroCard tone="light" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Guides' }]} />

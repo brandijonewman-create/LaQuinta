@@ -1,4 +1,5 @@
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import QuizClient from './QuizClient';
 
@@ -14,8 +15,9 @@ export default function QuizPage() {
       <PageHero
         eyebrow="Find Your Community"
         title={'Twenty-eight communities. One match.'}
-        subtitle="Six questions: the kind of community, setting, design era, character, real-estate footprint, and how you&rsquo;ll actually use the home. We&rsquo;ll match you to the La Quinta community that fits best, plus two runners-up."
-      />
+        subtitle="Six questions: the kind of community, setting, design era, character, real-estate footprint, and how you&rsquo;ll actually use the home. We&rsquo;ll match you to the La Quinta community that fits best, plus two runners-up.">
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-14 lg:py-20">
         <Breadcrumbs items={[{ label: 'Community Quiz' }]} />
         <div className="mt-10">

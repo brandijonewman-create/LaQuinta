@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import LeadGate from '@/components/lead-gate';
 import ThinPageIntro from '@/components/shared/thin-page-intro';
@@ -65,7 +66,9 @@ export default function GuidePage({ params }) {
       <JsonLd data={faqData} />
       <JsonLd data={crumbData} />
 
-      <PageHero variant="image" image={fm.cover} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt} />
+      <PageHero variant="image" image={fm.cover} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
+        <RealtorHeroCard tone="dark" />
+      </PageHero>
 
       <section className="container pt-10 max-w-3xl">
         <Breadcrumbs items={[{ label: 'Guides', href: '/guides' }, { label: fm.title }]} />
@@ -134,6 +137,8 @@ export default function GuidePage({ params }) {
       {preview?.faqs && preview.faqs.length > 0 ? (
         <ThinPageFaq faqs={preview.faqs} />
       ) : null}
+
+      <section className="container pb-10 max-w-3xl"><RealtorHeroCard tone="light" placement="after_faq" /></section>
 
       <section className="container pb-16 max-w-3xl">
         <Link href="/guides" className="text-xs uppercase tracking-[0.22em] text-terracotta hover:text-palm">

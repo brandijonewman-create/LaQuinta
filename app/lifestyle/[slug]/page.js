@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { JsonLd, articleSchema, faqSchema, breadcrumbSchema } from '@/lib/json-ld';
 import { getLifestylePage, getLifestyleSlugs } from '@/lib/content/lifestyle-content';
@@ -94,8 +95,9 @@ export default function LifestylePage({ params }) {
         title={page.title}
         subtitle={page.tagline}
         imageAlt={page.imageAlt}
-        credit="AI-generated image"
-      />
+        credit="AI-generated image">
+        <RealtorHeroCard tone="dark" />
+      </PageHero>
 
       <section className="container pt-10 max-w-3xl">
         <Breadcrumbs
@@ -129,6 +131,8 @@ export default function LifestylePage({ params }) {
             </dl>
           </div>
         )}
+
+        <div className="mt-14"><RealtorHeroCard tone="light" placement="after_faq" /></div>
 
         {Array.isArray(page.related) && page.related.length > 0 && (
           <div className="mt-14 border-t border-border pt-10">

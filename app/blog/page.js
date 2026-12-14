@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { getAllPosts } from '@/lib/blog';
 import { ArrowUpRight } from 'lucide-react';
@@ -17,8 +18,9 @@ export default function BlogIndexPage() {
       <PageHero
         eyebrow="From the Blog"
         title="Long-form coverage of La Quinta golf and lifestyle."
-        subtitle="Community deep-dives, architect profiles, and honest market commentary."
-      />
+        subtitle="Community deep-dives, architect profiles, and honest market commentary.">
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Blog' }]} />
 

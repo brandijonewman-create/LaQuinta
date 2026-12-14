@@ -5,6 +5,7 @@
 
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import DownloadGate from '@/components/forms/download-gate';
 import { LEAD_MAGNETS, getMagnet } from '@/lib/lead-magnets';
@@ -35,8 +36,9 @@ export default function DownloadPage({ params }) {
       <PageHero
         eyebrow="Download"
         title={m.label}
-        subtitle={`A printable, ${m.requirePhone ? '8-section' : '8-section'} guide covering the course, the club, the real-estate character, and the questions to ask before you commit.`}
-      />
+        subtitle={`A printable, ${m.requirePhone ? '8-section' : '8-section'} guide covering the course, the club, the real-estate character, and the questions to ask before you commit.`}>
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Downloads' }, { label: m.label }]} />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-10">
