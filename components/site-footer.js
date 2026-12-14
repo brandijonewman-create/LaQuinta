@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { NAMED_DISCLAIMER } from '@/lib/realtor-disclaimer';
 import { NAV_FOOTER, site, owner, MARKET_DISCLAIMER } from '@/lib/site-config';
 import FooterConsentLink from '@/components/shared/footer-consent-link';
 
@@ -48,7 +49,7 @@ export default function SiteFooter() {
           <p className="text-[11px] leading-relaxed text-sand-50/55 max-w-4xl">
             <span className="text-gold/90 uppercase tracking-[0.22em] mr-2">Disclosure</span>
             {site.name} is a lifestyle guide operated by {owner.fullName}. We are not a real estate brokerage. Buying and selling inquiries go to one California-licensed realtor, our Real Estate Collaborator. Any community, club, or market figure referenced is informational only.{' '}
-            {MARKET_DISCLAIMER}
+            {NAMED_DISCLAIMER}
           </p>
           <p className="mt-3 text-[11px] text-sand-50/70">
             Business or club with news in La Quinta? Email{' '}

@@ -1,8 +1,9 @@
 import { MARKET_DISCLAIMER } from '@/lib/site-config';
+import { NAMED_DISCLAIMER } from '@/lib/realtor-disclaimer';
 import { Info } from 'lucide-react';
 
 export default function Disclaimer({ children, variant = 'card' }) {
-  const message = children || MARKET_DISCLAIMER;
+  const message = children || NAMED_DISCLAIMER;
   if (variant === 'inline') {
     return (
       <p className="text-[11px] uppercase tracking-[0.18em] text-foreground/55 italic">{message}</p>

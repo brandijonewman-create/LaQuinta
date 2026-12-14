@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
 import { Button } from '@/components/ui/button';
@@ -29,7 +30,9 @@ export default function HomesForSaleIndex() {
         eyebrow="Homes for Sale"
         title="Where to find current La Quinta listings."
         subtitle="This site is a lifestyle guide to La Quinta’s golf communities. Current listings, private showings, and buyer representation are handled by a licensed California real-estate professional. Tell us what you’re looking for and we’ll put you in touch with a California-licensed realtor."
-      />
+      >
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Homes for Sale' }]} />
 

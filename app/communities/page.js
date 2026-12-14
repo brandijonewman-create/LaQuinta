@@ -1,4 +1,5 @@
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import CommunitiesGrid from '@/components/communities-grid';
 import { communities } from '@/lib/site-config';
@@ -25,7 +26,9 @@ export default function CommunitiesIndexPage() {
         eyebrow="Communities"
         title={'La Quinta\u2019s golf and gated communities.'}
         subtitle="An editorial guide to the flagship private clubs, semi-private clubs, resort residences, active-adult and gated residential HOAs across La Quinta: with listings and private tours arranged by a licensed California real-estate professional."
-      />
+      >
+        <RealtorHeroCard tone="light" />
+      </PageHero>
 
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Communities' }]} />

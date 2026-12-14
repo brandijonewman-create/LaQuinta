@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import { NAMED_DISCLAIMER_SHORT } from '@/lib/realtor-disclaimer';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
 import { Button } from '@/components/ui/button';
@@ -12,8 +14,7 @@ import { JsonLd, placeSchema, faqSchema, breadcrumbSchema } from '@/lib/json-ld'
 // Short-form disclaimer used in the compact sidebar Price Band card. The
 // long-form MARKET_DISCLAIMER already appears via <Disclaimer /> in the main
 // article column, so this only needs to be a compressed reminder.
-const MARKET_DISCLAIMER_SHORT =
-  'Directional pricing only. Verify with a California-licensed real estate professional.';
+const MARKET_DISCLAIMER_SHORT = NAMED_DISCLAIMER_SHORT;
 
 export function generateStaticParams() {
   return communities.map((c) => ({ slug: c.slug }));
@@ -74,7 +75,9 @@ export default function CommunityDetailPage({ params }) {
         eyebrow={community.city}
         title={community.name}
         subtitle={content.tagline}
-      />
+      >
+        <RealtorHeroCard tone="dark" />
+      </PageHero>
 
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Communities', href: '/communities' }, { label: community.name }]} />
@@ -188,6 +191,8 @@ export default function CommunityDetailPage({ params }) {
 
             <Disclaimer />
 
+            <RealtorHeroCard tone="light" placement="after_disclaimer" />
+
             {Array.isArray(content.faqs) && content.faqs.length > 0 && (
               <div className="border-t border-border pt-10">
                 <h2 className="font-serif text-3xl text-palm mb-6">Frequently asked</h2>
@@ -201,6 +206,8 @@ export default function CommunityDetailPage({ params }) {
                 </dl>
               </div>
             )}
+
+            <RealtorHeroCard tone="light" placement="after_faq" />
 
             {Array.isArray(content.searchIntents) && content.searchIntents.length > 0 && (
               <div className="border-t border-border pt-10">
@@ -297,6 +304,8 @@ export default function CommunityDetailPage({ params }) {
                 </ul>
               </div>
             )}
+
+            <RealtorHeroCard tone="light" stacked placement="sidebar" />
 
             <div className="bg-palm text-sand-50 p-6">
               <div className="text-xs uppercase tracking-[0.28em] text-gold mb-3">Find Your Community</div>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
 import { market } from '@/lib/site-config';
@@ -18,7 +19,9 @@ export default function MarketReportsIndex() {
         eyebrow="Market Reports"
         title="Honest market context for La Quinta."
         subtitle="Quarterly reports for the 92253 ZIP: ranges only, with the verify-with-a-licensed-pro disclaimer."
-      />
+      >
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Market Reports' }]} />
         <div className="max-w-2xl mt-10">
