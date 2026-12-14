@@ -68,7 +68,7 @@ export default function BlogPostPage({ params }) {
   // Author: every article is attributed to the site's publisher until
   // additional strategic partners contribute. Rendered as plain text (the
   // collaborators section is deactivated), so no profile link.
-  const articleData = articleSchema(post, 'blog', author);
+  const articleData = articleSchema(post, 'blog', null);
   const faqData = faqSchema(fm.faq);
   const crumbData = breadcrumbSchema([
     { name: 'Home', url: '/' },
@@ -91,15 +91,10 @@ export default function BlogPostPage({ params }) {
         {/* Byline. Every article is attributed to the site's publisher,
             rendered as plain text with a headshot (no profile link). */}
         <div className="mt-8 flex items-center gap-3 text-sm text-foreground/70">
-          <span className="w-9 h-9 rounded-full overflow-hidden bg-sand-100 border border-border flex-shrink-0">
-            <img src={author.image} alt={author.name} className="w-full h-full object-cover" />
-          </span>
+          <span className="w-9 h-9 rounded-full bg-palm text-gold flex items-center justify-center font-serif text-sm flex-shrink-0" aria-hidden="true">LQ</span>
           <span>
             <span className="block text-foreground/55 text-[11px] uppercase tracking-[0.2em]">By</span>
-            <span className="block text-palm font-medium">
-              {author.name}
-              {author.title ? <span className="text-foreground/55 font-normal">, {author.title}</span> : null}
-            </span>
+            <span className="block text-palm font-medium">The La Quinta Golf Lifestyle Team</span>
           </span>
           <span className="text-foreground/30">·</span>
           <span className="text-foreground/65">{formatDate(fm.date)}</span>
@@ -146,32 +141,6 @@ export default function BlogPostPage({ params }) {
 
         <div className="mt-16"><RealtorHeroCard tone="light" placement="after_faq" /></div>
 
-        {/* About the Author. Every article is authored by the site's
-            publisher until additional strategic partners contribute; links to
-            the About page for the full bio. */}
-        <aside className="mt-16 border-t border-border pt-10" aria-labelledby="about-the-author">
-          <div className="text-[11px] uppercase tracking-[0.22em] text-terracotta mb-4" id="about-the-author">
-            About the Author
-          </div>
-          <div className="grid grid-cols-[88px_1fr] md:grid-cols-[120px_1fr] gap-5 md:gap-7 bg-sand-50 border border-border p-6 md:p-8">
-            <div className="aspect-square rounded-xl overflow-hidden bg-sand-100 border border-border">
-              <img src={author.image} alt={author.name} className="w-full h-full object-cover" />
-            </div>
-            <div>
-              <div className="font-serif text-2xl text-palm leading-tight">{author.name}</div>
-              <div className="text-sm text-foreground/70 mt-1">{author.title}</div>
-              {author.bio ? (
-                <p className="text-sm text-foreground/80 leading-relaxed mt-3">{author.bio}</p>
-              ) : null}
-              <Link
-                href={author.url || '/about'}
-                className="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.22em] text-terracotta hover:text-palm transition-colors"
-              >
-                More about the publisher &rarr;
-              </Link>
-            </div>
-          </div>
-        </aside>
 
         <div className="mt-14">
           <Link href="/blog" className="text-xs uppercase tracking-[0.22em] text-terracotta hover:text-palm">&larr; All posts</Link>
