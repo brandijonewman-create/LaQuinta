@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
 import { Button } from '@/components/ui/button';
@@ -74,7 +75,9 @@ export default function CommunityDetailPage({ params }) {
         eyebrow={community.city}
         title={community.name}
         subtitle={content.tagline}
-      />
+      >
+        <RealtorHeroCard tone="dark" />
+      </PageHero>
 
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Communities', href: '/communities' }, { label: community.name }]} />

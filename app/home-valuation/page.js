@@ -1,4 +1,5 @@
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ValuationForm from '@/components/forms/valuation-form';
 import Disclaimer from '@/components/shared/disclaimer';
@@ -16,7 +17,9 @@ export default function ValuationPage() {
         eyebrow="Home Valuation"
         title="Honest range valuation for your La Quinta home."
         subtitle="A no-cost range opinion delivered by a California-licensed realtor. No automated AVM gimmicks."
-      />
+      >
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Home Valuation' }]} />
         <div className="max-w-2xl mt-8 mb-10"><Disclaimer /></div>

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
 import ThinPageIntro from '@/components/shared/thin-page-intro';
@@ -42,7 +43,9 @@ export default function HomesForSaleFilterPage({ params }) {
         eyebrow="Homes for Sale"
         title={copy.heroTitle}
         subtitle={copy.heroSubtitle}
-      />
+      >
+        <RealtorHeroCard tone="light" />
+      </PageHero>
 
       <section className="container pt-10">
         <Breadcrumbs

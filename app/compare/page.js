@@ -1,4 +1,5 @@
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ComingSoon from '@/components/shared/coming-soon';
 
@@ -15,7 +16,9 @@ export default function ComparePage() {
         eyebrow="Compare"
         title="Two clubs, side by side."
         subtitle="Compare any two La Quinta private communities across architecture, courses, membership, and real-estate character."
-      />
+      >
+        <RealtorHeroCard tone="light" />
+      </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Compare' }]} />
         <div className="mt-10 max-w-3xl">

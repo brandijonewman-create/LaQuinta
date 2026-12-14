@@ -78,7 +78,7 @@ export default function GlobalContactSection() {
 
   const subject = deriveSubject(pathname);
   return (
-    <div className="bg-sand-50/40 border-t border-border">
+    <div id="contact" className="bg-sand-50/40 border-t border-border scroll-mt-24">
       <ContextualContactForm subject={subject} />
     </div>
   );

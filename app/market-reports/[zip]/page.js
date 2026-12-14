@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import PageHero from '@/components/shared/page-hero';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
 import LeadGate from '@/components/lead-gate';
@@ -82,7 +83,9 @@ export default function MarketReportZipPage({ params }) {
         eyebrow={`ZIP ${params.zip} · Q3 2026`}
         title={`La Quinta · ${params.zip} Market Report`}
         subtitle={copy.metaDescription}
-      />
+      >
+        <RealtorHeroCard tone="light" />
+      </PageHero>
 
       <section className="container pt-10">
         <Breadcrumbs
