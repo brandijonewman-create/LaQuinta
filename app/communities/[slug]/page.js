@@ -191,6 +191,8 @@ export default function CommunityDetailPage({ params }) {
 
             <Disclaimer />
 
+            <RealtorHeroCard tone="light" placement="after_disclaimer" />
+
             {Array.isArray(content.faqs) && content.faqs.length > 0 && (
               <div className="border-t border-border pt-10">
                 <h2 className="font-serif text-3xl text-palm mb-6">Frequently asked</h2>
@@ -204,6 +206,8 @@ export default function CommunityDetailPage({ params }) {
                 </dl>
               </div>
             )}
+
+            <RealtorHeroCard tone="light" placement="after_faq" />
 
             {Array.isArray(content.searchIntents) && content.searchIntents.length > 0 && (
               <div className="border-t border-border pt-10">
