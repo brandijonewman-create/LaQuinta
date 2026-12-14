@@ -8,13 +8,13 @@
 
 import { partner } from '@/lib/exclusive-partner';
 
-function track(action) {
+function track(action, placement) {
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-    try { window.gtag('event', 'realtor_click', { placement: 'hero', action }); } catch (_) {}
+    try { window.gtag('event', 'realtor_click', { placement, action }); } catch (_) {}
   }
 }
 
-export default function RealtorHeroCard({ tone = 'dark' }) {
+export default function RealtorHeroCard({ tone = 'dark', stacked = false, placement = 'hero' }) {
   const k = partner.signed;
   if (partner.status !== 'signed' || !k) return null;
 
@@ -24,9 +24,8 @@ export default function RealtorHeroCard({ tone = 'dark' }) {
   return (
     <div
       className={
-        dark
-          ? 'flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 max-w-2xl bg-ink/55 backdrop-blur-sm border border-white/15 p-4 sm:p-5'
-          : 'flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 max-w-2xl bg-white border border-border p-4 sm:p-5'
+        (stacked ? 'flex flex-col gap-4 p-5 ' : 'flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 max-w-2xl p-4 sm:p-5 ') +
+        (dark ? 'bg-ink/55 backdrop-blur-sm border border-white/15' : 'bg-white border border-border')
       }
     >
       <div className="flex items-center gap-4 flex-1 min-w-0">
@@ -52,19 +51,19 @@ export default function RealtorHeroCard({ tone = 'dark' }) {
           </p>
         </div>
       </div>
-      <div className="flex sm:flex-col gap-2 shrink-0">
+      <div className={stacked ? 'flex flex-col gap-2' : 'flex sm:flex-col gap-2 shrink-0'}>
         <a
           href={k.idxUrl || k.website}
           target="_blank"
           rel="noopener"
-          onClick={() => track('see_homes')}
+          onClick={() => track('see_homes', placement)}
           className="whitespace-nowrap text-center rounded-none bg-gold text-palm px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] hover:bg-sand-50 transition"
         >
           See homes for sale
         </a>
         <a
           href="#contact"
-          onClick={() => track('ask')}
+          onClick={() => track('ask', placement)}
           className={
             dark
               ? 'whitespace-nowrap text-center rounded-none border border-white/60 text-white px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] hover:bg-white hover:text-palm transition'

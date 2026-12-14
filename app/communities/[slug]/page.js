@@ -301,6 +301,8 @@ export default function CommunityDetailPage({ params }) {
               </div>
             )}
 
+            <RealtorHeroCard tone="light" stacked placement="sidebar" />
+
             <div className="bg-palm text-sand-50 p-6">
               <div className="text-xs uppercase tracking-[0.28em] text-gold mb-3">Find Your Community</div>
               <p className="text-sm text-sand-50/85 leading-relaxed mb-4">
