@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import { NAMED_DISCLAIMER_SHORT } from '@/lib/realtor-disclaimer';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
@@ -13,8 +14,7 @@ import { JsonLd, placeSchema, faqSchema, breadcrumbSchema } from '@/lib/json-ld'
 // Short-form disclaimer used in the compact sidebar Price Band card. The
 // long-form MARKET_DISCLAIMER already appears via <Disclaimer /> in the main
 // article column, so this only needs to be a compressed reminder.
-const MARKET_DISCLAIMER_SHORT =
-  'Directional pricing only. Verify with a California-licensed real estate professional.';
+const MARKET_DISCLAIMER_SHORT = NAMED_DISCLAIMER_SHORT;
 
 export function generateStaticParams() {
   return communities.map((c) => ({ slug: c.slug }));

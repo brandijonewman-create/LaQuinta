@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
+import { NAMED_DISCLAIMER } from '@/lib/realtor-disclaimer';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import Disclaimer from '@/components/shared/disclaimer';
@@ -66,8 +67,7 @@ export default function HomesForSaleFilterPage({ params }) {
             Current La Quinta listings, private showings, and buyer
             representation are provided by a licensed California real-estate
             professional. Tell us what you&rsquo;re looking for and we&rsquo;ll
-            connect you. Estimate only, verify with a licensed California
-            real-estate professional before transacting.
+            connect you. {NAMED_DISCLAIMER}
           </Disclaimer>
           <div className="mt-8">
             <Link
