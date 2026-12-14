@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import ContextualContactForm from './contextual-contact-form';
+import { partner } from '@/lib/exclusive-partner';
 import { communities, architects } from '@/lib/site-config';
 
 // Pages that already contain their own primary form or would be inappropriate
@@ -79,7 +80,7 @@ export default function GlobalContactSection() {
   const subject = deriveSubject(pathname);
   return (
     <div id="contact" className="bg-sand-50/40 border-t border-border scroll-mt-24">
-      <ContextualContactForm subject={subject} />
+      <ContextualContactForm subject={subject} realtor={partner.status === 'signed' ? partner.signed : undefined} />
     </div>
   );
 }
