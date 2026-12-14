@@ -87,17 +87,17 @@ export default function ContextualContactForm({
   const isCompact = variant === 'compact';
 
   const dark = Boolean(realtor);
-  const labelCls = dark ? 'text-[11px] uppercase tracking-[0.22em] text-sand-50/70' : 'text-[11px] uppercase tracking-[0.22em] text-foreground/60';
+  const labelCls = dark ? 'text-[11px] uppercase tracking-[0.22em] text-palm/70' : 'text-[11px] uppercase tracking-[0.22em] text-foreground/60';
   const inputCls = dark
-    ? 'mt-2 w-full border-b border-sand-50/40 bg-transparent py-2 text-white focus:outline-none focus:border-gold transition-colors'
+    ? 'mt-2 w-full border-b border-palm/30 bg-transparent py-2 text-palm focus:outline-none focus:border-gold transition-colors'
     : 'mt-2 w-full border-b border-border bg-transparent py-2 text-palm focus:outline-none focus:border-terracotta transition-colors';
   const areaCls = dark
-    ? 'mt-2 w-full border border-sand-50/40 bg-white/5 p-3 text-white placeholder:text-sand-50/45 focus:outline-none focus:border-gold transition-colors'
+    ? 'mt-2 w-full border border-palm/25 bg-white p-3 text-palm placeholder:text-foreground/40 focus:outline-none focus:border-gold transition-colors'
     : 'mt-2 w-full border border-border bg-transparent p-3 text-palm focus:outline-none focus:border-terracotta transition-colors';
 
   return (
-    <section id={formId} className={dark ? 'bg-palm text-sand-50' : ''}>
-     <div className={dark ? 'container py-16 lg:py-20 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start' : 'container py-16 lg:py-24'}>
+    <section id={formId} className={dark ? 'container py-16 lg:py-20' : ''}>
+     <div className={dark ? 'bg-sand-100 border-2 border-gold p-6 sm:p-10 lg:p-12 grid lg:grid-cols-12 gap-10 lg:gap-14 items-start shadow-sm' : 'container py-16 lg:py-24'}>
       {dark && (
         <div className="lg:col-span-4 flex lg:flex-col items-center lg:items-start gap-5">
           {realtor.photo && (
@@ -106,12 +106,12 @@ export default function ContextualContactForm({
           )}
           <div>
             <div className="text-[10px] uppercase tracking-[0.26em] text-gold">Your La Quinta realtor</div>
-            <div className="font-serif text-2xl text-white mt-1">{realtor.name}</div>
-            <p className="text-sm text-sand-50/75 mt-2 leading-relaxed">La Quinta Country Club member since 2000. Selling La Quinta golf homes since 2007.</p>
-            <p className="text-[11px] text-sand-50/55 mt-2">{realtor.brokerage} &middot; {realtor.license}</p>
+            <div className="font-serif text-2xl text-palm mt-1">{realtor.name}</div>
+            <p className="text-sm text-foreground/75 mt-2 leading-relaxed">La Quinta Country Club member since 2000. Selling La Quinta golf homes since 2007.</p>
+            <p className="text-[11px] text-foreground/55 mt-2">{realtor.brokerage} &middot; {realtor.license}</p>
             {(realtor.idxUrl || realtor.website) && (
               <a href={realtor.idxUrl || realtor.website} target="_blank" rel="noopener"
-                className="inline-block mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-gold underline underline-offset-4 hover:text-white">
+                className="inline-block mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-palm underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark">
                 See homes for sale
               </a>
             )}
@@ -121,12 +121,12 @@ export default function ContextualContactForm({
       <div className={dark ? 'lg:col-span-8' : 'mx-auto max-w-2xl'}>
         <div className={dark ? 'flex items-center mb-4' : 'editorial-eyebrow mb-4'}>
           <span className="editorial-rule" />
-          <span className={dark ? 'text-xs uppercase tracking-[0.32em] text-gold' : ''}>{eyebrow || site.name}</span>
+          <span className={dark ? 'text-xs uppercase tracking-[0.32em] text-gold-dark' : ''}>{eyebrow || site.name}</span>
         </div>
-        <h2 className={dark ? 'font-serif text-3xl md:text-4xl text-white leading-tight' : 'font-serif text-3xl md:text-4xl text-palm leading-tight'}>
+        <h2 className={dark ? 'font-serif text-3xl md:text-4xl text-palm leading-tight' : 'font-serif text-3xl md:text-4xl text-palm leading-tight'}>
           {derivedHeadline}
         </h2>
-        <p className={dark ? 'text-sand-50/80 leading-relaxed mt-4' : 'text-foreground/70 leading-relaxed mt-4'}>{derivedIntro}</p>
+        <p className={dark ? 'text-foreground/75 leading-relaxed mt-4' : 'text-foreground/70 leading-relaxed mt-4'}>{derivedIntro}</p>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-4" noValidate>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -180,7 +180,7 @@ export default function ContextualContactForm({
           </label>
 
           {status === 'error' && (
-            <p className={dark ? 'text-sm text-gold' : 'text-sm text-terracotta'}>{error}</p>
+            <p className={dark ? 'text-sm text-terracotta' : 'text-sm text-terracotta'}>{error}</p>
           )}
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
@@ -188,12 +188,12 @@ export default function ContextualContactForm({
               type="submit"
               disabled={status === 'sending'}
               className={realtor
-                ? 'inline-flex items-center gap-2 bg-gold text-palm font-semibold px-7 py-3.5 text-sm uppercase tracking-[0.22em] hover:bg-sand-50 transition-colors disabled:opacity-60'
+                ? 'inline-flex items-center gap-2 bg-palm text-sand-50 font-semibold px-7 py-3.5 text-sm uppercase tracking-[0.22em] hover:bg-gold hover:text-palm transition-colors disabled:opacity-60'
                 : 'inline-flex items-center gap-2 bg-palm text-sand-50 px-6 py-3 text-sm uppercase tracking-[0.22em] hover:bg-gold hover:text-palm transition-colors disabled:opacity-60'}
             >
               {status === 'sending' ? 'Sending\u2026' : (submitLabel || 'Send message')}
             </button>
-            <span className={dark ? 'text-xs text-sand-50/60' : 'text-xs text-foreground/55'}>
+            <span className={dark ? 'text-xs text-foreground/60' : 'text-xs text-foreground/55'}>
               {realtor ? `Your note goes straight to ${first}.` : 'Your note goes to our team and the Collaborator featured on this page.'}
             </span>
           </div>
