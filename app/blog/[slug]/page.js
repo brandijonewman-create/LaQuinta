@@ -16,6 +16,7 @@ import ArticlePromoCards from '@/components/promo/article-promo-cards';
 import FeaturedServiceBlock from '@/components/promo/featured-service-block';
 import { featuredServiceFor } from '@/lib/featured-service';
 import { getCategory } from '@/lib/directory';
+import RealtorInlineForm from '@/components/blog/realtor-inline-form';
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -38,6 +39,24 @@ export function generateMetadata({ params }) {
       publishedTime: post.frontmatter.date,
     },
   };
+}
+
+// Split the article body so the inline realtor form sits inside the story
+// (Brandi Jo, Dec 15, 2026). The break goes before the third H2, or the
+// second when an article has only two. Headings inside code fences are
+// ignored. Returns null when there is no good break; the form then follows
+// the article body.
+function splitForInlineForm(content) {
+  const lines = content.split('\n');
+  const starts = [];
+  let fenced = false;
+  lines.forEach((line, i) => {
+    if (/^\s*(```|~~~)/.test(line)) fenced = !fenced;
+    else if (!fenced && /^##\s/.test(line)) starts.push(i);
+  });
+  const at = starts.length >= 3 ? starts[2] : starts.length === 2 ? starts[1] : -1;
+  if (at <= 0) return null;
+  return [lines.slice(0, at).join('\n'), lines.slice(at).join('\n')];
 }
 
 function formatDate(iso) {
@@ -66,6 +85,8 @@ export default function BlogPostPage({ params }) {
   } : null;
   // Kathy's photo card replaces the text realtor spot (Brandi Jo, Dec 14, 2026).
   const realtorFeatured = Boolean(featured?.collaborator && featured.service?.realtor);
+  const inlineParts = splitForInlineForm(post.content);
+  const mdxOptions = { mdxOptions: { remarkPlugins: [remarkGfm] } };
 
   // Author: every article is attributed to the site's publisher until
   // additional strategic partners contribute. Rendered as plain text (the
@@ -122,7 +143,18 @@ export default function BlogPostPage({ params }) {
           : <FeaturedServiceBlock {...featured} placement="top" />)}
 
         <article className="prose-editorial mt-10">
-          <MDXRemote source={post.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+          {inlineParts ? (
+            <>
+              <MDXRemote source={inlineParts[0]} components={mdxComponents} options={mdxOptions} />
+              <RealtorInlineForm subject={fm.title} />
+              <MDXRemote source={inlineParts[1]} components={mdxComponents} options={mdxOptions} />
+            </>
+          ) : (
+            <>
+              <MDXRemote source={post.content} components={mdxComponents} options={mdxOptions} />
+              <RealtorInlineForm subject={fm.title} />
+            </>
+          )}
         </article>
 
         {featured && (realtorFeatured
