@@ -103,7 +103,7 @@ export function FeaturedRealtorSlot() {
 
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <a
-                href="https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J"
+                href="/join?category=realtor"
                 className="inline-flex items-center gap-2 bg-gold text-palm font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-gold/90 transition-colors"
               >
                 Claim the Realtor spot <ArrowUpRight size={15} />

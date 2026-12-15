@@ -1,0 +1,13 @@
+import JoinForm from '@/components/join/JoinForm';
+
+// One page to become a Collaborator (Brandi Jo, Dec 10, 2026): short profile,
+// then payment on the same page. Not indexed: reached from the sales buttons.
+export const metadata = {
+  title: 'Become a Collaborator | La Quinta Golf Lifestyle',
+  description: 'Claim your category on La Quinta Golf Lifestyle. One business per category, $39 a month or $300 a year, founding rate locked while you stay.',
+  robots: { index: false, follow: true },
+};
+
+export default function JoinPage() {
+  return <JoinForm market="la-quinta" siteName="La Quinta Golf Lifestyle" />;
+}

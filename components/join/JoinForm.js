@@ -1,0 +1,254 @@
+'use client';
+
+// One-page Collaborator join (Brandi Jo, Dec 10, 2026): "Short profile, name,
+// contacts, market... just minimal stuff so they're not distracted" and then
+// payment on the same page through Stripe Embedded Checkout. The longer
+// onboarding questions come after payment, optional.
+
+import { useEffect, useRef, useState } from 'react';
+
+const STRIPE_PK = 'pk_live_51UUUbWD4xD3FuQP5kD4y4KSWOhDq5dQWgkwfmzNFy7s8fAn8mZbe69wXTTYJzqhS49jkExeQ7B46uficR3wqu9h300OpbkcoKA';
+// STRIPE_SECRET_KEY lives on the scottsdale project only, so every market's
+// form calls the scottsdale API.
+const API_HOST = 'https://scottsdalegolflifestyle.com';
+
+const MARKETS = [
+  ['scottsdale', 'Scottsdale'],
+  ['la-quinta', 'La Quinta'],
+  ['palm-beach', 'Palm Beaches'],
+  ['paradise-coast', 'Naples'],
+  ['gold-coast', 'Fort Lauderdale'],
+  ['venice', 'Venice'],
+  ['las-vegas-valley', 'Las Vegas'],
+  ['indian-wells', 'Indian Wells'],
+  ['palm-springs', 'Palm Springs'],
+  ['palm-desert-and-indian-wells', 'Palm Desert'],
+  ['east-valley', 'East Valley'],
+  ['north-san-diego-county', 'San Diego'],
+  ['mauritius', 'Mauritius'],
+  ['piney-woods', 'Piney Woods'],
+];
+
+const CATEGORIES = [
+  'Real estate agent',
+  'Mortgage lender',
+  'Title and escrow',
+  'Home and auto insurance',
+  'Home inspector',
+  'Real estate attorney',
+  'Estate planning and elder law attorney',
+  'Wealth management',
+  'CPA',
+  'Custom home builder',
+  'General contractor and remodeler',
+  'Kitchen and bath remodeling',
+  'Interior designer',
+  'Roofing and gutters',
+  'Windows and doors',
+  'Pool builder',
+  'Pool service',
+  'Landscaping',
+  'AC and heating',
+  'Plumber',
+  'Electrician',
+  'Pest control',
+  'Movers',
+  'Property management',
+  'Home watch',
+];
+
+function loadStripe() {
+  if (typeof window === 'undefined') return Promise.reject(new Error('no window'));
+  if (window.Stripe) return Promise.resolve(window.Stripe(STRIPE_PK));
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'https://js.stripe.com/v3/';
+    s.onload = () => resolve(window.Stripe(STRIPE_PK));
+    s.onerror = () => reject(new Error('Stripe did not load'));
+    document.head.appendChild(s);
+  });
+}
+
+function matchCategory(q) {
+  if (!q) return '';
+  const n = q.toLowerCase().replace(/[^a-z]/g, '');
+  if (/realtor|realestateagent|realestate$/.test(n)) return 'Real estate agent';
+  // Exact match first, so "real-estate-attorney" never lands on the realtor seat.
+  const exact = CATEGORIES.find((c) => c.toLowerCase().replace(/[^a-z]/g, '') === n);
+  if (exact) return exact;
+  return CATEGORIES.find((c) => c.toLowerCase().replace(/[^a-z]/g, '').startsWith(n.slice(0, 8))) || '';
+}
+
+export default function JoinForm({ market: siteMarket = 'scottsdale', siteName = 'Golf Lifestyle' }) {
+  const [step, setStep] = useState('profile'); // profile | pay | done | taken
+  const [form, setForm] = useState({ name: '', email: '', phone: '', business: '', market: siteMarket, category: '', billing: 'monthly' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(null);
+  const mountRef = useRef(null);
+  const checkoutRef = useRef(null);
+
+  const apiBase = siteMarket === 'scottsdale' ? '' : API_HOST;
+
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    const sessionId = p.get('session_id');
+    if (sessionId) {
+      setStep('confirming');
+      fetch(`${apiBase}/api/join?session_id=${encodeURIComponent(sessionId)}`)
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.ok && d.paid) {
+            setDone(d);
+            setStep('done');
+          } else {
+            setError('We could not confirm the payment. Nothing was charged twice; please try again.');
+            setStep('profile');
+          }
+        })
+        .catch(() => {
+          setError('We could not confirm the payment. Please refresh this page.');
+          setStep('profile');
+        });
+      return;
+    }
+    setForm((f) => ({
+      ...f,
+      market: MARKETS.some(([k]) => k === p.get('market')) ? p.get('market') : f.market,
+      category: matchCategory(p.get('category')) || f.category,
+      billing: p.get('plan') === 'annual' ? 'annual' : f.billing,
+    }));
+    return () => {
+      try { checkoutRef.current?.destroy(); } catch (_) {}
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+
+  async function startPayment(e) {
+    e.preventDefault();
+    setError('');
+    setBusy(true);
+    try {
+      const res = await fetch(`${apiBase}/api/join`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, returnBase: window.location.origin }),
+      });
+      const d = await res.json();
+      if (d.taken) {
+        setStep('taken');
+        setError(d.error);
+        return;
+      }
+      if (!d.ok) {
+        setError(d.error || 'Something went wrong. Please try again.');
+        return;
+      }
+      if (typeof window.gtag === 'function') {
+        try { window.gtag('event', 'collaborator_claim', { market: form.market, category: form.category, billing: form.billing }); } catch (_) {}
+      }
+      setStep('pay');
+      const stripe = await loadStripe();
+      const checkout = await stripe.initEmbeddedCheckout({ fetchClientSecret: async () => d.clientSecret });
+      checkoutRef.current = checkout;
+      checkout.mount(mountRef.current);
+    } catch (err) {
+      setError('Payment could not open. Please try again.');
+      setStep('profile');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const marketName = (MARKETS.find(([k]) => k === form.market) || [])[1] || siteName;
+  const price = form.billing === 'annual' ? '$300 a year' : '$39 a month';
+  const input = 'mt-1 w-full rounded-md border border-ink/20 bg-white px-4 py-3 text-base text-ink focus:border-ink focus:outline-none';
+  const label = 'block text-sm font-semibold text-ink';
+
+  if (step === 'done' && done) {
+    const onboard = `https://golflifestyle.net/onboard/?${new URLSearchParams({
+      name: done.name || '', email: done.email || '', market: done.market || '', business: done.business || '', category: done.category || '',
+    }).toString()}`;
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-16 md:py-24">
+        <p className="text-xs uppercase tracking-[0.22em] text-ink/60">Founding Collaborator</p>
+        <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">You&rsquo;re in, {done.name?.split(' ')[0] || 'welcome'}.</h1>
+        <p className="mt-6 text-lg leading-relaxed text-ink/80">
+          {done.business} holds the {done.category} seat on {done.marketName} Golf Lifestyle. Your receipt is on its way to {done.email}.
+        </p>
+        <p className="mt-4 text-lg leading-relaxed text-ink/80">
+          Next, add your logo, photos and bio so we can publish your profile and write your first article. It takes about five minutes.
+        </p>
+        <a href={onboard} className="mt-8 inline-flex rounded-full bg-ink px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white hover:opacity-90">
+          Finish your profile
+        </a>
+      </section>
+    );
+  }
+
+  return (
+    <section className="mx-auto max-w-2xl px-4 py-14 md:py-20">
+      <p className="text-xs uppercase tracking-[0.22em] text-ink/60">Founding Collaborator</p>
+      <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">Claim your category.</h1>
+      <p className="mt-5 text-lg leading-relaxed text-ink/80">
+        One business per category on each site. $39 a month or $300 a year, locked for life while you stay.
+      </p>
+
+      {step === 'confirming' && <p className="mt-10 text-lg text-ink/80">Confirming your payment&hellip;</p>}
+
+      {step === 'taken' && (
+        <div className="mt-10 rounded-lg border border-ink/15 bg-white p-6">
+          <p className="text-lg text-ink">{error}</p>
+          <p className="mt-3 text-ink/75">Pick another category or market, or reply to our email to join the waitlist for this seat.</p>
+          <button type="button" onClick={() => { setStep('profile'); setError(''); }} className="mt-5 rounded-full border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-wider text-ink">
+            Choose again
+          </button>
+        </div>
+      )}
+
+      {step === 'profile' && (
+        <form onSubmit={startPayment} className="mt-10 space-y-5">
+          <div className="grid gap-5 sm:grid-cols-2">
+            <label className={label}>Your name<input required autoComplete="name" value={form.name} onChange={set('name')} className={input} /></label>
+            <label className={label}>Business name<input required autoComplete="organization" value={form.business} onChange={set('business')} className={input} /></label>
+            <label className={label}>Email<input required type="email" autoComplete="email" value={form.email} onChange={set('email')} className={input} /></label>
+            <label className={label}>Phone<input required type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} className={input} /></label>
+            <label className={label}>Market
+              <select required value={form.market} onChange={set('market')} className={input}>
+                {MARKETS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+              </select>
+            </label>
+            <label className={label}>Category
+              <select required value={form.category} onChange={set('category')} className={input}>
+                <option value="">Choose your category</option>
+                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
+          </div>
+          <fieldset className="flex flex-wrap gap-3 pt-2">
+            {[['monthly', '$39 a month'], ['annual', '$300 a year, save $168']].map(([k, t]) => (
+              <label key={k} className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm font-semibold ${form.billing === k ? 'border-ink bg-ink text-white' : 'border-ink/30 text-ink'}`}>
+                <input type="radio" name="billing" value={k} checked={form.billing === k} onChange={set('billing')} className="sr-only" />
+                {t}
+              </label>
+            ))}
+          </fieldset>
+          {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
+          <button type="submit" disabled={busy} className="w-full rounded-full bg-ink px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-60">
+            {busy ? 'Checking your seat…' : `Continue to payment, ${price}`}
+          </button>
+          <p className="text-xs text-ink/60">We check that your category is open on {marketName} Golf Lifestyle before you pay.</p>
+        </form>
+      )}
+
+      <div className={step === 'pay' ? 'mt-10' : 'hidden'}>
+        <p className="mb-4 text-sm text-ink/70">
+          {form.business}, {form.category}, {marketName}. {price}.
+        </p>
+        <div ref={mountRef} />
+      </div>
+    </section>
+  );
+}
