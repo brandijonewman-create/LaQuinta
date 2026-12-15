@@ -37,7 +37,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
             <Point accent>One agent per site. The first yes holds the seat.</Point>
           </ul>
           <Link
-            href="https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J"
+            href="/join"
             onClick={() => trackEvent('promo_click', { placement: 'article', offer: 'realtor' })}
             className="mt-6 inline-flex items-center gap-2 bg-palm text-sand-50 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-palm-700 transition-colors"
           >
@@ -62,7 +62,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
           <span className="text-foreground/65">founding rate, locked for life while you stay</span>
         </p>
         <Link
-          href="https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J"
+          href="/join"
           onClick={() => trackEvent('promo_click', { placement: 'article', offer: 'collaborator' })}
           className="mt-5 inline-flex items-center gap-2 border border-palm text-palm px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-palm hover:text-sand-50 transition-colors"
         >

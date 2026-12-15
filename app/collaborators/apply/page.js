@@ -1,12 +1,9 @@
 import { redirect } from 'next/navigation';
 
-// No application step (Brandi Jo, Dec 9, 2026: claude/decision-2026-12-09-direct-checkout.md).
-// Old /collaborators/apply links go straight to the La Quinta Stripe checkout.
-const STRIPE_MONTHLY = 'https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J';
-const STRIPE_ANNUAL = 'https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K';
+// Every sales path opens the one-page join form: short profile, then payment
+// on the same page (Brandi Jo, Dec 10 and Dec 15, 2026).
+export const metadata = { robots: { index: false, follow: true } };
 
-export const metadata = { robots: { index: false, follow: false } };
-
-export default function CollaboratorApplyPage({ searchParams }) {
-  redirect(searchParams?.plan === 'annual' ? STRIPE_ANNUAL : STRIPE_MONTHLY);
+export default function ApplyRedirect({ searchParams }) {
+  redirect(searchParams?.plan === 'annual' ? '/join?plan=annual' : '/join');
 }

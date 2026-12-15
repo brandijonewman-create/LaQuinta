@@ -11,8 +11,8 @@ import { site } from '@/lib/site-config';
 // Every buy button opens Stripe checkout directly. No application step
 // (Brandi Jo, Dec 9, 2026: claude/decision-2026-12-09-direct-checkout.md).
 // Checkout asks the business category; a duplicate category is refunded.
-const STRIPE_MONTHLY = 'https://buy.stripe.com/bJe9AS8vJ2rTbhe7BFbEA0J';
-const STRIPE_ANNUAL = 'https://buy.stripe.com/cNifZg6nBaYpclicVZbEA0K';
+const STRIPE_MONTHLY = '/join';
+const STRIPE_ANNUAL = '/join?plan=annual';
 
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
@@ -148,7 +148,7 @@ export default function CollaboratorsPage() {
             $39 a month or $300 a year, the same founding rate as every Collaborator. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
-            href={STRIPE_MONTHLY}
+            href="/join?category=realtor"
             className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
           >
             Claim the Realtor spot, $39 a month
