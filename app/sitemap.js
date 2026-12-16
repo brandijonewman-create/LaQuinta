@@ -82,7 +82,7 @@ const PAGE_LAST_MODIFIED = {
   '/about':                '2026-06-08',
   '/communities':          '2026-06-08',
   '/architects':           '2026-06-08',
-  '/homes-for-sale':       '2026-06-08',
+  '/homes-for-sale':       '2026-12-16',
   '/golf-clubs':           '2026-06-08',
   '/market-reports':       '2026-06-08',
   '/desert-lifestyle-map': '2026-06-08',
