@@ -10,7 +10,6 @@ import { partner } from '@/lib/exclusive-partner';
 import { NAMED_DISCLAIMER } from '@/lib/realtor-disclaimer';
 import {
   kathyListings,
-  formatPrice,
   CHECKED_ON_LABEL,
   AGENT_PAGE,
 } from '@/lib/kathy-listings';
@@ -38,15 +37,12 @@ const filters = [
 ];
 
 const k = partner.status === 'signed' ? partner.signed : null;
-const prices = kathyListings.map((l) => l.price);
-const low = formatPrice(Math.min(...prices));
-const high = formatPrice(Math.max(...prices));
 const onCourse = kathyListings.filter((l) => l.golf === 'On the course').length;
 
 const faqs = [
   {
     q: 'What golf property is for sale in La Quinta right now?',
-    a: `As of ${CHECKED_ON_LABEL}, Kathy Schowe of California Lifestyle Realty has ${kathyListings.length} homes and condos for sale inside La Quinta Country Club, priced from ${low} to ${high}. ${onCourse} sit on the course. Prices and status change, so confirm each one with Kathy.`,
+    a: `As of ${CHECKED_ON_LABEL}, Kathy Schowe of California Lifestyle Realty has ${kathyListings.length} homes and condos for sale inside La Quinta Country Club. ${onCourse} sit on the course. Each listing links to Kathy’s page for the current price.`,
   },
   {
     q: 'Do I have to join La Quinta Country Club to buy a home there?',
@@ -75,7 +71,7 @@ export default function HomesForSaleIndex() {
       <PageHero
         eyebrow="Homes for Sale"
         title="La Quinta golf property for sale."
-        subtitle={`Golf course homes and condos for sale at La Quinta Country Club, listed by Kathy Schowe, our La Quinta realtor. ${kathyListings.length} listings from ${low} to ${high}, checked ${CHECKED_ON_LABEL}.`}
+        subtitle={`Golf course homes and condos for sale at La Quinta Country Club, listed by Kathy Schowe, our La Quinta realtor. ${kathyListings.length} listings, checked ${CHECKED_ON_LABEL}.`}
       >
         <RealtorHeroCard tone="light" placement="homes-for-sale" />
       </PageHero>
@@ -107,8 +103,7 @@ export default function HomesForSaleIndex() {
               </a>
               <div className="p-6 flex flex-col flex-1">
                 <div className="text-[10px] uppercase tracking-[0.22em] text-gold">{l.golf}</div>
-                <div className="mt-2 font-serif text-2xl text-palm">{formatPrice(l.price)}</div>
-                <h3 className="mt-1 font-serif text-lg leading-tight">{l.address}, La Quinta</h3>
+                <h3 className="mt-2 font-serif text-2xl leading-tight text-palm">{l.address}, La Quinta</h3>
                 <p className="mt-1 text-sm text-foreground/65">
                   {l.beds} bed &middot; {l.baths} bath &middot; {l.sqft.toLocaleString('en-US')} sq ft &middot; {l.type}
                 </p>
@@ -141,7 +136,7 @@ export default function HomesForSaleIndex() {
         <p className="mt-8 text-xs text-foreground/55 max-w-3xl">
           Listing details from Kathy&rsquo;s{' '}
           <a href={AGENT_PAGE} target="_blank" rel="noopener" className="underline">agent page</a> at California
-          Lifestyle Realty (Desert Area MLS), checked {CHECKED_ON_LABEL}. Prices and availability change.
+          Lifestyle Realty (Desert Area MLS), checked {CHECKED_ON_LABEL}. See each listing for the current price and status.
         </p>
 
         {k && (
