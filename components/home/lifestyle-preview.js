@@ -6,19 +6,22 @@ const pillars = [
     eyebrow: 'The Architects',
     title: 'Pete Dye, Tom Fazio, Arnold Palmer, and the routings that shaped La Quinta.',
     href: '/architects',
-    image: 'https://images.pexels.com/photos/8334036/pexels-photo-8334036.jpeg',
+    image: '/images/lifestyle/home-tile-architects.webp',
+    imageAlt: 'AI-generated image of a desert golf hole with sculpted bunkers and water below the Santa Rosa Mountains at golden hour',
   },
   {
     eyebrow: 'The Map',
     title: 'An interactive lifestyle map: clubs, neighborhoods, hiking, and Old Town.',
     href: '/desert-lifestyle-map',
-    image: 'https://images.unsplash.com/photo-1621881806763-1b8128f374a7',
+    image: '/images/lifestyle/home-tile-map.webp',
+    imageAlt: 'AI-generated image of La Quinta golf communities at the base of the Santa Rosa Mountains from above',
   },
   {
     eyebrow: 'The Guides',
     title: 'Long-form guides: starting with the 2026 La Quinta Buyer&rsquo;s Guide.',
     href: '/guides',
-    image: 'https://images.unsplash.com/photo-1590912550141-1448da2bd5da',
+    image: '/images/lifestyle/home-tile-guides.webp',
+    imageAlt: 'AI-generated image of a golf home patio with a fire bowl and bougainvillea overlooking a fairway at golden hour',
   },
 ];
 
@@ -48,9 +51,11 @@ export default function LifestylePreview() {
           >
             <img
               src={p.image}
-              alt={p.eyebrow}
+              alt={p.imageAlt}
+              loading="lazy"
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
+            <span className="absolute top-3 right-4 z-10 text-[10px] uppercase tracking-[0.2em] text-white/80 [text-shadow:_0_1px_3px_rgba(0,0,0,0.7)]">AI-generated image</span>
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10" />
             <div className="absolute inset-0 p-7 lg:p-8 flex flex-col justify-end text-white">
               <div className="text-[10px] uppercase tracking-[0.32em] text-gold mb-3">
