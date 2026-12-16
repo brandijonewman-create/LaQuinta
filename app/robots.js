@@ -7,7 +7,8 @@ export default function robots() {
         userAgent: '*',
         allow: ['/'],
         // Every PDF sits behind a lead form and is served only from /api/.
-        disallow: ['/downloads/community-guide-', '/api/'],
+        // Preview pages are for private review only.
+        disallow: ['/downloads/community-guide-', '/api/', '/preview/'],
       },
     ],
     sitemap: `${site.url}/sitemap.xml`,
