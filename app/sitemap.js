@@ -108,6 +108,7 @@ const COMMUNITY_LASTMOD_OVERRIDES = {};
 const ARCHITECT_LASTMOD_DEFAULT = '2026-06-08';
 const ARCHITECT_LASTMOD_OVERRIDES = {
   'pete-dye': '2026-12-13',
+  'tom-fazio': '2026-12-16',
 };
 
 function parseDate(iso) {
