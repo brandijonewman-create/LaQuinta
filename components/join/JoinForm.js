@@ -79,7 +79,8 @@ function matchCategory(q) {
   return CATEGORIES.find((c) => c.toLowerCase().replace(/[^a-z]/g, '').startsWith(n.slice(0, 8))) || '';
 }
 
-export default function JoinForm({ market: siteMarket = 'scottsdale', siteName = 'Golf Lifestyle' }) {
+export default function JoinForm({ market: siteMarket = 'scottsdale', siteName = 'Golf Lifestyle', heldCategories = [] }) {
+  const categories = CATEGORIES.filter((c) => !heldCategories.includes(c));
   const [step, setStep] = useState('profile'); // profile | pay | done | taken
   const [form, setForm] = useState({ name: '', email: '', phone: '', business: '', market: siteMarket, category: '', billing: 'monthly' });
   const [error, setError] = useState('');
@@ -115,7 +116,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
     setForm((f) => ({
       ...f,
       market: MARKETS.some(([k]) => k === p.get('market')) ? p.get('market') : f.market,
-      category: matchCategory(p.get('category')) || f.category,
+      category: categories.includes(matchCategory(p.get('category'))) ? matchCategory(p.get('category')) : f.category,
       billing: p.get('plan') === 'annual' ? 'annual' : f.billing,
     }));
     return () => {
@@ -223,7 +224,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
             <label className={label}>Category
               <select required value={form.category} onChange={set('category')} className={input}>
                 <option value="">Choose your category</option>
-                {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                {categories.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
           </div>

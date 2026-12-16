@@ -3,6 +3,9 @@ import PageHero from '@/components/shared/page-hero';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ContextualContactForm from '@/components/contextual-contact-form';
 import { site } from '@/lib/site-config';
+import { partner, partnerIsSigned } from '@/lib/exclusive-partner';
+
+const realtorHeld = partnerIsSigned();
 
 // Collaborators: the network offer (hub, Dec 4, 2026).
 // Free Listing $0. Founding Collaborator $39 a month or $300 a year, one per
@@ -143,6 +146,23 @@ export default function CollaboratorsPage() {
 
         <div className="mt-12 border border-border bg-white p-8">
           <div className="editorial-eyebrow">Real Estate Collaborator</div>
+          {realtorHeld ? (
+            <>
+              <h2 className="font-serif text-2xl text-palm mt-3">{partner.signed.name} holds the La Quinta realtor spot.</h2>
+              <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
+                One California-licensed realtor holds this site, exclusively. {partner.signed.name} of {partner.signed.brokerage} receives every buying and selling contact from La Quinta Golf Lifestyle.
+              </p>
+              <a
+                href={partner.signed.idxUrl}
+                target="_blank"
+                rel="noopener"
+                className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
+              >
+                See homes for sale with {partner.signed.name.split(' ')[0]}
+              </a>
+            </>
+          ) : (
+            <>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
             $39 a month or $300 a year, the same founding rate as every Collaborator. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
@@ -153,6 +173,8 @@ export default function CollaboratorsPage() {
           >
             Claim the Realtor spot, $39 a month
           </a>
+            </>
+          )}
         </div>
 
         <div className="mt-16 max-w-3xl">
