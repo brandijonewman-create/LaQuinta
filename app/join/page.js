@@ -1,4 +1,5 @@
 import JoinForm from '@/components/join/JoinForm';
+import { partnerIsSigned } from '@/lib/exclusive-partner';
 
 // One page to become a Collaborator (Brandi Jo, Dec 10, 2026): short profile,
 // then payment on the same page. Not indexed: reached from the sales buttons.
@@ -9,5 +10,5 @@ export const metadata = {
 };
 
 export default function JoinPage() {
-  return <JoinForm market="la-quinta" siteName="La Quinta Golf Lifestyle" />;
+  return <JoinForm market="la-quinta" siteName="La Quinta Golf Lifestyle" heldCategories={partnerIsSigned() ? ['Real estate agent'] : []} />;
 }

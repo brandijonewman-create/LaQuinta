@@ -22,6 +22,8 @@ const EXCLUDED_PREFIXES = [
   '/api/',
   '/downloads/',
   '/collaborators',
+  // The join page stays bare: profile and payment only (Brandi Jo, Dec 16, 2026).
+  '/join',
   '/opengraph-image',
   '/og-image',
   '/robots',
