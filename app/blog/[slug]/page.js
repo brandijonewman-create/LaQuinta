@@ -17,6 +17,7 @@ import FeaturedServiceBlock from '@/components/promo/featured-service-block';
 import { featuredServiceFor } from '@/lib/featured-service';
 import { getCategory } from '@/lib/directory';
 import RealtorInlineForm from '@/components/blog/realtor-inline-form';
+import DecisionBrief from '@/components/blog/decision-brief';
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -129,7 +130,8 @@ export default function BlogPostPage({ params }) {
           ) : null}
         </div>
 
-        {Array.isArray(fm.tldr) && fm.tldr.length > 0 && (
+        {/* The Decision Brief replaces the TL;DR when the article has one (Dec 18, 2026). */}
+        {fm.brief ? <DecisionBrief brief={fm.brief} /> : Array.isArray(fm.tldr) && fm.tldr.length > 0 && (
           <div className="mt-10 bg-sand-50 border border-border p-6">
             <div className="editorial-eyebrow mb-3"><span className="editorial-rule" />TL;DR</div>
             <ul className="space-y-2 text-foreground/80 text-sm leading-relaxed list-disc pl-5">
