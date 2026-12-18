@@ -31,14 +31,15 @@ export function generateMetadata({ params }) {
   // template suffix isn't appended, keeping every title < 60 chars.
   const hasLocality = /la quinta/i.test(community.name);
   const base = hasLocality ? community.name : `${community.name}, La Quinta`;
-  const seoTitle = `${base} | Homes & Real Estate`;
+  const seoTitle = content.seoTitle || `${base} | Homes & Real Estate`;
+  const metaDescription = content.metaDescription || content.tagline;
   return {
     title: { absolute: seoTitle },
-    description: content.tagline,
+    description: metaDescription,
     alternates: { canonical: `/communities/${params.slug}` },
     openGraph: {
       title: seoTitle,
-      description: content.tagline,
+      description: metaDescription,
       images: content.image ? [content.image] : [],
       type: 'article',
     },
@@ -73,7 +74,7 @@ export default function CommunityDetailPage({ params }) {
         image={content.image}
         credit={content.image && content.image.startsWith('/images/communities/') ? 'AI-generated image' : undefined}
         eyebrow={community.city}
-        title={community.name}
+        title={content.h1 || community.name}
         subtitle={content.tagline}
       >
         <RealtorHeroCard tone="dark" />
@@ -208,6 +209,19 @@ export default function CommunityDetailPage({ params }) {
             )}
 
             <RealtorHeroCard tone="light" placement="after_faq" />
+
+            {Array.isArray(content.sources) && content.sources.length > 0 && (
+              <div className="border-t border-border pt-10">
+                <div className="editorial-eyebrow mb-4"><span className="editorial-rule" />Sources</div>
+                <ul className="space-y-2 text-sm">
+                  {content.sources.map((src) => (
+                    <li key={src.href}>
+                      <a href={src.href} target="_blank" rel="noopener noreferrer" className="text-palm underline underline-offset-2 hover:text-terracotta">{src.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {Array.isArray(content.searchIntents) && content.searchIntents.length > 0 && (
               <div className="border-t border-border pt-10">
