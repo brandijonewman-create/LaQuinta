@@ -69,7 +69,7 @@ function matchCategory(q) {
   return CATEGORIES.find((c) => c.toLowerCase().replace(/[^a-z]/g, '').startsWith(n.slice(0, 8))) || '';
 }
 
-export default function JoinForm({ market: siteMarket = 'scottsdale', siteName = 'Golf Lifestyle', heldCategories = [] }) {
+export default function JoinForm({ market: siteMarket = 'scottsdale', siteName = 'Golf Lifestyle', heldCategories = [], lockMarket = false, realtor = null }) {
   const categories = CATEGORIES.filter((c) => !heldCategories.includes(c));
   const [step, setStep] = useState('profile'); // profile | pay | done | taken
   const [form, setForm] = useState({ name: '', email: '', phone: '', business: '', market: siteMarket, category: '', billing: 'monthly' });
@@ -87,7 +87,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
     const sessionId = p.get('session_id');
     // A realtor back from card checkout: the realtor form confirms its own session.
     if (sessionId && matchCategory(p.get('category')) === 'Real estate agent') {
-      setForm((f) => ({ ...f, market: MARKETS.some(([k]) => k === p.get('market')) ? p.get('market') : f.market, category: 'Real estate agent' }));
+      setForm((f) => ({ ...f, market: !lockMarket && MARKETS.some(([k]) => k === p.get('market')) ? p.get('market') : f.market, category: 'Real estate agent' }));
       return;
     }
     if (sessionId) {
@@ -111,7 +111,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
     }
     setForm((f) => ({
       ...f,
-      market: MARKETS.some(([k]) => k === p.get('market')) ? p.get('market') : f.market,
+      market: !lockMarket && MARKETS.some(([k]) => k === p.get('market')) ? p.get('market') : f.market,
       category: categories.includes(matchCategory(p.get('category'))) ? matchCategory(p.get('category')) : f.category,
       billing: p.get('plan') === 'annual' ? 'annual' : f.billing,
     }));
@@ -213,11 +213,11 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
   }
 
   return (
-    <section className="mx-auto max-w-2xl px-4 py-14 md:py-20">
-      {(step === 'profile' || step === 'taken') && <JoinIntro marketName={marketName} />}
-
+    <>
+    {(step === 'profile' || step === 'taken') && <JoinIntro marketName={marketName} realtor={realtor} />}
+    <section id="open-categories" className="mx-auto max-w-2xl scroll-mt-24 px-4 py-14 md:py-20">
       {step === 'profile' && (
-        <div className="mt-12">
+        <div>
           <h2 className="font-serif text-2xl leading-snug text-ink md:text-3xl">Open categories on {marketName} Golf Lifestyle</h2>
           {taken === null ? (
             <p className="mt-4 text-ink/60">Checking which seats are open&hellip;</p>
@@ -255,11 +255,15 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
             <label className={label}>Business name<input required autoComplete="organization" value={form.business} onChange={set('business')} className={input} /></label>
             <label className={label}>Email<input required type="email" autoComplete="email" value={form.email} onChange={set('email')} className={input} /></label>
             <label className={label}>Phone<input required type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} className={input} /></label>
-            <label className={label}>Market
-              <select required value={form.market} onChange={set('market')} className={input}>
-                {MARKETS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
-              </select>
-            </label>
+            {lockMarket ? (
+              <div className={label}>Market<p className={`${input} bg-sand-50`}>{marketName}</p></div>
+            ) : (
+              <label className={label}>Market
+                <select required value={form.market} onChange={set('market')} className={input}>
+                  {MARKETS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+                </select>
+              </label>
+            )}
             <label className={label}>Category
               <select required value={form.category} onChange={set('category')} className={input}>
                 <option value="">Choose your category</option>
@@ -290,5 +294,6 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
         <div ref={mountRef} />
       </div>
     </section>
+    </>
   );
 }
