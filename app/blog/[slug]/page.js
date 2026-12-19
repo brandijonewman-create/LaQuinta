@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import LocalExperts from '@/components/local-experts';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
@@ -14,11 +13,13 @@ import { JsonLd, articleSchema, faqSchema, breadcrumbSchema } from '@/lib/json-l
 import { owner, author, site, market } from '@/lib/site-config';
 import { partner } from '@/lib/exclusive-partner';
 import ArticlePromoCards from '@/components/promo/article-promo-cards';
-import FeaturedServiceBlock from '@/components/promo/featured-service-block';
 import { featuredServiceFor } from '@/lib/featured-service';
 import { getCategory } from '@/lib/directory';
 import RealtorInlineForm from '@/components/blog/realtor-inline-form';
 import DecisionBrief from '@/components/blog/decision-brief';
+import RealtorFollow from '@/components/blog/realtor-follow';
+import OpenSeat from '@/components/blog/open-seat';
+import { realtorContact } from '@/components/blog/realtor-contact';
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -87,6 +88,8 @@ export default function BlogPostPage({ params }) {
   } : null;
   // Kathy's photo card replaces the text realtor spot (Brandi Jo, Dec 14, 2026).
   const realtorFeatured = Boolean(featured?.collaborator && featured.service?.realtor);
+  // The article's Collaborator seat when the topic is not real estate.
+  const seat = featured && !featured.service?.realtor ? featured.service : null;
   const inlineParts = splitForInlineForm(post.content);
   const mdxOptions = { mdxOptions: { remarkPlugins: [remarkGfm] } };
 
@@ -108,8 +111,14 @@ export default function BlogPostPage({ params }) {
       <JsonLd data={crumbData} />
 
       <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
+        {/* Kathy's card with her photo back on the cover (Brandi Jo, Dec 19, 2026). */}
+        {(!featured || realtorFeatured) && <RealtorHeroCard tone="dark" />}
+        {/* Other topics: that category's Collaborator seat on the cover (Dec 19, 2026). */}
+        {seat && <OpenSeat seat={seat} variant="hero" />}
       </PageHero>
-      <section className="container py-16 lg:py-24 max-w-3xl">
+      {/* Article column plus a right rail where the realtor slides in on desktop (Dec 19, 2026). */}
+      <div className="container py-16 lg:py-24 lg:grid lg:grid-cols-[minmax(0,48rem)_320px] lg:gap-12 lg:justify-center">
+      <section className="min-w-0 max-w-3xl mx-auto lg:mx-0">
         <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: fm.title }]} />
 
         {/* Byline. Every article is attributed to the site's publisher,
@@ -136,20 +145,13 @@ export default function BlogPostPage({ params }) {
           ) : null}
         </div>
 
-        {/* The Decision Brief replaces the TL;DR when the article has one (Dec 18, 2026). */}
-        {fm.brief ? <DecisionBrief brief={fm.brief} /> : Array.isArray(fm.tldr) && fm.tldr.length > 0 && (
-          <div className="mt-10 bg-sand-50 border border-border p-6">
-            <div className="editorial-eyebrow mb-3"><span className="editorial-rule" />TL;DR</div>
-            <ul className="space-y-2 text-foreground/80 text-sm leading-relaxed list-disc pl-5">
-              {fm.tldr.map((t, i) => <li key={i}>{t}</li>)}
-            </ul>
-          </div>
-        )}
+        {/* Every article opens with a Decision Brief; the TLDR fills it until a brief is written (Dec 19, 2026). */}
+        <DecisionBrief brief={fm.brief} tldr={fm.tldr} excerpt={fm.excerpt} seat={seat} showRealtor={!featured || Boolean(featured.service?.realtor)} />
 
-        <LocalExperts variant="article" market="la-quinta" siteName="La Quinta Golf Lifestyle" />
+        {/* Local experts block removed from articles: Kathy is on the cover, in the brief and in the panel (Brandi Jo, Dec 19, 2026). */}
 
         {/* Kathy appears three times on an article: the brief button, the inline form and the end card (Brandi Jo, Dec 19, 2026). */}
-        {featured && !realtorFeatured && <FeaturedServiceBlock {...featured} placement="top" />}
+        {/* Inline "Featured ... this spot is open" blocks removed: looked cheap (Brandi Jo, Dec 19, 2026). */}
 
         <article className="prose-editorial mt-10">
           {inlineParts ? (
@@ -166,13 +168,11 @@ export default function BlogPostPage({ params }) {
           )}
         </article>
 
-        {featured && (realtorFeatured
-          ? <div className="not-prose my-10"><RealtorHeroCard tone="light" placement="featured_bottom" /></div>
-          : <FeaturedServiceBlock {...featured} placement="bottom" />)}
+        {realtorFeatured && <div className="not-prose my-10"><RealtorHeroCard tone="light" placement="featured_bottom" /></div>}
 
 
         {Array.isArray(fm.faq) && fm.faq.length > 0 && (
-          <div className="mt-16 border-t border-border pt-10">
+          <div id="article-faq" className="mt-16 border-t border-border pt-10">
             <h2 className="font-serif text-3xl text-palm mb-6">Frequently asked</h2>
             <dl className="space-y-6">
               {fm.faq.map((q, i) => (
@@ -185,7 +185,7 @@ export default function BlogPostPage({ params }) {
           </div>
         )}
 
-        {!realtorFeatured && <div className="mt-16"><RealtorHeroCard tone="light" placement="after_faq" /></div>}
+        {/* Kathy appears only on real estate articles (Brandi Jo, Dec 19, 2026). */}
 
         {/* The Collaborator offer sits below the FAQ, after the reader is done (Brandi Jo, Dec 19, 2026). */}
         <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
@@ -195,6 +195,10 @@ export default function BlogPostPage({ params }) {
           <Link href="/blog" className="text-xs uppercase tracking-[0.22em] text-terracotta hover:text-palm">&larr; All posts</Link>
         </div>
       </section>
+      <div className="relative">
+        <RealtorFollow k={featured && !featured.service?.realtor ? null : realtorContact(fm.brief)} seat={seat} />
+      </div>
+      </div>
     </>
   );
 }

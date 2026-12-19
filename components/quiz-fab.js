@@ -12,7 +12,8 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Compass } from 'lucide-react';
 
-const HIDE_ON_PATHS = ['/community-quiz', '/admin'];
+// Articles carry the pinned "Text Kathy" bar on phones instead (Dec 19, 2026).
+const HIDE_ON_PATHS = ['/community-quiz', '/admin', '/blog/'];
 
 export default function QuizFab() {
   const pathname = usePathname() || '/';
