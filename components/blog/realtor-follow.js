@@ -9,9 +9,25 @@
 // No tracking: realtors are free.
 import { useEffect, useState } from 'react';
 
-export default function RealtorFollow({ k }) {
+export default function RealtorFollow({ k: realtor, seat }) {
   const [panel, setPanel] = useState(false);
   const [bar, setBar] = useState(false);
+  const [holder, setHolder] = useState(null);
+  // The panel features the Collaborator for the article's topic (Brandi Jo,
+  // Dec 19, 2026). Real estate articles: the realtor. Any other topic: that
+  // category's Collaborator, or "This seat is open" while it is unsold.
+  const k = seat ? { seat: true } : realtor;
+
+  useEffect(() => {
+    if (!seat) return;
+    fetch(`https://scottsdalegolflifestyle.com/api/join/seats?market=la-quinta`)
+      .then((r) => r.json())
+      .then((d) => {
+        const found = (d.seats || []).find((x) => x.category === seat.key);
+        if (found && found.business) setHolder({ name: found.business });
+      })
+      .catch(() => {});
+  }, [seat]);
 
   useEffect(() => {
     if (!k) return undefined;
@@ -36,6 +52,44 @@ export default function RealtorFollow({ k }) {
 
   if (!k) return null;
   const showPanel = panel;
+
+  if (seat) {
+    const join = `https://scottsdalegolflifestyle.com/join?market=la-quinta&category=${encodeURIComponent(seat.key)}`;
+    const heading = `Featured La Quinta ${seat.noun}`;
+    return (
+      <>
+        <div
+          aria-hidden={!showPanel}
+          className={`hidden lg:block sticky top-36 transition-all duration-500 ease-out motion-reduce:transition-none ${showPanel ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'}`}
+        >
+          <aside aria-label={heading} className="bg-palm text-sand-50 rounded-lg p-6 shadow-[-16px_18px_40px_rgba(6,40,64,0.22)]">
+            <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.28em] text-terracotta">{heading}</p>
+            {holder ? (
+              <p className="font-serif text-2xl leading-tight text-white">{holder.name}</p>
+            ) : (
+              <>
+                <p className="font-serif text-2xl leading-tight text-white">This seat is open.</p>
+                <p className="mt-2 text-[14px] leading-relaxed text-sand-50/80">One {seat.noun.toLowerCase()} gets every {seat.topic} reader on La Quinta Golf Lifestyle.</p>
+                <a href={join} tabIndex={showPanel ? 0 : -1} className="mt-5 block text-center bg-terracotta hover:bg-terracotta-dark text-palm font-bold text-[15px] px-4 py-3 rounded-md">Claim this seat</a>
+              </>
+            )}
+          </aside>
+        </div>
+        {!holder && (
+          <div
+            aria-hidden={!bar}
+            className={`lg:hidden fixed inset-x-0 bottom-0 z-40 bg-palm text-white px-4 pt-3 pb-[calc(14px+env(safe-area-inset-bottom))] flex items-center gap-3 shadow-[0_-8px_24px_rgba(6,40,64,0.25)] transition-transform duration-300 motion-reduce:transition-none ${bar ? 'translate-y-0' : 'translate-y-[110%]'}`}
+          >
+            <div className="flex-1 min-w-0">
+              <p className="text-[14px] font-semibold leading-tight">{heading}</p>
+              <p className="text-[12px] text-sand-50/70">This seat is open.</p>
+            </div>
+            <a href={join} tabIndex={bar ? 0 : -1} className="flex-shrink-0 bg-terracotta text-palm font-bold text-[15px] px-5 py-3 rounded-md">Claim it</a>
+          </div>
+        )}
+      </>
+    );
+  }
 
   return (
     <>

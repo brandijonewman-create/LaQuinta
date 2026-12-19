@@ -27,9 +27,10 @@ function Item({ label, children }) {
   );
 }
 
-export default function DecisionBrief({ brief }) {
+export default function DecisionBrief({ brief, showRealtor = true }) {
   if (!brief || !(brief.join || brief.answer)) return null;
-  const k = realtorContact(brief);
+  // Kathy only on real estate articles (Brandi Jo, Dec 19, 2026).
+  const k = showRealtor ? realtorContact(brief) : null;
   const v2 = Boolean(brief.join);
 
   return (

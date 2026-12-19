@@ -110,7 +110,7 @@ export default function BlogPostPage({ params }) {
 
       <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
         {/* Kathy's card with her photo back on the cover (Brandi Jo, Dec 19, 2026). */}
-        <RealtorHeroCard tone="dark" />
+        {(!featured || realtorFeatured) && <RealtorHeroCard tone="dark" />}
       </PageHero>
       {/* Article column plus a right rail where the realtor slides in on desktop (Dec 19, 2026). */}
       <div className="container py-16 lg:py-24 lg:grid lg:grid-cols-[minmax(0,48rem)_320px] lg:gap-12 lg:justify-center">
@@ -142,7 +142,7 @@ export default function BlogPostPage({ params }) {
         </div>
 
         {/* The Decision Brief replaces the TL;DR when the article has one (Dec 18, 2026). */}
-        {fm.brief ? <DecisionBrief brief={fm.brief} /> : Array.isArray(fm.tldr) && fm.tldr.length > 0 && (
+        {fm.brief ? <DecisionBrief brief={fm.brief} showRealtor={!featured || Boolean(featured.service?.realtor)} /> : Array.isArray(fm.tldr) && fm.tldr.length > 0 && (
           <div className="mt-10 bg-sand-50 border border-border p-6">
             <div className="editorial-eyebrow mb-3"><span className="editorial-rule" />TL;DR</div>
             <ul className="space-y-2 text-foreground/80 text-sm leading-relaxed list-disc pl-5">
@@ -190,7 +190,7 @@ export default function BlogPostPage({ params }) {
           </div>
         )}
 
-        {!realtorFeatured && <div className="mt-16"><RealtorHeroCard tone="light" placement="after_faq" /></div>}
+        {/* Kathy appears only on real estate articles (Brandi Jo, Dec 19, 2026). */}
 
         {/* The Collaborator offer sits below the FAQ, after the reader is done (Brandi Jo, Dec 19, 2026). */}
         <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
@@ -201,7 +201,7 @@ export default function BlogPostPage({ params }) {
         </div>
       </section>
       <div className="relative">
-        <RealtorFollow k={realtorContact(fm.brief)} />
+        <RealtorFollow k={featured && !featured.service?.realtor ? null : realtorContact(fm.brief)} seat={featured && !featured.service?.realtor ? featured.service : null} />
       </div>
       </div>
     </>
