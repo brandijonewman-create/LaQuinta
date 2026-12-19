@@ -9,6 +9,8 @@ export const metadata = {
   robots: { index: false, follow: true },
 };
 
+const HERO = { image: '/images/hero/homepage-hero-golden-hour.webp', alt: 'A desert golf green beside a lake at sunset, with palms and the Santa Rosa Mountains behind', note: 'AI-generated image' };
+
 export default function RealtorJoinPage() {
   if (partnerIsSigned()) {
     return (
@@ -22,5 +24,5 @@ export default function RealtorJoinPage() {
       </section>
     );
   }
-  return <RealtorCheckout market="la-quinta" siteName="La Quinta Golf Lifestyle" />;
+  return <RealtorCheckout market="la-quinta" siteName="La Quinta Golf Lifestyle" hero={HERO} />;
 }
