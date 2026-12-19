@@ -17,6 +17,7 @@
 // Ranges in our voice; never name a publication (Dec 19, 2026).
 import Link from 'next/link';
 import { realtorContact } from '@/components/blog/realtor-contact';
+import OpenSeat from '@/components/blog/open-seat';
 
 function Item({ label, children }) {
   return (
@@ -27,7 +28,7 @@ function Item({ label, children }) {
   );
 }
 
-export default function DecisionBrief({ brief: given, tldr, excerpt, showRealtor = true }) {
+export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showRealtor = true }) {
   // Every article gets a Decision Brief (Brandi Jo, Dec 19, 2026: "Everywhere
   // there is a TLDR, I want a decision brief"). Without a written brief, the
   // article's fact-checked TLDR fills it: first point is the answer, the rest
@@ -122,6 +123,8 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, showRealtor
           )}
         </div>
       )}
+
+      {!k && seat && <OpenSeat seat={seat} variant="brief" />}
 
       <p className="mt-4 text-[11px] leading-relaxed text-sand-50/60">
         {v2

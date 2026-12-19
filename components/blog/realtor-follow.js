@@ -8,6 +8,7 @@
 //   Brief, until the FAQ.
 // No tracking: realtors are free.
 import { useEffect, useState } from 'react';
+import OpenSeat from '@/components/blog/open-seat';
 
 export default function RealtorFollow({ k: realtor, seat }) {
   const [panel, setPanel] = useState(false);
@@ -54,7 +55,7 @@ export default function RealtorFollow({ k: realtor, seat }) {
   const showPanel = panel;
 
   if (seat) {
-    const join = `https://scottsdalegolflifestyle.com/join?market=la-quinta&category=${encodeURIComponent(seat.key)}`;
+    const join = `/join?category=${encodeURIComponent(seat.key)}`;
     const heading = `Featured La Quinta ${seat.noun}`;
     return (
       <>
@@ -63,16 +64,7 @@ export default function RealtorFollow({ k: realtor, seat }) {
           className={`hidden lg:block sticky top-36 transition-all duration-500 ease-out motion-reduce:transition-none ${showPanel ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'}`}
         >
           <aside aria-label={heading} className="bg-palm text-sand-50 rounded-lg p-6 shadow-[-16px_18px_40px_rgba(6,40,64,0.22)]">
-            <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.28em] text-terracotta">{heading}</p>
-            {holder ? (
-              <p className="font-serif text-2xl leading-tight text-white">{holder.name}</p>
-            ) : (
-              <>
-                <p className="font-serif text-2xl leading-tight text-white">This seat is open.</p>
-                <p className="mt-2 text-[14px] leading-relaxed text-sand-50/80">One {seat.noun.toLowerCase()} gets every {seat.topic} reader on La Quinta Golf Lifestyle.</p>
-                <a href={join} tabIndex={showPanel ? 0 : -1} className="mt-5 block text-center bg-terracotta hover:bg-terracotta-dark text-palm font-bold text-[15px] px-4 py-3 rounded-md">Claim this seat</a>
-              </>
-            )}
+            <OpenSeat seat={seat} variant="panel" tabIndex={showPanel ? 0 : -1} />
           </aside>
         </div>
         {!holder && (
@@ -82,7 +74,7 @@ export default function RealtorFollow({ k: realtor, seat }) {
           >
             <div className="flex-1 min-w-0">
               <p className="text-[14px] font-semibold leading-tight">{heading}</p>
-              <p className="text-[12px] text-sand-50/70">This seat is open.</p>
+              <p className="text-[12px] text-sand-50/70">Be the one they find. One seat.</p>
             </div>
             <a href={join} tabIndex={bar ? 0 : -1} className="flex-shrink-0 bg-terracotta text-palm font-bold text-[15px] px-5 py-3 rounded-md">Claim it</a>
           </div>
