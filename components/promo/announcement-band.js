@@ -13,7 +13,7 @@ export default function AnnouncementBand() {
   const seatOpen = partner.status !== 'signed';
   const place = 'La Quinta';
   const offer = seatOpen ? 'realtor_seat' : 'collaborators';
-  const href = seatOpen ? '/join?category=realtor' : '/join';
+  const href = seatOpen ? '/join/realtor' : '/join';
 
   return (
     <div className="flex h-11 items-center justify-center gap-3 bg-sand-100 px-4 text-[13px] leading-none text-palm md:gap-4 md:text-sm">
@@ -23,7 +23,7 @@ export default function AnnouncementBand() {
           <>
             <span className="font-semibold md:hidden">One realtor seat is open.</span>
             <span className="hidden font-semibold md:inline">One {place} realtor seat is open.</span>
-            <span className="hidden opacity-85 md:inline"> The first yes holds it.</span>
+            <span className="hidden opacity-85 md:inline"> The first card on file holds it.</span>
           </>
         ) : (
           <>

@@ -7,13 +7,14 @@
 
 import { useEffect, useRef, useState } from 'react';
 import JoinIntro from './JoinIntro';
+import RealtorJoinForm from './RealtorJoinForm';
+import { loadStripe } from './stripe-client';
 
-const STRIPE_PK = 'pk_live_51UUUbWD4xD3FuQP5kD4y4KSWOhDq5dQWgkwfmzNFy7s8fAn8mZbe69wXTTYJzqhS49jkExeQ7B46uficR3wqu9h300OpbkcoKA';
 // STRIPE_SECRET_KEY lives on the scottsdale project only, so every market's
 // form calls the scottsdale API.
-const API_HOST = 'https://scottsdalegolflifestyle.com';
+export const API_HOST = 'https://scottsdalegolflifestyle.com';
 
-const MARKETS = [
+export const MARKETS = [
   ['scottsdale', 'Scottsdale'],
   ['la-quinta', 'La Quinta'],
   ['palm-beach', 'Palm Beaches'],
@@ -58,18 +59,6 @@ const CATEGORIES = [
   'Home watch',
 ];
 
-function loadStripe() {
-  if (typeof window === 'undefined') return Promise.reject(new Error('no window'));
-  if (window.Stripe) return Promise.resolve(window.Stripe(STRIPE_PK));
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = 'https://js.stripe.com/v3/';
-    s.onload = () => resolve(window.Stripe(STRIPE_PK));
-    s.onerror = () => reject(new Error('Stripe did not load'));
-    document.head.appendChild(s);
-  });
-}
-
 function matchCategory(q) {
   if (!q) return '';
   const n = q.toLowerCase().replace(/[^a-z]/g, '');
@@ -96,6 +85,11 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const sessionId = p.get('session_id');
+    // A realtor back from card checkout: the realtor form confirms its own session.
+    if (sessionId && matchCategory(p.get('category')) === 'Real estate agent') {
+      setForm((f) => ({ ...f, market: MARKETS.some(([k]) => k === p.get('market')) ? p.get('market') : f.market, category: 'Real estate agent' }));
+      return;
+    }
     if (sessionId) {
       setStep('confirming');
       fetch(`${apiBase}/api/join?session_id=${encodeURIComponent(sessionId)}`)
@@ -183,6 +177,19 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
   const price = form.billing === 'annual' ? '$1,990 a year' : '$199 a month';
   const input = 'mt-1 w-full rounded-md border border-ink/20 bg-white px-4 py-3 text-base text-ink focus:border-ink focus:outline-none';
   const label = 'block text-sm font-semibold text-ink';
+
+  // The realtor seat (Dec 19, 2026): its own form. Card on file holds the seat; free through 2027, $199 a month from Jan 1, 2028.
+  if (form.category === 'Real estate agent' && (step === 'profile' || step === 'taken')) {
+    return (
+      <RealtorJoinForm
+        markets={MARKETS}
+        initialMarket={form.market}
+        siteName={siteName}
+        apiBase={apiBase}
+        onOtherCategory={() => setForm((f) => ({ ...f, category: '' }))}
+      />
+    );
+  }
 
   if (step === 'done' && done) {
     const onboard = `https://golflifestyle.net/onboard/?${new URLSearchParams({

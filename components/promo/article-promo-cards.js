@@ -34,7 +34,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
             <Point accent>Every buying, selling and renting contact, sent to you</Point>
             <Point accent>&ldquo;See Homes for Sale&rdquo; opens your own IDX search</Point>
             <Point accent>Your name and link on every page and in every article</Point>
-            <Point accent>One agent per site. The first yes holds the seat.</Point>
+            <Point accent>One agent per site. The first card on file holds the seat.</Point>
           </ul>
           <Link
             href="/join"

@@ -103,7 +103,7 @@ export function FeaturedRealtorSlot() {
 
             <div className="mt-10 flex flex-col sm:flex-row gap-3">
               <a
-                href="/join?category=realtor"
+                href="/join/realtor"
                 className="inline-flex items-center gap-2 bg-gold text-palm font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-gold/90 transition-colors"
               >
                 Claim the Realtor spot <ArrowUpRight size={15} />
@@ -145,8 +145,8 @@ export function FeaturedRealtorSlot() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">Terms</dt>
                 <dd className="mt-1">
-                  <span className="font-serif text-xl text-sand-50 block">Free for 12 months</span>
-                  <span className="text-xs text-sand-50/65 block mt-0.5">Then $199 a month. All we ask for now is your IDX home search.</span>
+                  <span className="font-serif text-xl text-sand-50 block">Free through 2027</span>
+                  <span className="text-xs text-sand-50/65 block mt-0.5">Then $199 a month starting January 1, 2028.</span>
                 </dd>
               </div>
               <div>
