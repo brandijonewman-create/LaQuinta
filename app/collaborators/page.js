@@ -8,7 +8,7 @@ import { partner, partnerIsSigned } from '@/lib/exclusive-partner';
 const realtorHeld = partnerIsSigned();
 
 // Collaborators: the network offer (hub, Dec 4, 2026).
-// Free Listing $0. Founding Collaborator $39 a month or $300 a year, one per
+// Free Listing $0. Founding Collaborator $199 a month or $1,990 a year, one per
 // category, paid through Stripe payment links (market la-quinta, tier collaborator).
 // The realtor is the Real Estate Collaborator at the same price, one per domain.
 // Every buy button opens Stripe checkout directly. No application step
@@ -20,7 +20,7 @@ const STRIPE_ANNUAL = '/join?plan=annual';
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
   description:
-    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every sign-up for your category, instantly, and one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, for $39 a month.',
+    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every sign-up for your category, instantly, and a feature as the local expert in at least one of our articles every month, for $199 a month.',
   alternates: { canonical: '/collaborators' },
   robots: { index: true, follow: true },
 };
@@ -28,7 +28,7 @@ export const metadata = {
 const collaboratorFeatures = [
   'Your category, exclusively yours on this site',
   "Every lead from your category's guide, sent to you the moment it arrives",
-  'One SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude',
+  'Featured as the local expert in at least one of our articles every month',
   'Featured as the local expert in our editorial articles',
   'Your founding rate stays locked as long as you stay a Collaborator',
 ];
@@ -36,7 +36,7 @@ const collaboratorFeatures = [
 const faqs = [
   {
     q: 'Who is a Collaborator?',
-    a: 'A local business that serves La Quinta golf community owners: lenders, insurance, builders, designers, landscapers, pool service, wealth advisors, dining, fitness and more. One business holds each category. You pay $39 a month or $300 a year.',
+    a: 'A local business that serves La Quinta golf community owners: lenders, insurance, builders, designers, landscapers, pool service, wealth advisors, dining, fitness and more. One business holds each category. You pay $199 a month or $1,990 a year.',
   },
   {
     q: 'Can I cancel?',
@@ -76,14 +76,14 @@ export default function CollaboratorsPage() {
       <PageHero
         eyebrow="For Businesses"
         title="Reach La Quinta's golf community owners."
-        subtitle={`${site.name} is read by buyers and owners across La Quinta's private clubs and gated communities. One business per category, $39 a month.`}
+        subtitle={`${site.name} is read by buyers and owners across La Quinta's private clubs and gated communities. One business per category, $199 a month.`}
       >
         <div className="flex flex-wrap gap-3">
           <a
             href={STRIPE_MONTHLY}
             className="inline-flex items-center px-6 py-3 bg-gold text-palm font-semibold text-sm uppercase tracking-[0.14em] hover:bg-gold/90"
           >
-            Become a Collaborator, $39 a month
+            Become a Collaborator, $199 a month
           </a>
           <a
             href="#plans"
@@ -116,9 +116,9 @@ export default function CollaboratorsPage() {
           <div className="border-2 border-gold bg-sand-50 p-8 flex flex-col">
             <div className="editorial-eyebrow">Founding Collaborator</div>
             <div className="font-serif text-4xl text-palm mt-4">
-              $39<span className="text-lg text-foreground/60"> a month</span>
+              $199<span className="text-lg text-foreground/60"> a month</span>
             </div>
-            <p className="text-sm text-foreground/60 mt-1">Or $300 a year, save $168</p>
+            <p className="text-sm text-foreground/60 mt-1">Or $1,990 a year, two months free</p>
             <ul className="mt-6 space-y-2 text-foreground/80 text-sm flex-1">
               {collaboratorFeatures.map((f) => (
                 <li key={f} className="flex gap-2">
@@ -138,7 +138,7 @@ export default function CollaboratorsPage() {
                 href={STRIPE_ANNUAL}
                 className="inline-flex justify-center px-6 py-3 border border-palm text-palm text-sm uppercase tracking-[0.14em] hover:bg-palm hover:text-sand-50"
               >
-                Claim yearly, save $168
+                Claim yearly, two months free
               </a>
             </div>
           </div>
@@ -165,13 +165,13 @@ export default function CollaboratorsPage() {
             <>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
-            $39 a month or $300 a year, the same founding rate as every Collaborator. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+            Free. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, a feature as the local expert in at least one of our articles every month, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
             href="/join?category=realtor"
             className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
           >
-            Claim the Realtor spot, $39 a month
+            Claim the Realtor spot, free
           </a>
             </>
           )}

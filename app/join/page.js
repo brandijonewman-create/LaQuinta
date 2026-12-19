@@ -5,7 +5,7 @@ import { partnerIsSigned } from '@/lib/exclusive-partner';
 // then payment on the same page. Not indexed: reached from the sales buttons.
 export const metadata = {
   title: 'Become a Collaborator | La Quinta Golf Lifestyle',
-  description: 'Claim your category on La Quinta Golf Lifestyle. One business per category, $39 a month or $300 a year, founding rate locked while you stay.',
+  description: 'Claim your category on La Quinta Golf Lifestyle. One business per category, $199 a month or $1,990 a year, founding rate locked while you stay.',
   robots: { index: false, follow: true },
 };
 

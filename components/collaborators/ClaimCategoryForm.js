@@ -9,8 +9,8 @@
 import { useState } from 'react';
 
 const PLANS = [
-  { value: 'monthly', label: '$39 a month' },
-  { value: 'annual', label: '$300 a year, save $168' },
+  { value: 'monthly', label: '$199 a month' },
+  { value: 'annual', label: '$1,990 a year, two months free' },
 ];
 
 export default function ClaimCategoryForm({ siteName = '', categories = [], initialPlan = 'monthly', initialCategory = '' }) {

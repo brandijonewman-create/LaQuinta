@@ -164,7 +164,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
   }
 
   const marketName = (MARKETS.find(([k]) => k === form.market) || [])[1] || siteName;
-  const price = form.billing === 'annual' ? '$300 a year' : '$39 a month';
+  const price = form.billing === 'annual' ? '$1,990 a year' : '$199 a month';
   const input = 'mt-1 w-full rounded-md border border-ink/20 bg-white px-4 py-3 text-base text-ink focus:border-ink focus:outline-none';
   const label = 'block text-sm font-semibold text-ink';
 
@@ -194,7 +194,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
       <p className="text-xs uppercase tracking-[0.22em] text-ink/60">Founding Collaborator</p>
       <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">Claim your category.</h1>
       <p className="mt-5 text-lg leading-relaxed text-ink/80">
-        One business per category on each site. $39 a month or $300 a year, locked for life while you stay.
+        One business per category on each site. $199 a month or $1,990 a year, locked for life while you stay.
       </p>
 
       {step === 'confirming' && <p className="mt-10 text-lg text-ink/80">Confirming your payment&hellip;</p>}
@@ -229,7 +229,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
             </label>
           </div>
           <fieldset className="flex flex-wrap gap-3 pt-2">
-            {[['monthly', '$39 a month'], ['annual', '$300 a year, save $168']].map(([k, t]) => (
+            {[['monthly', '$199 a month'], ['annual', '$1,990 a year, two months free']].map(([k, t]) => (
               <label key={k} className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm font-semibold ${form.billing === k ? 'border-ink bg-ink text-white' : 'border-ink/30 text-ink'}`}>
                 <input type="radio" name="billing" value={k} checked={form.billing === k} onChange={set('billing')} className="sr-only" />
                 {t}
