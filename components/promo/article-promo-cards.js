@@ -25,23 +25,23 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
     <aside className="mt-16 space-y-6" aria-label="Get featured">
       {realtorSeatOpen && (
         <div className="border-2 border-terracotta bg-sand-50 p-6 md:p-8">
-          <div className="text-[11px] uppercase tracking-[0.22em] text-terracotta-dark">For real estate agents</div>
-          <h2 className="font-serif text-2xl md:text-3xl text-palm mt-3 leading-tight">Get featured on {siteName}</h2>
+          <div className="text-[11px] uppercase tracking-[0.22em] text-terracotta-dark">For realtors</div>
+          <h2 className="font-serif text-2xl md:text-3xl text-palm mt-3 leading-tight">Represent the {region} golf lifestyle.</h2>
           <p className="text-foreground/75 leading-relaxed mt-3">
-            Every article here is written for people buying and selling homes in {region}&rsquo;s golf course communities. Put your name and brand on that reach.
+            Every article here is written for people buying and selling homes in {region}&rsquo;s golf course communities. One realtor is their trusted name for every home question.
           </p>
           <ul className="mt-4 space-y-2 text-sm text-foreground/85">
             <Point accent>Every buying, selling and renting contact, sent to you</Point>
             <Point accent>&ldquo;See Homes for Sale&rdquo; opens your own IDX search</Point>
             <Point accent>Your name and link on every page and in every article</Point>
-            <Point accent>One agent per site. The first card on file holds the seat.</Point>
+            <Point accent>Complimentary through December 31, 2027, then $199 a month. One realtor per site.</Point>
           </ul>
           <Link
-            href="/join"
+            href="/join/realtor"
             onClick={() => trackEvent('promo_click', { placement: 'article', offer: 'realtor' })}
             className="mt-6 inline-flex items-center gap-2 bg-palm text-sand-50 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-palm-700 transition-colors"
           >
-            Get featured <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Request the invitation <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
       )}

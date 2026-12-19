@@ -101,12 +101,12 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
     return (
       <section className="mx-auto max-w-2xl px-4 py-16 md:py-24">
         <p className="text-xs uppercase tracking-[0.22em] text-ink/60">Real Estate Collaborator</p>
-        <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">The seat is yours, {done.name?.split(' ')[0] || 'welcome'}.</h1>
+        <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">Welcome, {done.name?.split(' ')[0] || 'and thank you'}.</h1>
         <p className="mt-6 text-lg leading-relaxed text-ink/80">
-          You hold the realtor seat on {done.marketName} Golf Lifestyle. From now on, every buying, selling and renting contact from the site goes to {done.email}.
+          You now represent {done.marketName} Golf Lifestyle as its Real Estate Collaborator. Every buying, selling and renting contact from the site comes to {done.email}.
         </p>
         <p className="mt-4 text-lg leading-relaxed text-ink/80">
-          Within one business day, every &ldquo;See Homes for Sale&rdquo; button on the site opens your IDX search. The seat is free through December 31, 2027; your card is charged $199 a month starting January 1, 2028. A welcome email is on its way.
+          Within one business day, every &ldquo;See Homes for Sale&rdquo; button on the site opens your IDX search. Your seat is complimentary through December 31, 2027. Membership is $199 a month starting January 1, 2028. Your welcome email is on its way.
         </p>
       </section>
     );
@@ -115,7 +115,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
   if (step === 'confirming') {
     return (
       <section className="mx-auto max-w-2xl px-4 py-16 md:py-24">
-        <p className="text-lg text-ink/80">Confirming your seat&hellip;</p>
+        <p className="text-lg text-ink/80">Confirming your reservation&hellip;</p>
       </section>
     );
   }
@@ -135,7 +135,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
           </>
         )}
         <div className="relative mx-auto max-w-5xl px-4 py-16 md:py-28">
-          <p className="text-xs uppercase tracking-[0.22em] text-amber-300">For realtors · One seat on {site}</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-amber-300">By invitation · One realtor for {site}</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">Be the realtor every golf buyer in {marketName} finds.</h1>
           <p className="mt-5 max-w-2xl font-serif text-xl leading-snug text-white/90 md:text-2xl">
             One realtor per site. Every buying, selling and renting contact from {site}, sent straight to you.
@@ -143,7 +143,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
           <dl className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
             {[
               ['One seat', `The only realtor on ${site}`],
-              ['$0 today', 'Free through December 31, 2027'],
+              ['Complimentary', 'Through December 31, 2027'],
               ['$199 a month', 'Starting January 1, 2028'],
             ].map(([k, v]) => (
               <div key={k} className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
@@ -153,7 +153,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             ))}
           </dl>
           {showPitch && (
-            <a href="#hold-seat" className="mt-10 inline-flex items-center justify-center rounded-full bg-amber-400 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-ink hover:bg-amber-300">Hold the seat with your card</a>
+            <a href="#hold-seat" className="mt-10 inline-flex items-center justify-center rounded-full bg-amber-400 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-ink hover:bg-amber-300">Reserve your seat</a>
           )}
         </div>
         {hero?.note && <p className="absolute bottom-2 right-3 text-[10px] text-white/60">{hero.note}</p>}
@@ -178,10 +178,10 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
           <h2 className="mt-12 font-serif text-2xl md:text-3xl">How it works</h2>
           <ol className="mt-5 space-y-5">
             {[
-              ['Hold the seat', `Enter your details and your card. $0 today. The first realtor with a card on file holds ${marketName}.`],
+              ['Reserve your seat', `Share your details and a card to reserve the ${marketName} seat in your name. Your first charge is January 1, 2028.`],
               ['Go live', 'Within one business day, every "See Homes for Sale" button on the site opens your IDX search.'],
               ['Get the contacts', 'Every buying, selling and renting contact from the site comes straight to your email the moment it arrives.'],
-              ['January 1, 2028', 'Your card is charged $199 a month.'],
+              ['January 1, 2028', 'Membership continues at $199 a month.'],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-white">{i + 1}</span>
@@ -197,13 +197,13 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
         {/* RIGHT: the form */}
         <div id="hold-seat" className="scroll-mt-24">
           <div className="rounded-2xl border-2 border-amber-500 bg-white p-6 shadow-sm md:sticky md:top-24 md:p-8">
-            <p className="text-xs uppercase tracking-[0.22em] text-amber-700">Hold the {marketName} seat</p>
-            <p className="mt-2 font-serif text-2xl leading-snug">$0 today. $199 a month starting January 1, 2028.</p>
+            <p className="text-xs uppercase tracking-[0.22em] text-amber-700">Reserve the {marketName} seat</p>
+            <p className="mt-2 font-serif text-2xl leading-snug">Complimentary through 2027. $199 a month from January 1, 2028.</p>
 
             {step === 'taken' && (
               <div className="mt-6 rounded-lg border border-ink/15 bg-sand-50 p-5">
                 <p className="text-lg">{error}</p>
-                <p className="mt-3 text-ink/75">Pick another market, or reply to our email to join the waitlist for this seat.</p>
+                <p className="mt-3 text-ink/75">Choose another market, or reply to our email to be first in line for this one.</p>
                 <button type="button" onClick={() => { setStep('form'); setError(''); }} className="mt-5 rounded-full border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-wider">
                   Choose another market
                 </button>
@@ -229,18 +229,18 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
                 </div>
                 {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
                 <button type="submit" disabled={busy} className="w-full rounded-full bg-ink px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-60">
-                  {busy ? 'Checking the seat…' : 'Hold the seat with your card'}
+                  {busy ? 'Checking availability…' : 'Reserve my seat'}
                 </button>
-                <p className="text-xs text-ink/60">Free through December 31, 2027. Your card is charged $199 a month starting January 1, 2028. The first realtor with a card on file holds the {marketName} seat.</p>
+                <p className="text-xs text-ink/60">Complimentary through December 31, 2027, then $199 a month starting January 1, 2028. One realtor represents {marketName}, reserved in the order realtors join.</p>
                 {onOtherCategory && (
-                  <p className="text-sm text-ink/70">Not a realtor? <button type="button" onClick={onOtherCategory} className="font-semibold underline underline-offset-4">Claim another category</button></p>
+                  <p className="text-sm text-ink/70">Not a realtor? <button type="button" onClick={onOtherCategory} className="font-semibold underline underline-offset-4">Explore other categories</button></p>
                 )}
               </form>
             )}
 
             <div className={step === 'card' ? 'mt-6' : 'hidden'}>
               <p className="mb-4 text-sm text-ink/70">
-                {form.name}, realtor seat, {marketName}. $0 today. $199 a month starting January 1, 2028.
+                {form.name}, Real Estate Collaborator, {marketName}. Complimentary through 2027. $199 a month from January 1, 2028.
               </p>
               <div ref={mountRef} />
             </div>
@@ -276,10 +276,10 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             <h2 className="mt-14 font-serif text-3xl md:text-4xl">Questions realtors ask</h2>
             <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
               {[
-                ['When is my card charged?', 'January 1, 2028, then $199 a month. Today is $0.'],
-                ['Why a card today?', `One realtor holds each site. The first realtor with a card on file holds the ${marketName} seat, so your card is what makes the seat yours.`],
+                ['When does billing begin?', 'January 1, 2028, at $199 a month. Your seat is complimentary until then.'],
+                ['Why a card now?', `Each site carries one realtor. Your card reserves the ${marketName} seat in your name.`],
                 ['Do you list homes?', `We publish the guide to living the golf lifestyle in ${marketName}. Your IDX search shows the listings: every "See Homes for Sale" button on the site opens it.`],
-                ['What if the seat is taken?', 'Reply to any of our emails to join the waitlist, or hold the seat on another market in the network.'],
+                ['What if the seat is taken?', 'Reply to any of our emails to be first in line, or reserve the seat in another market in the network.'],
               ].map(([q, a]) => (
                 <div key={q} className="py-5">
                   <dt className="font-semibold">{q}</dt>
@@ -289,8 +289,8 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             </dl>
 
             <div className="mt-14 rounded-2xl bg-sand-50 p-8 text-center">
-              <p className="font-serif text-2xl md:text-3xl">One seat on {site}. The first card holds it.</p>
-              <a href="#hold-seat" className={`${cta} mt-6`}>Hold the seat with your card</a>
+              <p className="font-serif text-2xl md:text-3xl">One realtor represents the golf lifestyle in {marketName}.</p>
+              <a href="#hold-seat" className={`${cta} mt-6`}>Reserve your seat</a>
             </div>
           </section>
         </>

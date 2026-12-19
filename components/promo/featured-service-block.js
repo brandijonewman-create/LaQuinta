@@ -71,11 +71,11 @@ export default function FeaturedServiceBlock({ service, placement = 'top', place
   return (
     <aside className="not-prose my-10 border-2 border-dashed border-terracotta bg-sand-50 p-6 md:p-7 text-base" aria-label={heading}>
       <p className="text-[11px] uppercase tracking-[0.22em] text-terracotta-dark">{heading}</p>
-      <p className="mt-2 font-serif text-2xl leading-tight text-palm">This spot is open.</p>
+      <p className="mt-2 font-serif text-2xl leading-tight text-palm">Reserved for one {place} {noun}.</p>
       <p className="mt-2 leading-relaxed text-foreground/75">
         {top
-          ? `One ${noun} holds it, exclusive, and is named as our local expert in every ${topic} article we publish.`
-          : `It is reserved for one ${place} ${noun}. ${reach}, and they are named in every ${topic} article we publish.`}
+          ? `The business chosen here is our local expert, named in every ${topic} article we publish.`
+          : `${reach}, and the business chosen here is named in every ${topic} article we publish.`}
       </p>
       <Link
         href={`${joinBase}?market=${encodeURIComponent(market)}&category=${encodeURIComponent(service.key)}`}

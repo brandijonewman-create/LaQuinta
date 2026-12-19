@@ -4,8 +4,8 @@ import { partnerIsSigned } from '@/lib/exclusive-partner';
 // Realtor checkout (Brandi Jo, Dec 19, 2026). Not indexed: reached from the realtor buttons.
 // La Quinta's seat is held (Kathy Schowe), so the page says so instead of opening checkout.
 export const metadata = {
-  title: 'Realtor seat | La Quinta Golf Lifestyle',
-  description: 'The one realtor seat on La Quinta Golf Lifestyle. Free through December 31, 2027, then $199 a month. The first realtor with a card on file holds it.',
+  title: 'For Realtors | La Quinta Golf Lifestyle',
+  description: 'One realtor represents La Quinta Golf Lifestyle. Complimentary through December 31, 2027, then $199 a month.',
   robots: { index: false, follow: true },
 };
 

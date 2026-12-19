@@ -171,7 +171,7 @@ export default function CollaboratorsPage() {
             href="/join/realtor"
             className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
           >
-            Claim the Realtor spot, free through 2027
+            Request the realtor invitation
           </a>
             </>
           )}

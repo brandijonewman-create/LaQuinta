@@ -21,15 +21,14 @@ export default function AnnouncementBand() {
       <span className="truncate">
         {seatOpen ? (
           <>
-            <span className="font-semibold md:hidden">One realtor seat is open.</span>
-            <span className="hidden font-semibold md:inline">One {place} realtor seat is open.</span>
-            <span className="hidden opacity-85 md:inline"> The first card on file holds it.</span>
+            <span className="font-semibold md:hidden">Now inviting one realtor.</span>
+            <span className="hidden font-semibold md:inline">Now inviting one realtor to represent the {place} golf lifestyle.</span>
           </>
         ) : (
           <>
             <span className="font-semibold md:hidden">Golf homeowners read this site.</span>
             <span className="hidden font-semibold md:inline">{place} golf homeowners read this site.</span>
-            <span className="hidden opacity-85 md:inline"> Put your business in front of them.</span>
+            <span className="hidden opacity-85 md:inline"> Be the name they trust.</span>
           </>
         )}
       </span>
@@ -46,7 +45,7 @@ export default function AnnouncementBand() {
             : 'shrink-0 whitespace-nowrap rounded-full border border-palm px-3.5 py-1.5 text-xs font-semibold text-palm transition hover:bg-palm hover:text-sand-50'
         }
       >
-        {seatOpen ? 'Claim the seat' : 'Get featured'}
+        {seatOpen ? 'Request the invitation' : 'Become a Collaborator'}
       </Link>
     </div>
   );

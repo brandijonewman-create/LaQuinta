@@ -106,7 +106,7 @@ export function FeaturedRealtorSlot() {
                 href="/join/realtor"
                 className="inline-flex items-center gap-2 bg-gold text-palm font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-gold/90 transition-colors"
               >
-                Claim the Realtor spot <ArrowUpRight size={15} />
+                Request the realtor invitation <ArrowUpRight size={15} />
               </a>
               <Link
                 href="/collaborators"
