@@ -22,7 +22,8 @@ export function realtorContact(brief) {
     sms: digits ? `sms:+1${digits.slice(-10)}?&body=${encodeURIComponent(body)}` : null,
     tel: digits ? `tel:+1${digits.slice(-10)}` : null,
     homes: r.idxUrl || r.website || null,
-    photo: r.photo || null,
+    // Hosted on our own site; the brokerage copy does not load reliably (Dec 19, 2026).
+    photo: '/partner/kathy-schowe.jpg',
     topic,
   };
 }

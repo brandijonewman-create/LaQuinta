@@ -1,8 +1,8 @@
 'use client';
 
 // The realtor follows the reader (Brandi Jo, Dec 19, 2026).
-// Desktop (lg and up): a panel slides in from the right when the article first
-//   mentions the realtor by name, stays in view as the reader scrolls, and
+// Desktop (lg and up): a panel slides in from the right once the reader
+//   scrolls past the Decision Brief, stays in view as the reader scrolls, and
 //   slides away at the FAQ. The X closes it for the visit.
 // Phone: a bar pins to the bottom once the reader scrolls past the Decision
 //   Brief, until the FAQ.
@@ -17,17 +17,14 @@ export default function RealtorFollow({ k }) {
 
   useEffect(() => {
     if (!k) return undefined;
-    const first = k.first;
-    const mention = Array.from(document.querySelectorAll('article p, article li'))
-      .find((el) => el.textContent.includes(first));
     const brief = document.getElementById('decision-brief');
     const faq = document.getElementById('article-faq');
     const update = () => {
       const vh = window.innerHeight;
       const atFaq = faq ? faq.getBoundingClientRect().top < vh * 0.6 : false;
       const pastBrief = brief ? brief.getBoundingClientRect().bottom < 0 : window.scrollY > vh;
-      const pastMention = mention ? mention.getBoundingClientRect().top < vh * 0.7 : pastBrief;
-      setPanel(pastMention && !atFaq);
+      // Slide in as soon as the reader is past the brief (Brandi Jo, Dec 19: it came in too late).
+      setPanel(pastBrief && !atFaq);
       setBar(pastBrief && !atFaq);
     };
     update();
@@ -58,7 +55,7 @@ export default function RealtorFollow({ k }) {
           <div className="flex items-center gap-4 mb-3">
             {k.photo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={k.photo} alt={k.name} className="w-16 h-16 rounded-full object-cover flex-shrink-0" />
+              <img src={k.photo} alt={k.name} className="w-20 h-20 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
             ) : null}
             <div>
               <p className="font-serif text-2xl text-white leading-tight">{k.name}</p>
@@ -88,6 +85,10 @@ export default function RealtorFollow({ k }) {
           aria-hidden={!bar}
           className={`lg:hidden fixed inset-x-0 bottom-0 z-40 bg-palm text-white px-4 pt-3 pb-[calc(14px+env(safe-area-inset-bottom))] flex items-center gap-3 shadow-[0_-8px_24px_rgba(6,40,64,0.25)] transition-transform duration-300 motion-reduce:transition-none ${bar ? 'translate-y-0' : 'translate-y-[110%]'}`}
         >
+          {k.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={k.photo} alt="" className="w-11 h-11 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
+          ) : null}
           <div className="flex-1 min-w-0">
             <p className="text-[14px] font-semibold leading-tight">Questions about {k.topic.replace(/^homes at /, '')}?</p>
             <p className="text-[12px] text-sand-50/70">{k.name}, La Quinta realtor</p>
