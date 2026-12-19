@@ -145,20 +145,20 @@ export function FeaturedRealtorSlot() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">Terms</dt>
                 <dd className="mt-1">
-                  <span className="font-serif text-xl text-sand-50 block">$39 a month or $300 a year</span>
-                  <span className="text-xs text-sand-50/65 block mt-0.5">Founding rate, locked for life while you stay. Cancel anytime.</span>
+                  <span className="font-serif text-xl text-sand-50 block">Free</span>
+                  <span className="text-xs text-sand-50/65 block mt-0.5">All we ask for is your IDX home search.</span>
                 </dd>
               </div>
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">How it works</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Claim the spot and check out in one step. Our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+                  Claim the spot in one step. Our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
                 </dd>
               </div>
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">What you receive</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Every buying and selling inquiry from the site, instantly, one SEO and AEO article a week, built to rank on Google and show up in AI answers like ChatGPT and Claude, and a place as the local expert in our editorial articles.
+                  Every buying and selling inquiry from the site, instantly, and a feature as the local expert in at least one of our articles every month.
                 </dd>
               </div>
               <div>

@@ -59,7 +59,7 @@ export async function POST(request) {
 
   const key = process.env.RESEND_API_KEY, from = process.env.RESEND_FROM, owner = process.env.OWNER_EMAIL;
   if (key && from && owner) {
-    const rows = [['Business', claim.businessName], ['Category', claim.category], ['Plan', claim.plan === 'annual' ? '$300 a year' : '$39 a month'], ['Email', claim.email], ['Phone', claim.phone], ['Website', claim.website], ['Site', host], ['Notes', claim.notes]]
+    const rows = [['Business', claim.businessName], ['Category', claim.category], ['Plan', claim.plan === 'annual' ? '$1,990 a year' : '$199 a month'], ['Email', claim.email], ['Phone', claim.phone], ['Website', claim.website], ['Site', host], ['Notes', claim.notes]]
       .filter(([, v]) => v).map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#777;vertical-align:top">${k}</td><td style="padding:6px 0">${esc(v)}</td></tr>`).join('');
     try {
       await new Resend(key).emails.send({
