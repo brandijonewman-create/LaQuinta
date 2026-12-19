@@ -75,6 +75,17 @@ export default function DecisionBrief({ brief }) {
       {k?.sms && (
         <div className="grid gap-3 sm:grid-cols-2 sm:items-start">
           <div>
+            {/* Kathy's face inside the brief, on every screen size (Brandi Jo, Dec 19, 2026). */}
+            <div className="flex items-center gap-3 mb-3">
+              {k.photo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-14 h-14 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
+              ) : null}
+              <div className="min-w-0">
+                <p className="text-white font-semibold text-[15px] leading-tight">{k.name}</p>
+                <p className="text-sand-50/75 text-[12px] leading-snug">La Quinta realtor · {k.brokerage}</p>
+              </div>
+            </div>
             <a href={k.sms} className="md:hidden block text-center bg-terracotta hover:bg-terracotta-dark text-palm font-bold text-base px-4 py-3.5 rounded-md">
               Ask {k.first} {v2 ? 'the all-in cost' : 'now'}
             </a>
