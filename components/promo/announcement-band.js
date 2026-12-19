@@ -23,7 +23,7 @@ export default function AnnouncementBand() {
           <>
             <span className="font-semibold md:hidden">One realtor seat is open.</span>
             <span className="hidden font-semibold md:inline">One {place} realtor seat is open.</span>
-            <span className="hidden opacity-85 md:inline"> The first yes holds it.</span>
+            <span className="hidden opacity-85 md:inline"> The first card on file holds it.</span>
           </>
         ) : (
           <>
