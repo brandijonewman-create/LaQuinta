@@ -1,26 +1,34 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { partner } from '@/lib/exclusive-partner';
 
 // Every Collaborator's name and link on every page and in every article
 // (Brandi Jo, Dec 19, 2026: "Their name is on and in every fucking article and
 // every fucking page"). Reads the paid seats for this market from the
-// scottsdale API. Shows nothing until the first Collaborator joins.
+// scottsdale API. Kathy Schowe first, then every paid Collaborator.
 const API_HOST = 'https://scottsdalegolflifestyle.com';
 
+// The Real Estate Collaborator (Kathy Schowe) is listed first on every page
+// and in every article. Her seat is complimentary, so it never shows in Stripe.
+const REALTOR = partner.status === 'signed' && partner.signed
+  ? [{ business: partner.signed.name, category: 'Real Estate Collaborator', url: partner.signed.website || partner.signed.agentPage }]
+  : [];
+
 export default function LocalExperts({ market, siteName, variant = 'footer' }) {
-  const [list, setList] = useState([]);
+  const [paid, setPaid] = useState([]);
 
   useEffect(() => {
     let live = true;
     const base = market === 'scottsdale' && typeof window !== 'undefined' && window.location.hostname.endsWith('scottsdalegolflifestyle.com') ? '' : API_HOST;
     fetch(`${base}/api/collaborators?market=${encodeURIComponent(market)}`)
       .then((r) => r.json())
-      .then((d) => { if (live && d.ok) setList(d.collaborators || []); })
+      .then((d) => { if (live && d.ok) setPaid(d.collaborators || []); })
       .catch(() => {});
     return () => { live = false; };
   }, [market]);
 
+  const list = [...REALTOR, ...paid];
   if (!list.length) return null;
 
   const items = list.map((c) => (
