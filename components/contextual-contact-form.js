@@ -34,9 +34,9 @@ export default function ContextualContactForm({
   const derivedIntro =
     intro ||
     (realtor
-      ? `${realtor.name}, our California-licensed realtor, reads every note and replies within one business day. Tell her what you would like to know about ${subject}.`
+      ? `Tell ${first} what you would like to know about ${subject}. Your note goes straight to her.`
       : null) ||
-    `Send us a note. We'll reply within one business day with information tailored to your interest in ${subject}. Your note may go to the Collaborator featured on this page, as our Privacy Policy explains.`;
+    `Send us a note about ${subject}. Your note may go to the Collaborator featured on this page, as our Privacy Policy explains.`;
 
   const onChange = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -77,7 +77,7 @@ export default function ContextualContactForm({
           <div className="editorial-eyebrow mb-4 justify-center inline-flex"><span className="editorial-rule" />Thank you</div>
           <h2 className="font-serif text-3xl text-palm mb-4">Your note is on its way.</h2>
           <p className="text-foreground/75 leading-relaxed">
-            We&rsquo;ll reply within one business day. A confirmation is being emailed to you now.
+            A confirmation is being emailed to you now.
           </p>
         </div>
       </section>

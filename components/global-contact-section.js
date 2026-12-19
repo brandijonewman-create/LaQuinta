@@ -31,6 +31,8 @@ const EXCLUDED_PREFIXES = [
   // Gated detail pages carry their own LeadGate as the single form.
   '/guides/',
   '/market-reports/',
+  // Articles carry their own inline Kathy form (Brandi Jo, Dec 19, 2026).
+  '/blog/',
 ];
 
 // Given a pathname, produce a subject line for the contact form. The subject
