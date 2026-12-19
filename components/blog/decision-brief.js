@@ -27,7 +27,13 @@ function Item({ label, children }) {
   );
 }
 
-export default function DecisionBrief({ brief, showRealtor = true }) {
+export default function DecisionBrief({ brief: given, tldr, excerpt, showRealtor = true }) {
+  // Every article gets a Decision Brief (Brandi Jo, Dec 19, 2026: "Everywhere
+  // there is a TLDR, I want a decision brief"). Without a written brief, the
+  // article's fact-checked TLDR fills it: first point is the answer, the rest
+  // are the points to know.
+  const points = Array.isArray(tldr) ? tldr.filter(Boolean) : [];
+  const brief = given || (points.length ? { answer: points[0], points: points.slice(1) } : (excerpt ? { answer: excerpt, points: [] } : null));
   if (!brief || !(brief.join || brief.answer)) return null;
   // Kathy only on real estate articles (Brandi Jo, Dec 19, 2026).
   const k = showRealtor ? realtorContact(brief) : null;
@@ -65,11 +71,24 @@ export default function DecisionBrief({ brief, showRealtor = true }) {
         <>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">The answer</p>
           <p className="font-serif text-2xl sm:text-3xl leading-snug text-white mb-7">{brief.answer}</p>
-          <div className="grid gap-6 sm:grid-cols-3 mb-7">
-            {brief.costs && <Item label="What it costs">{brief.costs}</Item>}
-            {brief.fits && <Item label="Who it fits">{brief.fits}</Item>}
-            {brief.knowFirst && <Item label="Know this first">{brief.knowFirst}</Item>}
-          </div>
+          {Array.isArray(brief.points) ? (
+            brief.points.length > 0 && (
+              <>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">Know this first</p>
+                <ul className="space-y-2 mb-7 text-[15px] leading-relaxed text-sand-50/90">
+                  {brief.points.map((t, i) => (
+                    <li key={i} className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-terracotta flex-shrink-0" aria-hidden="true" /><span>{t}</span></li>
+                  ))}
+                </ul>
+              </>
+            )
+          ) : (
+            <div className="grid gap-6 sm:grid-cols-3 mb-7">
+              {brief.costs && <Item label="What it costs">{brief.costs}</Item>}
+              {brief.fits && <Item label="Who it fits">{brief.fits}</Item>}
+              {brief.knowFirst && <Item label="Know this first">{brief.knowFirst}</Item>}
+            </div>
+          )}
         </>
       )}
 
@@ -105,9 +124,13 @@ export default function DecisionBrief({ brief, showRealtor = true }) {
       )}
 
       <p className="mt-4 text-[11px] leading-relaxed text-sand-50/60">
-        {k
-          ? <>Figures are estimates. Check current fees with the club and ask {k.name} about homes before you buy.</>
-          : <>Figures are estimates. Check current fees with the club and verify with a licensed real estate professional before you buy.</>}
+        {v2
+          ? (k
+            ? <>Figures are estimates. Check current fees with the club and ask {k.name} about homes before you buy.</>
+            : <>Figures are estimates. Check current fees with the club and verify with a licensed real estate professional before you buy.</>)
+          : (k
+            ? <>Figures are estimates. Verify with {k.name}, our La Quinta realtor, before you act.</>
+            : <>Figures are estimates. Verify with a licensed professional before you act.</>)}
       </p>
     </section>
   );

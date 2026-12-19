@@ -141,15 +141,8 @@ export default function BlogPostPage({ params }) {
           ) : null}
         </div>
 
-        {/* The Decision Brief replaces the TL;DR when the article has one (Dec 18, 2026). */}
-        {fm.brief ? <DecisionBrief brief={fm.brief} showRealtor={!featured || Boolean(featured.service?.realtor)} /> : Array.isArray(fm.tldr) && fm.tldr.length > 0 && (
-          <div className="mt-10 bg-sand-50 border border-border p-6">
-            <div className="editorial-eyebrow mb-3"><span className="editorial-rule" />TL;DR</div>
-            <ul className="space-y-2 text-foreground/80 text-sm leading-relaxed list-disc pl-5">
-              {fm.tldr.map((t, i) => <li key={i}>{t}</li>)}
-            </ul>
-          </div>
-        )}
+        {/* Every article opens with a Decision Brief; the TLDR fills it until a brief is written (Dec 19, 2026). */}
+        <DecisionBrief brief={fm.brief} tldr={fm.tldr} excerpt={fm.excerpt} showRealtor={!featured || Boolean(featured.service?.realtor)} />
 
         {/* Local experts block removed from articles: Kathy is on the cover, in the brief and in the panel (Brandi Jo, Dec 19, 2026). */}
 
