@@ -20,16 +20,16 @@ const STRIPE_ANNUAL = '/join?plan=annual';
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
   description:
-    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every sign-up for your category, instantly, and a feature as the local expert in at least one of our articles every month, for $199 a month.',
+    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every lead in your category sent directly to you, and your name on every page and in every article, for $199 a month.',
   alternates: { canonical: '/collaborators' },
   robots: { index: true, follow: true },
 };
 
 const collaboratorFeatures = [
-  'Your category, exclusively yours on this site',
-  "Every lead from your category's guide, sent to you the moment it arrives",
-  'Featured as the local expert in at least one of our articles every month',
-  'Featured as the local expert in our editorial articles',
+  'Your category, closed to every competitor on this site',
+  'Every lead in your category, sent directly to you the moment it arrives',
+  'Your name and link on every page of the site',
+  'Your name in every article we publish, each one built for Google and AI answers',
   'Your founding rate stays locked as long as you stay a Collaborator',
 ];
 
@@ -165,7 +165,7 @@ export default function CollaboratorsPage() {
             <>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
-            Free for 12 months, then $199 a month. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, a feature as the local expert in at least one of our articles every month, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+            Free for 12 months, then $199 a month. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in every article, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
             href="/join?category=realtor"

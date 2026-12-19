@@ -6,6 +6,7 @@
 // onboarding questions come after payment, optional.
 
 import { useEffect, useRef, useState } from 'react';
+import JoinIntro from './JoinIntro';
 
 const STRIPE_PK = 'pk_live_51UUUbWD4xD3FuQP5kD4y4KSWOhDq5dQWgkwfmzNFy7s8fAn8mZbe69wXTTYJzqhS49jkExeQ7B46uficR3wqu9h300OpbkcoKA';
 // STRIPE_SECRET_KEY lives on the scottsdale project only, so every market's
@@ -86,6 +87,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
+  const [taken, setTaken] = useState(null);
   const mountRef = useRef(null);
   const checkoutRef = useRef(null);
 
@@ -124,6 +126,20 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    let live = true;
+    setTaken(null);
+    fetch(`${apiBase}/api/collaborators?market=${encodeURIComponent(form.market)}`)
+      .then((r) => r.json())
+      .then((d) => { if (live) setTaken(d.ok ? d.taken || [] : []); })
+      .catch(() => { if (live) setTaken([]); });
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form.market]);
+
+  const slug = (c) => c.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const openCategories = categories.filter((c) => !(taken || []).includes(slug(c)));
 
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
@@ -191,11 +207,27 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
 
   return (
     <section className="mx-auto max-w-2xl px-4 py-14 md:py-20">
-      <p className="text-xs uppercase tracking-[0.22em] text-ink/60">Founding Collaborator</p>
-      <h1 className="mt-4 font-serif text-4xl leading-tight text-ink md:text-5xl">Claim your category.</h1>
-      <p className="mt-5 text-lg leading-relaxed text-ink/80">
-        One business per category on each site. $199 a month or $1,990 a year, locked for life while you stay.
-      </p>
+      {(step === 'profile' || step === 'taken') && <JoinIntro marketName={marketName} />}
+
+      {step === 'profile' && (
+        <div className="mt-12">
+          <h2 className="font-serif text-2xl leading-snug text-ink md:text-3xl">Open categories on {marketName} Golf Lifestyle</h2>
+          {taken === null ? (
+            <p className="mt-4 text-ink/60">Checking which seats are open&hellip;</p>
+          ) : (
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {openCategories.map((c) => (
+                <li key={c}>
+                  <button type="button" onClick={() => setForm((f) => ({ ...f, category: c }))} className={`rounded-full border px-4 py-1.5 text-sm ${form.category === c ? 'border-ink bg-ink text-white' : 'border-ink/25 text-ink hover:border-ink'}`}>
+                    {c}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-6 text-lg leading-relaxed text-ink/80">$199 a month or $1,990 a year, two months free.</p>
+        </div>
+      )}
 
       {step === 'confirming' && <p className="mt-10 text-lg text-ink/80">Confirming your payment&hellip;</p>}
 
@@ -224,7 +256,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
             <label className={label}>Category
               <select required value={form.category} onChange={set('category')} className={input}>
                 <option value="">Choose your category</option>
-                {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+                {openCategories.map((c) => <option key={c} value={c}>{c}</option>)}
               </select>
             </label>
           </div>

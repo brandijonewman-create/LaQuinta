@@ -2,11 +2,13 @@ import Link from 'next/link';
 import { NAMED_DISCLAIMER } from '@/lib/realtor-disclaimer';
 import { NAV_FOOTER, site, owner, MARKET_DISCLAIMER } from '@/lib/site-config';
 import FooterConsentLink from '@/components/shared/footer-consent-link';
+import LocalExperts from '@/components/local-experts';
 
 export default function SiteFooter() {
   const year = new Date().getFullYear();
   return (
     <footer className="bg-palm text-sand-50 mt-24">
+      <LocalExperts market="la-quinta" siteName="La Quinta Golf Lifestyle" />
       <div className="container py-16 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4">
