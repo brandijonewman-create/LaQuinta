@@ -168,7 +168,7 @@ export default function CollaboratorsPage() {
             Free through December 31, 2027, then $199 a month. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in every article, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
-            href="/join?category=realtor"
+            href="/join/realtor"
             className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
           >
             Claim the Realtor spot, free through 2027
