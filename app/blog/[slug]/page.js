@@ -1,5 +1,4 @@
 import { notFound } from 'next/navigation';
-import LocalExperts from '@/components/local-experts';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
@@ -152,7 +151,7 @@ export default function BlogPostPage({ params }) {
           </div>
         )}
 
-        <LocalExperts variant="article" market="la-quinta" siteName="La Quinta Golf Lifestyle" />
+        {/* Local experts block removed from articles: Kathy is on the cover, in the brief and in the panel (Brandi Jo, Dec 19, 2026). */}
 
         {/* Kathy appears three times on an article: the brief button, the inline form and the end card (Brandi Jo, Dec 19, 2026). */}
         {featured && !realtorFeatured && <FeaturedServiceBlock {...featured} placement="top" />}
