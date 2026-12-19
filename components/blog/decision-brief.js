@@ -6,7 +6,7 @@
 // Frontmatter:
 //   brief:
 //     answer: "One line that settles the title question."
-//     costs: "Each figure with its source."
+//     costs: "Ranges in our voice; never name a publication."
 //     fits: "The golf household this suits."
 //     knowFirst: "The one thing to know before buying."
 //     topic: "homes at Tradition"   # finishes the prefilled text message
@@ -68,7 +68,9 @@ export default function DecisionBrief({ brief }) {
       )}
 
       <p className="mt-5 text-xs leading-relaxed text-sand-50/65">
-        Figures are each source&apos;s own. Check with the host for current details and verify with a licensed real estate professional.
+        {realtor
+          ? <>Figures are estimates. Check current fees with the club and ask {realtor.name} about homes before you buy.</>
+          : <>Figures are estimates. Check current fees with the club and verify with a licensed real estate professional before you buy.</>}
       </p>
     </section>
   );
