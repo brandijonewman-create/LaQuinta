@@ -19,6 +19,8 @@ import { featuredServiceFor } from '@/lib/featured-service';
 import { getCategory } from '@/lib/directory';
 import RealtorInlineForm from '@/components/blog/realtor-inline-form';
 import DecisionBrief from '@/components/blog/decision-brief';
+import RealtorFollow from '@/components/blog/realtor-follow';
+import { realtorContact } from '@/components/blog/realtor-contact';
 
 export function generateStaticParams() {
   return getPostSlugs().map((slug) => ({ slug }));
@@ -109,7 +111,9 @@ export default function BlogPostPage({ params }) {
 
       <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
       </PageHero>
-      <section className="container py-16 lg:py-24 max-w-3xl">
+      {/* Article column plus a right rail where the realtor slides in on desktop (Dec 19, 2026). */}
+      <div className="container py-16 lg:py-24 lg:grid lg:grid-cols-[minmax(0,48rem)_320px] lg:gap-12 lg:justify-center">
+      <section className="min-w-0 max-w-3xl mx-auto lg:mx-0">
         <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: fm.title }]} />
 
         {/* Byline. Every article is attributed to the site's publisher,
@@ -172,7 +176,7 @@ export default function BlogPostPage({ params }) {
 
 
         {Array.isArray(fm.faq) && fm.faq.length > 0 && (
-          <div className="mt-16 border-t border-border pt-10">
+          <div id="article-faq" className="mt-16 border-t border-border pt-10">
             <h2 className="font-serif text-3xl text-palm mb-6">Frequently asked</h2>
             <dl className="space-y-6">
               {fm.faq.map((q, i) => (
@@ -195,6 +199,10 @@ export default function BlogPostPage({ params }) {
           <Link href="/blog" className="text-xs uppercase tracking-[0.22em] text-terracotta hover:text-palm">&larr; All posts</Link>
         </div>
       </section>
+      <div className="relative">
+        <RealtorFollow k={realtorContact(fm.brief)} />
+      </div>
+      </div>
     </>
   );
 }
