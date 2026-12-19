@@ -33,7 +33,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
           <ul className="mt-4 space-y-2 text-sm text-foreground/85">
             <Point accent>Every buying, selling and renting contact, sent to you</Point>
             <Point accent>&ldquo;See Homes for Sale&rdquo; opens your own IDX search</Point>
-            <Point accent>Featured as the local expert in at least one of our articles every month</Point>
+            <Point accent>Your name and link on every page and in every article</Point>
             <Point accent>One agent per site. The first yes holds the seat.</Point>
           </ul>
           <Link
@@ -54,8 +54,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
         </p>
         <ul className="mt-4 space-y-2 text-sm text-foreground/85">
           <Point>Every sign-up from your category&rsquo;s guide, sent to you instantly</Point>
-          <Point>The subscriber list, sent to you every week</Point>
-          <Point>Featured as the local expert in at least one of our articles every month</Point>
+          <Point>Your name and link on every page and in every article</Point>
         </ul>
         <p className="mt-4 text-sm">
           <span className="font-semibold text-palm">$199 a month</span>{' '}
