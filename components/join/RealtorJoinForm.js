@@ -263,10 +263,15 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
           </section>
 
           <section className="mx-auto max-w-3xl px-4 py-14 md:py-20">
-            <h2 className="font-serif text-3xl md:text-4xl">Meet the Publisher</h2>
-            <p className="mt-5 text-lg leading-relaxed text-ink/80">
+            <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
+              <img src="/images/brandi-jo-newman.webp" alt="Brandi Jo Newman, Publisher" width="160" height="160" className="h-36 w-36 shrink-0 rounded-full object-cover shadow-md sm:h-40 sm:w-40" />
+              <div>
+                <h2 className="font-serif text-3xl md:text-4xl">Meet the Publisher</h2>
+                <p className="mt-4 text-lg leading-relaxed text-ink/80">
               Brandi Jo Newman is a golfer, entrepreneur and real estate investor. She played professional golf for 11 years on six continents. She still plays several times a week, travels to golf destinations and competes as a top amateur. For 30 years she has built and marketed businesses while investing in real estate. Today she advises small business founders on how to step out of their company&rsquo;s day to day without selling it. Every site in the network carries her standard: verified facts, real answers and one trusted business per category.
-            </p>
+                </p>
+              </div>
+            </div>
 
             <h2 className="mt-14 font-serif text-3xl md:text-4xl">Questions realtors ask</h2>
             <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
