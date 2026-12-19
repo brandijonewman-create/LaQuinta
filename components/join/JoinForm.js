@@ -12,9 +12,9 @@ import { loadStripe } from './stripe-client';
 
 // STRIPE_SECRET_KEY lives on the scottsdale project only, so every market's
 // form calls the scottsdale API.
-const API_HOST = 'https://scottsdalegolflifestyle.com';
+export const API_HOST = 'https://scottsdalegolflifestyle.com';
 
-const MARKETS = [
+export const MARKETS = [
   ['scottsdale', 'Scottsdale'],
   ['la-quinta', 'La Quinta'],
   ['palm-beach', 'Palm Beaches'],
