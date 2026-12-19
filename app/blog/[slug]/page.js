@@ -110,6 +110,8 @@ export default function BlogPostPage({ params }) {
       <JsonLd data={crumbData} />
 
       <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
+        {/* Kathy's card with her photo back on the cover (Brandi Jo, Dec 19, 2026). */}
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       {/* Article column plus a right rail where the realtor slides in on desktop (Dec 19, 2026). */}
       <div className="container py-16 lg:py-24 lg:grid lg:grid-cols-[minmax(0,48rem)_320px] lg:gap-12 lg:justify-center">
