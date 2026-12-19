@@ -17,7 +17,7 @@ const GIVE = [
   'The only realtor on the site, closed to every other agent while you stay',
 ];
 
-export default function RealtorJoinForm({ markets, initialMarket, siteName, apiBase, onOtherCategory }) {
+export default function RealtorJoinForm({ markets, initialMarket, siteName, apiBase, onOtherCategory, hero }) {
   const [form, setForm] = useState({ name: '', email: '', phone: '', brokerage: '', idxUrl: '', market: initialMarket });
   const [step, setStep] = useState('form'); // form | card | confirming | done | taken
   const [error, setError] = useState('');
@@ -127,11 +127,17 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
   return (
     <div className="text-ink">
       {/* HERO */}
-      <section className="bg-sand-50">
-        <div className="mx-auto max-w-5xl px-4 py-14 md:py-20">
-          <p className="text-xs uppercase tracking-[0.22em] text-amber-700">For realtors · One seat on {site}</p>
+      <section className="relative overflow-hidden bg-ink text-white">
+        {hero?.image && (
+          <>
+            <img src={hero.image} alt={hero.alt || ''} className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/30" aria-hidden="true" />
+          </>
+        )}
+        <div className="relative mx-auto max-w-5xl px-4 py-16 md:py-28">
+          <p className="text-xs uppercase tracking-[0.22em] text-amber-300">For realtors · One seat on {site}</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">Be the realtor every golf buyer in {marketName} finds.</h1>
-          <p className="mt-5 max-w-2xl font-serif text-xl leading-snug md:text-2xl">
+          <p className="mt-5 max-w-2xl font-serif text-xl leading-snug text-white/90 md:text-2xl">
             One realtor per site. Every buying, selling and renting contact from {site}, sent straight to you.
           </p>
           <dl className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
@@ -140,16 +146,17 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
               ['$0 today', 'Free through December 31, 2027'],
               ['$199 a month', 'Starting January 1, 2028'],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-2xl border border-ink/10 bg-white p-5">
+              <div key={k} className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
                 <dt className="font-serif text-2xl">{k}</dt>
-                <dd className="mt-1 text-sm text-ink/70">{v}</dd>
+                <dd className="mt-1 text-sm text-white/80">{v}</dd>
               </div>
             ))}
           </dl>
           {showPitch && (
-            <a href="#hold-seat" className={`${cta} mt-10`}>Hold the seat with your card</a>
+            <a href="#hold-seat" className="mt-10 inline-flex items-center justify-center rounded-full bg-amber-400 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-ink hover:bg-amber-300">Hold the seat with your card</a>
           )}
         </div>
+        {hero?.note && <p className="absolute bottom-2 right-3 text-[10px] text-white/60">{hero.note}</p>}
       </section>
 
       <section className="mx-auto grid max-w-5xl gap-12 px-4 py-14 md:grid-cols-[1fr_1.05fr] md:py-20">

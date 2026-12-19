@@ -8,7 +8,7 @@
 import RealtorJoinForm from './RealtorJoinForm';
 import { MARKETS, API_HOST } from './JoinForm';
 
-export default function RealtorCheckout({ market, siteName }) {
+export default function RealtorCheckout({ market, siteName, hero }) {
   const apiBase = market === 'scottsdale' ? '' : API_HOST;
   const initial = (() => {
     if (typeof window === 'undefined') return market;
@@ -22,6 +22,7 @@ export default function RealtorCheckout({ market, siteName }) {
       siteName={siteName}
       apiBase={apiBase}
       onOtherCategory={() => { window.location.href = '/join'; }}
+      hero={hero}
     />
   );
 }
