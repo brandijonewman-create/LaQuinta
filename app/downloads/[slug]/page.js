@@ -36,7 +36,7 @@ export default function DownloadPage({ params }) {
       <PageHero
         eyebrow="Download"
         title={m.label}
-        subtitle={`A printable, ${m.requirePhone ? '8-section' : '8-section'} guide covering the course, the club, the real-estate character, and the questions to ask before you commit.`}>
+        subtitle={m.description || 'A printable 8-section guide covering the course, the club, the real-estate character, and the questions to ask before you commit.'}>
         <RealtorHeroCard tone="light" />
       </PageHero>
       <section className="container py-16 lg:py-24">
@@ -53,7 +53,7 @@ export default function DownloadPage({ params }) {
               </div>
             </div>
             <p className="text-foreground/80 leading-relaxed text-lg">
-              An honest walkthrough of {community?.name || m.label.replace(' Guide','')}, the course, the membership structure, the real-estate character, and the practical questions to ask before you commit.
+              {m.description || `An honest walkthrough of ${community?.name || m.label.replace(' Guide','')}, the course, the membership structure, the real-estate character, and the practical questions to ask before you commit.`}
             </p>
             <p className="text-foreground/65 italic text-sm">
               How it works: complete the form, the guide is delivered on submission, and we email you a copy for your records.

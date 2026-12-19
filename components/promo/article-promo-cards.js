@@ -1,6 +1,6 @@
 'use client';
 
-// Promo cards at the end of every article, above the FAQ (Brandi Jo, Dec 8, 2026).
+// Promo cards at the end of every article, below the FAQ (Brandi Jo, Dec 8, 2026; moved below the FAQ Dec 19).
 // 1. "Get featured" for realtors, shown only while the Real Estate
 //    Collaborator seat is open (lib/exclusive-partner.js status 'open').
 // 2. "Own your category" for every other business, always shown.
@@ -50,12 +50,12 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
         <div className="text-[11px] uppercase tracking-[0.22em] text-terracotta">Founding Collaborator</div>
         <h2 className="font-serif text-2xl md:text-3xl text-palm mt-3 leading-tight">Own your category on {siteName}</h2>
         <p className="text-foreground/75 leading-relaxed mt-3">
-          Our readers own golf homes in {region}. One business per category reaches them here.
+          Our readers are buying, selling and living the golf lifestyle in {region}. One business per category reaches them here.
         </p>
         <ul className="mt-4 space-y-2 text-sm text-foreground/85">
           <Point>Every sign-up from your category&rsquo;s guide, sent to you instantly</Point>
+          <Point>The subscriber list, sent to you every week</Point>
           <Point>Featured as the local expert in at least one of our articles every month</Point>
-          <Point>Featured as the local expert in our articles</Point>
         </ul>
         <p className="mt-4 text-sm">
           <span className="font-semibold text-palm">$199 a month</span>{' '}

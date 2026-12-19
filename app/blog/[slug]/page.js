@@ -63,7 +63,7 @@ function splitForInlineForm(content) {
 function formatDate(iso) {
   if (!iso) return '';
   try {
-    return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    return new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
   } catch {
     return iso;
   }
@@ -107,7 +107,6 @@ export default function BlogPostPage({ params }) {
       <JsonLd data={crumbData} />
 
       <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
-        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24 max-w-3xl">
         <Breadcrumbs items={[{ label: 'Blog', href: '/blog' }, { label: fm.title }]} />
@@ -122,6 +121,12 @@ export default function BlogPostPage({ params }) {
           </span>
           <span className="text-foreground/30">·</span>
           <span className="text-foreground/65">{formatDate(fm.date)}</span>
+          {fm.updated && fm.updated > fm.date ? (
+            <>
+              <span className="text-foreground/30">·</span>
+              <span className="text-foreground/65">Updated {formatDate(fm.updated)}</span>
+            </>
+          ) : null}
           {fm.readMin ? (
             <>
               <span className="text-foreground/30">·</span>
@@ -140,9 +145,8 @@ export default function BlogPostPage({ params }) {
           </div>
         )}
 
-        {featured && (realtorFeatured
-          ? <div className="not-prose my-10"><RealtorHeroCard tone="light" placement="featured_top" /></div>
-          : <FeaturedServiceBlock {...featured} placement="top" />)}
+        {/* Kathy appears three times on an article: the brief button, the inline form and the end card (Brandi Jo, Dec 19, 2026). */}
+        {featured && !realtorFeatured && <FeaturedServiceBlock {...featured} placement="top" />}
 
         <article className="prose-editorial mt-10">
           {inlineParts ? (
@@ -163,7 +167,6 @@ export default function BlogPostPage({ params }) {
           ? <div className="not-prose my-10"><RealtorHeroCard tone="light" placement="featured_bottom" /></div>
           : <FeaturedServiceBlock {...featured} placement="bottom" />)}
 
-        <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
 
         {Array.isArray(fm.faq) && fm.faq.length > 0 && (
           <div className="mt-16 border-t border-border pt-10">
@@ -180,6 +183,9 @@ export default function BlogPostPage({ params }) {
         )}
 
         {!realtorFeatured && <div className="mt-16"><RealtorHeroCard tone="light" placement="after_faq" /></div>}
+
+        {/* The Collaborator offer sits below the FAQ, after the reader is done (Brandi Jo, Dec 19, 2026). */}
+        <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
 
 
         <div className="mt-14">
