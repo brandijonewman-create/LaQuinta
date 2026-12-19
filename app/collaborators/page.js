@@ -165,13 +165,13 @@ export default function CollaboratorsPage() {
             <>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
-            Free for 12 months, then $199 a month. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in every article, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+            Free. In return, you share our golf articles with your buyers. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in every article, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
             href="/join?category=realtor"
             className="mt-5 inline-block text-sm uppercase tracking-[0.14em] text-palm border-b border-gold pb-1"
           >
-            Claim the Realtor spot, free for 12 months
+            Claim the Realtor spot, free
           </a>
             </>
           )}
