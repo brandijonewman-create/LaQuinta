@@ -61,7 +61,7 @@ export default function RealtorFollow({ k: realtor, seat }) {
       <>
         <div
           aria-hidden={!showPanel}
-          className={`hidden lg:block sticky top-36 transition-all duration-500 ease-out motion-reduce:transition-none ${showPanel ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'}`}
+          className={`hidden lg:block sticky top-44 transition-all duration-500 ease-out motion-reduce:transition-none ${showPanel ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'}`}
         >
           <aside aria-label={heading} className="bg-palm text-sand-50 rounded-lg p-6 shadow-[-16px_18px_40px_rgba(6,40,64,0.22)]">
             <OpenSeat seat={seat} variant="panel" tabIndex={showPanel ? 0 : -1} />
@@ -87,7 +87,7 @@ export default function RealtorFollow({ k: realtor, seat }) {
     <>
       <div
         aria-hidden={!showPanel}
-        className={`hidden lg:block sticky top-36 transition-all duration-500 ease-out motion-reduce:transition-none ${showPanel ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'}`}
+        className={`hidden lg:block sticky top-44 transition-all duration-500 ease-out motion-reduce:transition-none ${showPanel ? 'translate-x-0 opacity-100' : 'translate-x-[120%] opacity-0 pointer-events-none'}`}
       >
         <aside aria-label="Your local expert" className="bg-palm text-sand-50 rounded-lg p-6 shadow-[-16px_18px_40px_rgba(6,40,64,0.22)]">
           {/* No close button: the local expert card stays (Brandi Jo, Dec 19, 2026). */}

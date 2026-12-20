@@ -80,7 +80,7 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col bg-background text-foreground">
         <Providers>
           <SiteHeader />
-          <main className="flex-1 pt-11">{children}</main>
+          <main className="flex-1 pt-11 md:pt-[4.5rem]">{children}</main>
           <ListingsAlert />
           <GlobalContactSection />
           <SiteFooter />
