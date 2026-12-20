@@ -247,6 +247,15 @@ async function handleQuiz(request) {
   };
   if (submission.email && !isEmail(submission.email)) return err('Invalid email.');
   try { await (await quizCollection()).insertOne(submission); } catch { return err('Database error.', 500); }
+  // A quiz with an email is a lead: alert the Publisher and the Real Estate
+  // Collaborator (Dec 20, 2026). Before this it was saved with no alert.
+  if (submission.email) {
+    const sent = await sendRealEstateLeadEmail({
+      kind: 'quiz', name: submission.name, email: submission.email,
+      rows: [['Top match', String(result.top?.name || result.top || '')]],
+    }).catch((e) => ({ ok: false, error: e?.message }));
+    console.log('[email/quiz]', sent);
+  }
   return json({ ok: true, id: submission.id, results: submission.results });
 }
 
@@ -282,6 +291,10 @@ async function handleLeadCapture(request) {
   if (!magnet) return err('Missing magnet slug.');
   const submission = { id: randomUUID(), type: 'lead_magnet', createdAt: new Date().toISOString(), magnet, email, name, meta: await clientMeta(request) };
   try { await (await leadCollection()).insertOne(submission); } catch { return err('Database error.', 500); }
+  // Alert the Publisher and the Real Estate Collaborator (Dec 20, 2026).
+  const sent = await sendRealEstateLeadEmail({ kind: 'guide download', name, email, rows: [['Download', magnet]] })
+    .catch((e) => ({ ok: false, error: e?.message }));
+  console.log('[email/lead_magnet]', sent);
   return json({ ok: true, id: submission.id });
 }
 
