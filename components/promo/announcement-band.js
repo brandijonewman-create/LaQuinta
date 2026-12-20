@@ -4,7 +4,7 @@
 // While the Real Estate Collaborator seat is open (lib/exclusive-partner.js
 // status not 'signed'): "One La Quinta realtor seat is open." + "Claim the seat".
 // After: "La Quinta golf homeowners read this site." + "Get featured".
-// Fixed height (h-11); <main> carries pt-11 in app/layout.js. No dismiss, no image.
+// Fixed height (h-11); <main> carries pt-11 (md:pt-[4.5rem] with the location line) in app/layout.js. No dismiss, no image.
 
 import Link from 'next/link';
 import { partner } from '@/lib/exclusive-partner';

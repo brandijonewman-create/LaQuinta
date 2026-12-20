@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, MapPin, Menu, X } from 'lucide-react';
 import { NAV_MENU, NAV_BUSINESS, NAV_CTA, site } from '@/lib/site-config';
 import { Button } from '@/components/ui/button';
 import AnnouncementBand from '@/components/promo/announcement-band';
+import HeaderConditions from '@/components/header-conditions';
 
 // Solid deep-navy header (#062840 via `bg-palm` token). Grouped menu
 // (Dec 9, 2026): Golf, Communities, Homes, Directory, Read. Groups open a
@@ -78,6 +79,17 @@ export default function SiteHeader() {
       }`}
     >
       <AnnouncementBand />
+      {/* Location line with local time and weather (Dec 20, 2026). Desktop only, h-7;
+          <main> carries md:pt-[4.5rem] (band 44px + this 28px) in app/layout.js. */}
+      <div className="hidden md:block border-b border-sand-100/10">
+        <div className="container flex h-7 items-center justify-end gap-6 text-[11px] text-sand-100/70">
+          <span className="inline-flex items-center gap-1.5 uppercase tracking-[0.18em]">
+            <MapPin size={12} className="text-gold" aria-hidden="true" />
+            La Quinta, California
+          </span>
+          <HeaderConditions />
+        </div>
+      </div>
       <div className="container flex items-center justify-between h-16 lg:h-20 gap-6 xl:gap-10">
         <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label={site.name}>
           <Wordmark />
