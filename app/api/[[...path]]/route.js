@@ -388,6 +388,44 @@ async function handleContact(request) {
 }
 
 
+// ---- POST /api/listings-alert, new golf homes alert (Dec 20, 2026) ----
+// One email box on every page. Saves the buyer to the leads collection
+// (type 'listings-alert', the La Quinta buyers list) and sends the request to
+// OWNER_EMAIL plus the signed Real Estate Collaborator.
+async function handleListingsAlert(request) {
+  const rl = limit(request, { bucket: 'listings-alert', limit: 5, windowMs: 60 * 60 * 1000 });
+  if (rl) return rl;
+
+  const body = await readJson(request);
+  if (isHoneypotTripped(body)) return json({ ok: true, honey: true });
+
+  const email = cleanString(body?.email, 200);
+  const community = cleanString(body?.community, 200);
+  const page = cleanString(body?.page, 500);
+  if (!isEmail(email)) return err('Please add a valid email.');
+
+  const place = community || 'La Quinta (any golf community)';
+  const doc = {
+    id: randomUUID(),
+    type: 'listings-alert',
+    source: page || 'unknown',
+    createdAt: new Date().toISOString(),
+    email,
+    subject: `New golf homes: ${place}`,
+    payload: { email, community, page },
+    meta: await clientMeta(request),
+  };
+  try { await (await leadCollection()).insertOne(doc); } catch { return err('Database error.', 500); }
+
+  const sent = await sendRealEstateLeadEmail({
+    kind: 'new golf homes alert', name: '', email, phone: '',
+    rows: [['Wants new golf home listings at', place], ['Signed up on', page]],
+  }).catch((e) => ({ ok: false, error: e?.message }));
+  console.log('[email/listings-alert]', sent);
+
+  return json({ ok: true, id: doc.id });
+}
+
 // ---- GET /api/leads, admin retrieval (legacy passphrase) ----
 async function handleLeadRetrieval(request) {
   const url = new URL(request.url);
@@ -485,6 +523,7 @@ export async function POST(request, { params }) {
     case 'leads/gate':    return handleLeadsGate(request);
     case 'collaborate':   return handleCollaborate(request);
     case 'contact':       return handleContact(request);
+    case 'listings-alert': return handleListingsAlert(request);
     default:              return err(`POST /api/${path} not implemented.`, 404);
   }
 }

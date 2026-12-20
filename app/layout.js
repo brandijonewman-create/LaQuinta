@@ -5,6 +5,7 @@ import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
 import GlobalContactSection from '@/components/global-contact-section';
 import QuizFab from '@/components/quiz-fab';
+import ListingsAlert from '@/components/listings-alert';
 import ConsentAndAnalytics from '@/components/analytics/consent-and-analytics';
 import { site, owner } from '@/lib/site-config';
 import { organizationSchema, websiteSchema, JsonLd } from '@/lib/json-ld';
@@ -80,6 +81,7 @@ export default function RootLayout({ children }) {
         <Providers>
           <SiteHeader />
           <main className="flex-1 pt-11 md:pt-[4.5rem]">{children}</main>
+          <ListingsAlert />
           <GlobalContactSection />
           <SiteFooter />
           <QuizFab />
