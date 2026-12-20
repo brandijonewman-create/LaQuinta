@@ -139,7 +139,7 @@ export default function DirectoryCategoryPage({ params }) {
             <Link href="/directory#add-your-business" className="inline-flex px-6 py-3 bg-palm text-sand-50 text-sm font-semibold uppercase tracking-[0.14em] hover:bg-palm/90">
               Add or change a listing
             </Link>
-            <Link href="/collaborators" className="inline-flex px-6 py-3 border border-palm text-palm text-sm uppercase tracking-[0.14em] hover:bg-palm hover:text-sand-50">
+            <Link href="/join" className="inline-flex px-6 py-3 border border-palm text-palm text-sm uppercase tracking-[0.14em] hover:bg-palm hover:text-sand-50">
               Become a Collaborator
             </Link>
           </div>
