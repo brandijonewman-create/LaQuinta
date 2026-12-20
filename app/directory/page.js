@@ -49,7 +49,7 @@ export default function DirectoryPage() {
         </div>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <a href="#add-your-business" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Add your business free</a>
-          <Link href="/collaborators" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Become a Collaborator</Link>
+          <Link href="/join" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Become a Collaborator</Link>
         </div>
         <RealtorHeroCard tone="light" />
       </PageHero>
