@@ -25,7 +25,20 @@ function Check() {
   );
 }
 
-export default function JoinIntro({ marketName, realtor = null }) {
+// Every buy button on the page (Dec 21, 2026: "More buttons, cards and links to buy").
+function Claim({ onClaim, plan, children = 'Claim Your Category', light = false, className = '' }) {
+  return (
+    <a
+      href="#open-categories"
+      onClick={() => onClaim && onClaim(plan)}
+      className={`inline-flex justify-center rounded-full px-8 py-4 text-sm font-semibold uppercase tracking-wider ${light ? 'bg-palm text-white hover:opacity-90' : 'bg-gold text-palm hover:bg-gold-dark'} ${className}`}
+    >
+      {children}
+    </a>
+  );
+}
+
+export default function JoinIntro({ marketName, realtor = null, onClaim }) {
   const site = `${marketName} Golf Lifestyle`;
   return (
     <div>
@@ -44,9 +57,10 @@ export default function JoinIntro({ marketName, realtor = null }) {
             questions people ask Google and ChatGPT about living the golf lifestyle in {marketName}, answer them, and send every
             person who asks about your category directly to you.
           </p>
-          <a href="#open-categories" className="mt-10 inline-flex rounded-full bg-gold px-8 py-4 text-sm font-semibold uppercase tracking-wider text-palm hover:bg-gold-dark">
-            See Open Categories
-          </a>
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <Claim onClaim={onClaim} />
+            <span className="text-sm uppercase tracking-[0.18em] text-white/70">$79 a month &middot; one business per category</span>
+          </div>
           <div className="mt-12"><Credit className="text-white/50" /></div>
         </div>
       </section>
@@ -86,6 +100,7 @@ export default function JoinIntro({ marketName, realtor = null }) {
               clients are asking. We do that for you: every article we publish answers a real question people in {marketName} are
               searching, built to rank on Google and get cited by AI. Your name sits inside every one of those answers.
             </p>
+            <Claim onClaim={onClaim} light className="mt-8">Become the Answer</Claim>
           </div>
           <figure className="relative overflow-hidden rounded-2xl shadow-xl">
             <img src={CLUB.image} alt={CLUB.alt} className="aspect-[4/5] w-full object-cover" />
@@ -109,6 +124,7 @@ export default function JoinIntro({ marketName, realtor = null }) {
                 on how to step out of their company&rsquo;s day to day without selling it. Every site in the network carries her
                 standard: verified facts, real answers and one trusted business per category.
               </p>
+              <Claim onClaim={onClaim} light className="mt-8" />
             </div>
           </div>
         </div>
@@ -132,6 +148,19 @@ export default function JoinIntro({ marketName, realtor = null }) {
               </li>
             ))}
           </ul>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2">
+            {[
+              ['monthly', 'Monthly', '$79', 'a month', 'Founding rate, locked for life', 'Claim Monthly'],
+              ['annual', 'Annual', '$790', 'a year', 'Two months free, locked for life', 'Claim Annual'],
+            ].map(([plan, name, amount, per, note, cta]) => (
+              <div key={plan} className={`flex flex-col rounded-2xl p-7 ${plan === 'annual' ? 'bg-gold text-palm' : 'bg-white/5 ring-1 ring-white/20'}`}>
+                <p className={`text-xs uppercase tracking-[0.22em] ${plan === 'annual' ? 'text-palm/70' : 'text-gold'}`}>{name}</p>
+                <p className="mt-3 font-serif text-5xl leading-none">{amount}<span className="ml-2 font-sans text-base">{per}</span></p>
+                <p className={`mt-3 ${plan === 'annual' ? 'text-palm/80' : 'text-white/75'}`}>{note}</p>
+                <Claim onClaim={onClaim} plan={plan} light={plan === 'annual'} className="mt-6 w-full">{cta}</Claim>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       {/* How it compares (Brandi Jo, Dec 21, 2026). Competitor prices from each
@@ -171,12 +200,17 @@ export default function JoinIntro({ marketName, realtor = null }) {
                   </tr>
                 ))}
               </tbody>
+              <tfoot>
+                <tr className="border-t border-ink/10">
+                  <th scope="row" className="p-4"><span className="sr-only">Claim</span></th>
+                  <td className="bg-palm/95 p-4"><Claim onClaim={onClaim} className="w-full px-4 py-3 text-xs">Claim Your Seat</Claim></td>
+                  <td colSpan={3} className="p-4" />
+                </tr>
+              </tfoot>
             </table>
           </div>
           <p className="mt-4 text-xs text-ink/55">Competitor prices from each company&rsquo;s published pricing and industry reports, December 2026.</p>
-          <a href="#open-categories" className="mt-8 inline-flex rounded-full bg-gold px-8 py-4 text-sm font-semibold uppercase tracking-wider text-palm hover:bg-gold-dark">
-            Claim Your Category
-          </a>
+          <Claim onClaim={onClaim} className="mt-8" />
         </div>
       </section>
     </div>

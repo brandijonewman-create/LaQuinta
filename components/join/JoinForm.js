@@ -88,6 +88,21 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
   const [taken, setTaken] = useState(null);
   const mountRef = useRef(null);
   const checkoutRef = useRef(null);
+  const formRef = useRef(null);
+  const [formInView, setFormInView] = useState(false);
+
+  // Sticky claim bar (Dec 21, 2026): hidden once the form is on screen or passed.
+  useEffect(() => {
+    if (!formRef.current || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setFormInView(e.isIntersecting || e.boundingClientRect.top < 0), { threshold: 0.05 });
+    io.observe(formRef.current);
+    return () => io.disconnect();
+  }, [step]);
+
+  // Every buy button on the page: set the plan, then go to the form.
+  const claim = (plan) => {
+    if (plan) setForm((f) => ({ ...f, billing: plan }));
+  };
 
   const apiBase = siteMarket === 'scottsdale' ? '' : API_HOST;
 
@@ -223,25 +238,23 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
 
   return (
     <>
-    {(step === 'profile' || step === 'taken') && <JoinIntro marketName={marketName} realtor={realtor} />}
-    <section id="open-categories" className="mx-auto max-w-2xl scroll-mt-24 px-4 py-14 md:py-20">
+    {(step === 'profile' || step === 'taken') && <JoinIntro marketName={marketName} realtor={realtor} onClaim={claim} />}
+    {step === 'profile' && !formInView && (
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-palm/95 px-4 py-3 text-white shadow-2xl backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
+          <p className="text-sm leading-snug md:text-base"><span className="font-semibold text-gold">$79 a month.</span> One business per category<span className="hidden sm:inline"> on {marketName} Golf Lifestyle</span>.</p>
+          <a href="#open-categories" className="shrink-0 rounded-full bg-gold px-5 py-3 text-xs font-semibold uppercase tracking-wider text-palm hover:bg-gold-dark md:px-7 md:text-sm">
+            Claim Your Category
+          </a>
+        </div>
+      </div>
+    )}
+    <section id="open-categories" ref={formRef} className="mx-auto max-w-2xl scroll-mt-24 px-4 py-14 md:py-20">
       {step === 'profile' && (
         <div>
-          <h2 className="font-serif text-2xl leading-snug text-ink md:text-3xl">Open categories on {marketName} Golf Lifestyle</h2>
-          {taken === null ? (
-            <p className="mt-4 text-ink/60">Checking which seats are open&hellip;</p>
-          ) : (
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {openCategories.map((c) => (
-                <li key={c}>
-                  <button type="button" onClick={() => setForm((f) => ({ ...f, category: c }))} className={`rounded-full border px-4 py-1.5 text-sm ${form.category === c ? 'border-ink bg-ink text-white' : 'border-ink/25 text-ink hover:border-ink'}`}>
-                    {c}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          <p className="mt-6 text-lg leading-relaxed text-ink/80">$79 a month or $790 a year, two months free.</p>
+          <p className="text-xs uppercase tracking-[0.22em] text-gold-dark">Founding Collaborator</p>
+          <h2 className="mt-3 font-serif text-3xl leading-snug text-ink md:text-4xl">Claim your category on {marketName} Golf Lifestyle</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink/80">$79 a month or $790 a year, two months free. One business per category.</p>
         </div>
       )}
 
@@ -258,7 +271,13 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
       )}
 
       {step === 'profile' && (
-        <form onSubmit={startPayment} className="mt-10 space-y-5">
+        <form onSubmit={startPayment} className="mt-8 space-y-5">
+          <label className={label}>Your category
+            <select required value={form.category} onChange={set('category')} className={`${input} text-lg`}>
+              <option value="">{taken === null ? 'Checking which seats are open…' : 'Choose your category'}</option>
+              {openCategories.map((c) => <option key={c} value={c}>{c}</option>)}
+            </select>
+          </label>
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={label}>Your name<input required autoComplete="name" value={form.name} onChange={set('name')} className={input} /></label>
             <label className={label}>Business name<input required autoComplete="organization" value={form.business} onChange={set('business')} className={input} /></label>
@@ -273,12 +292,6 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
                 </select>
               </label>
             )}
-            <label className={label}>Category
-              <select required value={form.category} onChange={set('category')} className={input}>
-                <option value="">Choose your category</option>
-                {openCategories.map((c) => <option key={c} value={c}>{c}</option>)}
-              </select>
-            </label>
           </div>
           <fieldset className="flex flex-wrap gap-3 pt-2">
             {[['monthly', '$79 a month'], ['annual', '$790 a year, two months free']].map(([k, t]) => (
