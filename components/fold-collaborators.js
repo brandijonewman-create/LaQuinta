@@ -54,10 +54,22 @@ function lum(rgb) {
 }
 
 // 'photo' on a photo background, true on a dark one, false on a light one.
+function photoLayer(n) {
+  const r = n.getBoundingClientRect();
+  return [...n.children].some((c) => {
+    const cs = getComputedStyle(c);
+    if (cs.position !== 'absolute' && cs.position !== 'fixed') return false;
+    if (!(c.tagName === 'IMG' || c.tagName === 'VIDEO' || c.tagName === 'PICTURE' || c.querySelector('img,video'))) return false;
+    const cr = c.getBoundingClientRect();
+    return cr.width >= r.width * 0.8 && cr.height >= r.height * 0.6;
+  });
+}
+
 function onDark(el, main) {
   let n = el;
   while (n && n !== document.documentElement) {
     const cs = getComputedStyle(n);
+    if (photoLayer(n)) return 'photo';
     if (cs.backgroundImage && cs.backgroundImage !== 'none' && !/gradient/.test(cs.backgroundImage)) return 'photo';
     const l = lum(cs.backgroundColor);
     if (l !== null) return l < 0.45;
@@ -95,11 +107,24 @@ function excluded(el, main) {
   return false;
 }
 
+// The card a Collaborator link sits in: its largest block up to 420px tall.
+function cardOf(a, main) {
+  let best = a;
+  let n = a.parentElement;
+  while (n && n !== main) {
+    const h = n.getBoundingClientRect().height;
+    if (h > 420) break;
+    best = n;
+    n = n.parentElement;
+  }
+  return best;
+}
+
 function collectMarks(main, profileSlugs) {
   const sy = window.scrollY;
   const set = new Set();
   main.querySelectorAll('[data-collaborator]').forEach((e) => set.add(e));
-  main.querySelectorAll('a[href]').forEach((a) => { if (isMarkerLink(a, profileSlugs)) set.add(a.closest('[data-collaborator]') || a); });
+  main.querySelectorAll('a[href]').forEach((a) => { if (isMarkerLink(a, profileSlugs)) set.add(a.closest('[data-collaborator]') || cardOf(a, main)); });
   const marks = [];
   for (const e of set) {
     if (excluded(e, main)) continue;

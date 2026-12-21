@@ -56,7 +56,7 @@ export default function SiteFolds({ data }) {
 }
 
 // One spot placed by a page itself, for a first screen with no Collaborator.
-export function SiteFoldSpot({ data, category, variant = 'line' }) {
+export function SiteFoldSpot({ data, category, variant = 'line', dark = false }) {
   const config = useConfig(data);
-  return <div data-collaborator="spot"><FoldSpot config={config} category={category} variant={variant} /></div>;
+  return <div data-collaborator="spot"><FoldSpot config={config} category={category} variant={variant} dark={dark} /></div>;
 }
