@@ -363,57 +363,64 @@ export default function QuizClient({ communityMeta = {} }) {
   // ---- Loading a shared match ---------------------------------------------
   if (scoring && stage !== 'q') {
     return (
-      <div ref={topRef} className="max-w-2xl mx-auto text-center py-24">
+      <div ref={topRef} className="max-w-2xl mx-auto text-center pt-48 pb-24">
         <div className="inline-block h-7 w-7 border-2 border-palm/20 border-t-gold rounded-full animate-spin" />
         <p className="text-foreground/60 mt-4 text-sm">Finding your match&hellip;</p>
       </div>
     );
   }
 
-  // ---- INTRO ------------------------------------------------------------------
+  // ---- INTRO: full-screen photo hero ------------------------------------------
   if (stage === 'intro') {
     return (
-      <div ref={topRef} className="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14 items-center quiz-fade">
-        <div>
-          <div className="editorial-eyebrow mb-5"><span className="editorial-rule" />Community match</div>
-          <h1 className="font-serif text-palm text-balance text-4xl md:text-5xl lg:text-[3.6rem] leading-[1.04]">
-            Find your {MARKET} golf community.
-          </h1>
-          <p className="text-foreground/75 text-lg mt-5 leading-relaxed max-w-xl">
-            Six questions about how you play and how you want to live. About a minute.
-            Your top match from {Object.keys(communityMeta).length || 28} {MARKET} communities, plus two runners-up.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
-            <button
-              type="button"
-              onClick={start}
-              className="h-14 px-9 bg-palm text-sand-50 text-sm font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-3 hover:bg-palm-700 transition"
-            >
-              Start the quiz <ArrowRight size={16} />
-            </button>
-            <span className="text-sm text-foreground/60">See your match right away. No sign-up.</span>
-          </div>
-          <div className="mt-10 border-t border-border pt-6 max-w-xl">
-            <KathyStrip k={k} placement="quiz_intro" />
+      <section ref={topRef} className="relative min-h-[100svh] w-full overflow-hidden flex items-end">
+        <img src={INTRO_IMAGE} alt="A desert golf green beside a lake at sunset, with palms and the Santa Rosa Mountains behind" className="absolute inset-0 w-full h-full object-cover quiz-zoom" />
+        <div className="absolute inset-0 bg-gradient-to-t from-palm via-palm/60 to-palm/10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-palm/70 via-palm/20 to-transparent hidden lg:block" />
+        <AiCredit className="bottom-3 right-4" />
+        <div className="relative w-full container pt-40 pb-14 lg:pb-20 quiz-fade">
+          <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
+            <div>
+              <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.32em] text-gold">
+                <span className="h-px w-10 bg-gold" />Community match
+              </div>
+              <h1 className="font-serif text-white text-balance text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] mt-5">
+                Find your {MARKET} golf community.
+              </h1>
+              <p className="text-sand-50/85 text-lg sm:text-xl mt-6 leading-relaxed max-w-xl">
+                Six questions on how you play and how you want to live. Your match from {Object.keys(communityMeta).length || 28} {MARKET} communities.
+              </p>
+              <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
+                <button
+                  type="button"
+                  onClick={start}
+                  className="h-16 px-10 bg-gold text-palm text-sm font-semibold uppercase tracking-[0.22em] inline-flex items-center justify-center gap-3 hover:bg-sand-50 transition shadow-2xl"
+                >
+                  Start the quiz <ArrowRight size={17} />
+                </button>
+                <span className="text-sm text-sand-50/70">About one minute.</span>
+              </div>
+              <ul className="mt-8 hidden sm:flex flex-wrap gap-x-6 gap-y-2 text-[12px] uppercase tracking-[0.18em] text-sand-50/75">
+                {quizQuestions.map((x) => (
+                  <li key={x.id} className="flex items-center gap-2"><Check size={13} className="text-gold" />{x.eyebrow}</li>
+                ))}
+              </ul>
+            </div>
+            {k && (
+              <div className="bg-palm/70 backdrop-blur-md border border-white/15 p-5 sm:p-6">
+                <KathyStrip k={k} placement="quiz_intro" dark />
+                <p className="text-sm text-sand-50/80 mt-4 leading-relaxed">
+                  La Quinta Country Club member since 2000. Selling La Quinta golf homes since 2007.
+                </p>
+              </div>
+            )}
           </div>
         </div>
-        <div className="relative aspect-[16/10] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden shadow-xl">
-          <img src={INTRO_IMAGE} alt="A desert golf green beside a lake at sunset, with palms and the Santa Rosa Mountains behind" className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-palm/80 via-palm/10 to-transparent" />
-          <AiCredit className="top-3 right-4" />
-          <div className="absolute bottom-0 inset-x-0 p-6 text-sand-50">
-            <div className="text-[10px] uppercase tracking-[0.28em] text-gold">Six questions</div>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-sand-50/90">
-              {quizQuestions.map((x) => (
-                <li key={x.id} className="flex items-center gap-2"><Check size={13} className="text-gold" />{x.eyebrow}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
+      </section>
     );
   }
 
+  // Every screen after the intro sits below the fixed header.
   // ---- RESULT ---------------------------------------------------------------
   if (stage === 'result' && match) {
     const top = match.top;
@@ -421,7 +428,7 @@ export default function QuizClient({ communityMeta = {} }) {
     const topMeta = meta(top.slug);
     const fit = (top.reasons || []).slice(0, 3);
     return (
-      <>
+      <div className="container pt-32 lg:pt-40 pb-16 lg:pb-24">
       <div ref={topRef} className="quiz-fade pb-24 sm:pb-0">
         {arrivedViaLink && (
           <div className="mb-8 border border-gold/50 bg-gold/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -579,8 +586,7 @@ export default function QuizClient({ communityMeta = {} }) {
             <KathyStrip k={k} placement="quiz_result_bar" dark compact />
           </div>
         )}
-
-      </>
+      </div>
     );
   }
 
@@ -588,6 +594,7 @@ export default function QuizClient({ communityMeta = {} }) {
   const answered = answers[q.id];
   const hasImages = q.options.some((o) => o.image);
   return (
+    <div className="container pt-32 lg:pt-40 pb-16 lg:pb-24">
     <div ref={topRef} className="max-w-4xl mx-auto pb-28 sm:pb-0">
       {/* Progress and back */}
       <div className="flex items-center gap-4">
@@ -678,6 +685,7 @@ export default function QuizClient({ communityMeta = {} }) {
           <KathyStrip k={k} placement="quiz_question_bar" compact className="flex-1 min-w-0" />
         </div>
       </div>
+    </div>
     </div>
   );
 }

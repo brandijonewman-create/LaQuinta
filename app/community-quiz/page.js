@@ -1,4 +1,3 @@
-import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { communities } from '@/lib/site-config';
 import { getCommunityContent } from '@/lib/content/community-content';
 import QuizClient from './QuizClient';
@@ -27,12 +26,7 @@ function communityMeta() {
 export default function QuizPage() {
   return (
     <section className="bg-sand-50 min-h-[100svh]">
-      <div className="container pt-32 lg:pt-40 pb-16 lg:pb-24">
-        <div className="mb-8 lg:mb-10">
-          <Breadcrumbs items={[{ label: 'Community Quiz' }]} />
-        </div>
-        <QuizClient communityMeta={communityMeta()} />
-      </div>
+      <QuizClient communityMeta={communityMeta()} />
     </section>
   );
 }
