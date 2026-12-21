@@ -59,7 +59,7 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
   const itemCols = itemCount === 3 ? 'sm:grid-cols-3' : itemCount === 2 ? 'sm:grid-cols-2' : '';
 
   return (
-    <section id="decision-brief" aria-label="The Decision Brief" className="not-prose mt-10 bg-palm text-sand-50 rounded-lg px-5 py-6 sm:px-8 sm:py-8 shadow-[0_18px_40px_rgba(6,40,64,0.18)]">
+    <section id="decision-brief" data-collaborator={k || seat ? 'brief' : undefined} aria-label="The Decision Brief" className="not-prose mt-10 bg-palm text-sand-50 rounded-lg px-5 py-6 sm:px-8 sm:py-8 shadow-[0_18px_40px_rgba(6,40,64,0.18)]">
       <h2 className="text-[11px] font-bold uppercase tracking-[0.28em] text-terracotta mb-4">The Decision Brief</h2>
 
       {v2 ? (

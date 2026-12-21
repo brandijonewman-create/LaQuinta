@@ -22,7 +22,7 @@ function Point({ children, accent }) {
 
 export default function ArticlePromoCards({ siteName, region, realtorSeatOpen }) {
   return (
-    <aside className="mt-16 space-y-6" aria-label="Get featured">
+    <aside data-collaborator="get-featured" className="mt-16 space-y-6" aria-label="Get featured">
       {realtorSeatOpen && (
         <div className="border-2 border-terracotta bg-sand-50 p-6 md:p-8">
           <div className="text-[11px] uppercase tracking-[0.22em] text-terracotta-dark">For realtors</div>

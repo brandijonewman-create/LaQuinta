@@ -42,7 +42,7 @@ export default function FeaturedServiceBlock({ service, placement = 'top', place
   if (holder) {
     const href = holder.url || directoryHref;
     return (
-      <aside className="not-prose my-10 border-2 border-terracotta bg-sand-50 p-6 md:p-7 text-base" aria-label={heading}>
+      <aside data-collaborator="featured" className="not-prose my-10 border-2 border-terracotta bg-sand-50 p-6 md:p-7 text-base" aria-label={heading}>
         <p className="text-[11px] uppercase tracking-[0.22em] text-terracotta-dark">{heading}</p>
         <p className="mt-2 font-serif text-2xl leading-tight text-palm">{holder.name}</p>
         <p className="mt-2 leading-relaxed text-foreground/75">
@@ -69,7 +69,7 @@ export default function FeaturedServiceBlock({ service, placement = 'top', place
     : `Every reader who asks for ${topic} help goes straight to them`;
 
   return (
-    <aside className="not-prose my-10 border-2 border-dashed border-terracotta bg-sand-50 p-6 md:p-7 text-base" aria-label={heading}>
+    <aside data-collaborator="featured" className="not-prose my-10 border-2 border-dashed border-terracotta bg-sand-50 p-6 md:p-7 text-base" aria-label={heading}>
       <p className="text-[11px] uppercase tracking-[0.22em] text-terracotta-dark">{heading}</p>
       <p className="mt-2 font-serif text-2xl leading-tight text-palm">Reserved for one {place} {noun}.</p>
       <p className="mt-2 leading-relaxed text-foreground/75">

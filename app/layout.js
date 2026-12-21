@@ -7,6 +7,8 @@ import GlobalContactSection from '@/components/global-contact-section';
 import QuizFab from '@/components/quiz-fab';
 import ListingsAlert from '@/components/listings-alert';
 import ConsentAndAnalytics from '@/components/analytics/consent-and-analytics';
+import SiteFolds from '@/components/fold-collaborators-site';
+import { foldData } from '@/lib/fold-collaborators';
 import { site, owner } from '@/lib/site-config';
 import { organizationSchema, websiteSchema, JsonLd } from '@/lib/json-ld';
 
@@ -85,6 +87,7 @@ export default function RootLayout({ children }) {
           <GlobalContactSection />
           <SiteFooter />
           <QuizFab />
+          <SiteFolds data={foldData} />
         </Providers>
         <ConsentAndAnalytics />
       </body>

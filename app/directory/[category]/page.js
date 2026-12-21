@@ -1,3 +1,5 @@
+import { SiteFoldSpot } from '@/components/fold-collaborators-site';
+import { foldData } from '@/lib/fold-collaborators';
 import Link from 'next/link';
 import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import { notFound } from 'next/navigation';
@@ -85,6 +87,8 @@ export default function DirectoryCategoryPage({ params }) {
           <p className="mt-4 max-w-2xl text-foreground/75 leading-relaxed">
             {listings.length} {listings.length === 1 ? 'business' : 'businesses'} serving La Quinta golf community homeowners, from each business&rsquo;s own Google profile, checked {updatedLabel()}.
           </p>
+          {/* This category's Collaborator on the first screen (Brandi Jo, Dec 21, 2026: every fold). */}
+          <div className="max-w-2xl"><SiteFoldSpot data={foldData} category={c.slug} variant="line" /></div>
         </div>
       </section>
 

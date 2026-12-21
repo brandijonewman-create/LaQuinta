@@ -23,6 +23,7 @@ export default function RealtorHeroCard({ tone = 'dark', stacked = false, placem
 
   return (
     <div
+      data-collaborator="realtor-card"
       className={
         (stacked ? 'flex flex-col gap-4 p-5 ' : 'flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 max-w-2xl p-4 sm:p-5 ') +
         (dark ? 'bg-ink/55 backdrop-blur-sm border border-white/15' : 'bg-white border border-border')

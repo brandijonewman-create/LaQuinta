@@ -113,6 +113,8 @@ export default function BlogPostPage({ params }) {
       <JsonLd data={articleData} />
       <JsonLd data={faqData} />
       <JsonLd data={crumbData} />
+      {/* The article's Collaborator category, for the fold spots. */}
+      <span hidden data-fold-category={featured ? featured.service?.key || '' : ''} />
 
       <PageHero variant="image" image={fm.cover} credit={fm.coverCredit || (fm.cover && fm.cover.startsWith('/images/communities/') ? 'AI-generated image' : undefined)} eyebrow={fm.category} title={fm.title} subtitle={fm.excerpt}>
         {/* Kathy's card with her photo back on the cover (Brandi Jo, Dec 19, 2026). */}
