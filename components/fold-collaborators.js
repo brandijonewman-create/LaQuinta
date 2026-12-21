@@ -168,7 +168,8 @@ function collectSpots(main, profileSlugs) {
       if (e.hasAttribute('data-fold-host')) return;
       const cs = getComputedStyle(e);
       if (cs.display === 'none' || cs.display === 'contents' || cs.position === 'absolute' || cs.position === 'fixed') return;
-      const tagOk = !NO_SELF.has(e.tagName) || (e.tagName === 'A' && parent.tagName !== 'P' && (grid || parent.tagName === 'DIV')) || (e.tagName === 'LI' && cardList);
+      // A list item only when it is a card (tall), never inside a list of short facts.
+      const tagOk = !NO_SELF.has(e.tagName) || (e.tagName === 'A' && parent.tagName !== 'P' && (grid || parent.tagName === 'DIV')) || (e.tagName === 'LI' && cardList && e.getBoundingClientRect().height > 90);
       // In a list of terms, only between full answers (a FAQ), never inside a facts table.
       const dlOk = parent.tagName !== 'DL' || (e.tagName === 'DIV' && e.getBoundingClientRect().height > 90);
       if (okParent && tagOk && dlOk && !/^inline/.test(cs.display)) {
