@@ -57,6 +57,15 @@ const CATEGORIES = [
   'Movers',
   'Property management',
   'Home watch',
+  // The 10 categories added Dec 20, 2026 (claude/decision-2026-12-20-collaborator-categories-35.md).
+  'Golf cart dealers',
+  'Concierge medicine',
+  'Medicare insurance',
+  'Club fitting and golf instruction',
+  'Golf fitness',
+  'Home automation and security',
+  'Private chefs',
+  'Wine cellars',
 ];
 
 function matchCategory(q) {
