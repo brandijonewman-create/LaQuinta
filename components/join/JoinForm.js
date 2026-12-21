@@ -81,6 +81,8 @@ const CATEGORIES = [
   'Luxury appliances and repair',
   'Art framing, installation and shipping',
   'Artificial turf',
+  // Added Dec 21, 2026 (claude/decision-2026-12-21-join-in-home-care.md): 50 total.
+  'In-home care and home health',
 ];
 
 function matchCategory(q) {
