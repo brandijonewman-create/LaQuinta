@@ -373,7 +373,7 @@ export default function QuizClient({ communityMeta = {} }) {
   // ---- INTRO: full-screen photo hero ------------------------------------------
   if (stage === 'intro') {
     return (
-      <section ref={topRef} className="relative min-h-[100svh] w-full overflow-hidden flex items-end">
+      <section ref={topRef} className="relative min-h-[100svh] w-full overflow-hidden flex items-end -mb-24">
         <img src={INTRO_IMAGE} alt="A desert golf green beside a lake at sunset, with palms and the Santa Rosa Mountains behind" className="absolute inset-0 w-full h-full object-cover quiz-zoom" />
         <div className="absolute inset-0 bg-gradient-to-t from-palm/80 via-palm/25 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-palm/45 via-transparent to-transparent hidden lg:block" />
