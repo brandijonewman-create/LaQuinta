@@ -473,31 +473,25 @@ function HeldSpot({ who, variant, T, index }) {
 }
 
 function OpenSpot({ who, variant, T, config, index }) {
+  // An open seat always shows as a card that looks like a Collaborator's
+  // card (Brandi Jo, Dec 21, 2026, on the plain text line: "This is terrible").
   const place = config.place;
-  const lineSet = who.realtor
-    ? [
-        [`Realtors: one ${place} realtor is the name our golf home buyers meet on every page.`, 'See the Real Estate Collaborator seat'],
-        [`The ${place} Real Estate Collaborator seat is open.`, 'See the seat'],
-      ]
-    : [
-        [`Run a ${place} ${who.noun} business? One ${who.noun} is the named ${who.topic} expert on this site.`, `Claim the ${who.noun} seat`],
-        [`The ${place} ${who.noun} seat is open.`, 'See the seat'],
-      ];
-  if (variant === 'line') {
-    const [text, cta] = lineSet[Math.floor(index / 2) % lineSet.length];
-    return (
-      <p className={T.line}>
-        {text}{' '}
-        <a href={who.join} onClick={() => track('line', 'join', who.realtor ? 'realtor' : who.noun)} className={T.inlineLink}>{cta}</a>
-      </p>
-    );
-  }
+  const label = who.realtor ? `Your ${place} realtor` : `Your ${place} ${who.noun}`;
+  const head = who.realtor ? 'This seat is open' : `The ${who.noun} seat is open`;
+  const fact = who.realtor
+    ? `One realtor holds this seat, named on every ${place} page and article.`
+    : `One business holds this seat, named on every ${who.topic} page and article.`;
   return (
     <div className={T.card}>
-      <div className="min-w-0 flex-1">
-        <div className={T.eyebrow}>Open seat &middot; {place} {who.label}</div>
-        <p className={T.openHead}>{who.realtor ? `Be the realtor ${place} golf buyers meet here.` : `Be the ${who.noun} ${place} golf households meet here.`}</p>
-        <p className={T.fact}>{who.realtor ? 'One realtor per site, named on every page and article.' : `One business per category, named on every ${who.topic} page and article.`}</p>
+      <div className="flex items-center gap-4 min-w-0 flex-1">
+        <div className={`h-14 w-14 ${T.photoBlank}`} aria-hidden="true">
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+        </div>
+        <div className="min-w-0">
+          <div className={T.eyebrow}>{label}</div>
+          <p className={T.openHead}>{head}</p>
+          <p className={T.fact}>{fact}</p>
+        </div>
       </div>
       <div className={T.cardActions}>
         <a href={who.join} onClick={() => track('card', 'join', who.realtor ? 'realtor' : who.noun)} className={T.btnSolid}>Claim the seat</a>
