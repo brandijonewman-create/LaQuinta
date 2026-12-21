@@ -169,7 +169,8 @@ function collectSpots(main, profileSlugs) {
       const cs = getComputedStyle(e);
       if (cs.display === 'none' || cs.display === 'contents' || cs.position === 'absolute' || cs.position === 'fixed') return;
       const tagOk = !NO_SELF.has(e.tagName) || (e.tagName === 'A' && parent.tagName !== 'P' && (grid || parent.tagName === 'DIV')) || (e.tagName === 'LI' && cardList);
-      const dlOk = parent.tagName !== 'DL' || e.tagName === 'DIV';
+      // In a list of terms, only between full answers (a FAQ), never inside a facts table.
+      const dlOk = parent.tagName !== 'DL' || (e.tagName === 'DIV' && e.getBoundingClientRect().height > 90);
       if (okParent && tagOk && dlOk && !/^inline/.test(cs.display)) {
         const r = e.getBoundingClientRect();
         let rowEnd = true;
