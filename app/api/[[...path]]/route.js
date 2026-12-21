@@ -412,7 +412,9 @@ async function handleListingsAlert(request) {
   const body = await readJson(request);
   if (isHoneypotTripped(body)) return json({ ok: true, honey: true });
 
+  const name = cleanString(body?.name, 200);
   const email = cleanString(body?.email, 200);
+  const movingFrom = cleanString(body?.movingFrom, 200);
   const community = cleanString(body?.community, 200);
   const page = cleanString(body?.page, 500);
   if (!isEmail(email)) return err('Please add a valid email.');
@@ -423,16 +425,17 @@ async function handleListingsAlert(request) {
     type: 'listings-alert',
     source: page || 'unknown',
     createdAt: new Date().toISOString(),
+    name,
     email,
     subject: `New golf homes: ${place}`,
-    payload: { email, community, page },
+    payload: { name, email, movingFrom, community, page },
     meta: await clientMeta(request),
   };
   try { await (await leadCollection()).insertOne(doc); } catch { return err('Database error.', 500); }
 
   const sent = await sendRealEstateLeadEmail({
-    kind: 'new golf homes alert', name: '', email, phone: '',
-    rows: [['Wants new golf home listings at', place], ['Signed up on', page]],
+    kind: 'new golf homes alert', name, email, phone: '',
+    rows: [['Wants new golf home listings at', place], ['Moving from', movingFrom || 'Not given'], ['Signed up on', page]],
   }).catch((e) => ({ ok: false, error: e?.message }));
   console.log('[email/listings-alert]', sent);
 

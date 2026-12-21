@@ -103,6 +103,9 @@ export default function CommunityDetailPage({ params }) {
               </div>
             ))}
 
+            {/* A Collaborator in every fold of the page (Brandi Jo, Dec 21, 2026). */}
+            <RealtorHeroCard tone="light" placement="after_sections" />
+
             {content.membership && (
               <div>
                 <div className="editorial-eyebrow mb-4"><span className="editorial-rule" />Membership</div>
@@ -180,6 +183,8 @@ export default function CommunityDetailPage({ params }) {
                 </p>
               </div>
             )}
+
+            {(content.architectContext || content.priceContext) && <RealtorHeroCard tone="light" placement="after_price" />}
 
             {Array.isArray(content.touringChecklist) && content.touringChecklist.length > 0 && (
               <div>

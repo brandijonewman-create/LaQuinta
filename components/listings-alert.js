@@ -33,6 +33,9 @@ function communityFor(pathname) {
 export default function ListingsAlert() {
   const pathname = usePathname() || '/';
   const [email, setEmail] = useState('');
+  // Three questions, no phone (Brandi Jo, Dec 21, 2026).
+  const [name, setName] = useState('');
+  const [movingFrom, setMovingFrom] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | ok | error
   const [error, setError] = useState('');
 
@@ -53,7 +56,9 @@ export default function ListingsAlert() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          name,
           email,
+          movingFrom,
           community: community ? community.name : '',
           page: pathname,
           website: '',
@@ -77,7 +82,7 @@ export default function ListingsAlert() {
         <div>
           <div className="text-[10px] uppercase tracking-[0.28em] text-gold">New golf homes</div>
           <h2 className="font-serif text-2xl sm:text-3xl leading-tight mt-2">
-            Be first to see new golf homes at {place}.
+            {k ? `Get ${k.name.split(' ')[0]}'s new ${place} golf listings first.` : `Be first to see new golf homes at ${place}.`}
           </h2>
           <p className="text-sm text-sand-50/80 mt-3 max-w-xl">
             {k
@@ -96,27 +101,30 @@ export default function ListingsAlert() {
         ) : (
           <form onSubmit={onSubmit} noValidate>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-            <label className="block">
-              <span className="sr-only">Email</span>
-              <div className="flex flex-col sm:flex-row gap-3">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  autoComplete="email"
-                  placeholder="Your email"
-                  className="flex-1 min-w-0 bg-sand-50 text-palm px-4 py-3 text-sm placeholder:text-palm/50 focus:outline-none focus:ring-2 focus:ring-gold"
-                />
-                <button
-                  type="submit"
-                  disabled={status === 'sending'}
-                  className="bg-gold text-palm font-semibold px-6 py-3 text-xs uppercase tracking-[0.22em] hover:bg-sand-50 transition-colors disabled:opacity-60"
-                >
-                  {status === 'sending' ? 'Sending…' : 'Send me new homes'}
-                </button>
-              </div>
-            </label>
+            <div className="grid gap-3">
+              <label className="block">
+                <span className="sr-only">Name</span>
+                <input type="text" required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Your name"
+                  className="w-full bg-sand-50 text-palm px-4 py-3 text-sm placeholder:text-palm/50 focus:outline-none focus:ring-2 focus:ring-gold" />
+              </label>
+              <label className="block">
+                <span className="sr-only">Email</span>
+                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="Your email"
+                  className="w-full bg-sand-50 text-palm px-4 py-3 text-sm placeholder:text-palm/50 focus:outline-none focus:ring-2 focus:ring-gold" />
+              </label>
+              <label className="block">
+                <span className="sr-only">Where are you moving from?</span>
+                <input type="text" value={movingFrom} onChange={(e) => setMovingFrom(e.target.value)} placeholder="Where are you moving from?"
+                  className="w-full bg-sand-50 text-palm px-4 py-3 text-sm placeholder:text-palm/50 focus:outline-none focus:ring-2 focus:ring-gold" />
+              </label>
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="bg-gold text-palm font-semibold px-6 py-3 text-xs uppercase tracking-[0.22em] hover:bg-sand-50 transition-colors disabled:opacity-60"
+              >
+                {status === 'sending' ? 'Sending…' : (k ? `Send me ${k.name.split(' ')[0]}'s new listings` : 'Send me new homes')}
+              </button>
+            </div>
             {status === 'error' && <p className="text-sm text-gold mt-3">{error}</p>}
             <p className="text-[11px] text-sand-50/60 mt-3">
               Your email goes to the realtor featured on this site, as our{' '}

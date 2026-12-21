@@ -189,7 +189,8 @@ export default function BlogPostPage({ params }) {
         {/* Kathy appears only on real estate articles (Brandi Jo, Dec 19, 2026). */}
 
         {/* The Collaborator offer sits below the FAQ, after the reader is done (Brandi Jo, Dec 19, 2026). */}
-        <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />
+        {/* promo: false hides the Collaborator offer on a Collaborator showcase article (Brandi Jo, Dec 21, 2026). */}
+        {fm.promo !== false && <ArticlePromoCards siteName={site.name} region={market.region} realtorSeatOpen={partner.status !== 'signed'} />}
 
 
         <div className="mt-14">
