@@ -57,15 +57,6 @@ const CATEGORIES = [
   'Movers',
   'Property management',
   'Home watch',
-  // Dec 20, 2026: the 10 new Collaborator categories (desert market: no impact windows or yacht charters).
-  'Golf cart dealers',
-  'Concierge medicine',
-  'Medicare insurance',
-  'Club fitting and golf instruction',
-  'Golf fitness',
-  'Home automation and security',
-  'Private chefs',
-  'Wine cellars',
 ];
 
 function matchCategory(q) {
@@ -221,42 +212,66 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
     );
   }
 
-  const site = `${marketName} Golf Lifestyle`;
-  const seatOpen = form.category && taken !== null && openCategories.includes(form.category);
-  const headline = seatOpen ? `The ${form.category} seat on ${site} is open.` : `Own your category on ${site}.`;
-  const pickCategory = (c) => {
-    setForm((f) => ({ ...f, category: c }));
-    document.getElementById('claim')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+  return (
+    <>
+    {(step === 'profile' || step === 'taken') && <JoinIntro marketName={marketName} realtor={realtor} />}
+    <section id="open-categories" className="mx-auto max-w-2xl scroll-mt-24 px-4 py-14 md:py-20">
+      {step === 'profile' && (
+        <div>
+          <h2 className="font-serif text-2xl leading-snug text-ink md:text-3xl">Open categories on {marketName} Golf Lifestyle</h2>
+          {taken === null ? (
+            <p className="mt-4 text-ink/60">Checking which seats are open&hellip;</p>
+          ) : (
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {openCategories.map((c) => (
+                <li key={c}>
+                  <button type="button" onClick={() => setForm((f) => ({ ...f, category: c }))} className={`rounded-full border px-4 py-1.5 text-sm ${form.category === c ? 'border-ink bg-ink text-white' : 'border-ink/25 text-ink hover:border-ink'}`}>
+                    {c}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-6 text-lg leading-relaxed text-ink/80">$199 a month or $1,990 a year, two months free.</p>
+        </div>
+      )}
 
-  // Dec 20, 2026 (Brandi Jo: "seriously??" at /join): the seat and the form sit in the hero,
-  // the approved copy follows under it.
-  const claim = (
-    <div id="claim" className="mt-10 scroll-mt-28 rounded-2xl bg-white p-6 text-ink shadow-2xl md:p-8">
+      {step === 'confirming' && <p className="mt-10 text-lg text-ink/80">Confirming your payment&hellip;</p>}
+
       {step === 'taken' && (
-        <div className="mb-6 rounded-lg border border-ink/15 bg-sand-50 p-5">
+        <div className="mt-10 rounded-lg border border-ink/15 bg-white p-6">
           <p className="text-lg text-ink">{error}</p>
-          <p className="mt-2 text-ink/75">Pick another open category, or reply to our email to join the waitlist for this seat.</p>
-          <button type="button" onClick={() => { setStep('profile'); setError(''); }} className="mt-4 rounded-full border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-wider text-ink">
+          <p className="mt-3 text-ink/75">Pick another category or market, or reply to our email to join the waitlist for this seat.</p>
+          <button type="button" onClick={() => { setStep('profile'); setError(''); }} className="mt-5 rounded-full border border-ink px-6 py-3 text-sm font-semibold uppercase tracking-wider text-ink">
             Choose again
           </button>
         </div>
       )}
+
       {step === 'profile' && (
-        <form onSubmit={startPayment} className="space-y-5">
-          <label className={label}>Your category
-            <select required value={form.category} onChange={set('category')} className={input}>
-              <option value="">Choose your category</option>
-              {openCategories.map((c) => <option key={c} value={c}>{c}</option>)}
-            </select>
-          </label>
+        <form onSubmit={startPayment} className="mt-10 space-y-5">
           <div className="grid gap-5 sm:grid-cols-2">
             <label className={label}>Your name<input required autoComplete="name" value={form.name} onChange={set('name')} className={input} /></label>
             <label className={label}>Business name<input required autoComplete="organization" value={form.business} onChange={set('business')} className={input} /></label>
             <label className={label}>Email<input required type="email" autoComplete="email" value={form.email} onChange={set('email')} className={input} /></label>
             <label className={label}>Phone<input required type="tel" autoComplete="tel" value={form.phone} onChange={set('phone')} className={input} /></label>
+            {lockMarket ? (
+              <div className={label}>Market<p className={`${input} bg-sand-50`}>{marketName}</p></div>
+            ) : (
+              <label className={label}>Market
+                <select required value={form.market} onChange={set('market')} className={input}>
+                  {MARKETS.map(([k, n]) => <option key={k} value={k}>{n}</option>)}
+                </select>
+              </label>
+            )}
+            <label className={label}>Category
+              <select required value={form.category} onChange={set('category')} className={input}>
+                <option value="">Choose your category</option>
+                {openCategories.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
           </div>
-          <fieldset className="flex flex-wrap gap-3 pt-1">
+          <fieldset className="flex flex-wrap gap-3 pt-2">
             {[['monthly', '$199 a month'], ['annual', '$1,990 a year, two months free']].map(([k, t]) => (
               <label key={k} className={`cursor-pointer rounded-full border px-5 py-2.5 text-sm font-semibold ${form.billing === k ? 'border-ink bg-ink text-white' : 'border-ink/30 text-ink'}`}>
                 <input type="radio" name="billing" value={k} checked={form.billing === k} onChange={set('billing')} className="sr-only" />
@@ -265,37 +280,14 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
             ))}
           </fieldset>
           {error && <p className="text-sm font-semibold text-red-700" role="alert">{error}</p>}
-          <button type="submit" disabled={busy} className="w-full rounded-full bg-gold px-7 py-4 text-sm font-semibold uppercase tracking-wider text-palm hover:bg-gold-dark disabled:opacity-60">
-            {busy ? 'Checking your seat…' : form.category ? `Claim the ${form.category} seat, ${price}` : `Claim your seat, ${price}`}
+          <button type="submit" disabled={busy} className="w-full rounded-full bg-ink px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-60">
+            {busy ? 'Checking your seat…' : `Continue to payment, ${price}`}
           </button>
-          <p className="text-xs text-ink/60">Secure checkout by Stripe. We confirm your category is open on {site} before you pay.</p>
+          <p className="text-xs text-ink/60">We check that your category is open on {marketName} Golf Lifestyle before you pay.</p>
         </form>
       )}
-    </div>
-  );
 
-  return (
-    <>
-    {(step === 'profile' || step === 'taken') && <JoinIntro marketName={marketName} realtor={realtor} headline={headline} claim={claim} />}
-    <section id="open-categories" className="mx-auto max-w-2xl scroll-mt-24 px-4 py-14 md:py-20">
-      {step === 'profile' && taken !== null && openCategories.length > 0 && (
-        <div>
-          <h2 className="font-serif text-2xl leading-snug text-ink md:text-3xl">Open seats on {site}</h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {openCategories.map((c) => (
-              <li key={c}>
-                <button type="button" onClick={() => pickCategory(c)} className={`rounded-full border px-4 py-1.5 text-sm ${form.category === c ? 'border-ink bg-ink text-white' : 'border-ink/25 text-ink hover:border-ink'}`}>
-                  {c}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {step === 'confirming' && <p className="text-lg text-ink/80">Confirming your payment&hellip;</p>}
-
-      <div className={step === 'pay' ? '' : 'hidden'}>
+      <div className={step === 'pay' ? 'mt-10' : 'hidden'}>
         <p className="mb-4 text-sm text-ink/70">
           {form.business}, {form.category}, {marketName}. {price}.
         </p>
