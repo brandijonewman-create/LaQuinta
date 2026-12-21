@@ -32,8 +32,8 @@ function cap(v) {
 
 function Item({ label, icon: Icon, children }) {
   return (
-    <div className="border-t-2 border-terracotta pt-3">
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">
+    <div className="border-t-2 border-terracotta pt-4">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-2.5">
         {Icon && <Icon className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={2.25} aria-hidden="true" />}
         {label}
       </p>
@@ -53,6 +53,10 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
   // Kathy only on real estate articles (Brandi Jo, Dec 19, 2026).
   const k = showRealtor ? realtorContact(brief) : null;
   const v2 = Boolean(brief.join);
+  // Columns match the items present, so two items get half the width each
+  // (Brandi Jo, Dec 21, 2026: "spread that out a little bit").
+  const itemCount = [brief.costs, brief.fits, brief.knowFirst].filter(Boolean).length;
+  const itemCols = itemCount === 3 ? 'sm:grid-cols-3' : itemCount === 2 ? 'sm:grid-cols-2' : '';
 
   return (
     <section id="decision-brief" aria-label="The Decision Brief" className="not-prose mt-10 bg-palm text-sand-50 rounded-lg px-5 py-6 sm:px-8 sm:py-8 shadow-[0_18px_40px_rgba(6,40,64,0.18)]">
@@ -85,7 +89,7 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
       ) : (
         <>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">The answer</p>
-          <p className="font-serif text-2xl sm:text-3xl leading-snug text-white mb-7">{cap(brief.answer)}</p>
+          <p className="font-serif text-2xl sm:text-3xl leading-snug text-white mb-9">{cap(brief.answer)}</p>
           {Array.isArray(brief.points) ? (
             brief.points.length > 0 && (
               <>
@@ -101,7 +105,7 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
               </>
             )
           ) : (
-            <div className="grid gap-6 sm:grid-cols-3 mb-7">
+            <div className={`grid gap-8 sm:gap-10 mb-9 ${itemCols}`}>
               {brief.costs && <Item label="What it costs" icon={Tag}>{brief.costs}</Item>}
               {brief.fits && <Item label="Who it fits" icon={Users}>{brief.fits}</Item>}
               {brief.knowFirst && <Item label="Know this first" icon={Lightbulb}>{brief.knowFirst}</Item>}
@@ -111,27 +115,31 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
       )}
 
       {k?.sms && (
-        <div className="grid gap-3 sm:grid-cols-2 sm:items-start">
-          <div>
+        <div className={`grid gap-4 ${brief.checklist ? 'sm:grid-cols-2 sm:items-start' : ''}`}>
+          {/* Without a checklist, Kathy fills the full width: face and name on the left,
+              ask and phone on the right, bigger (Brandi Jo, Dec 21, 2026). */}
+          <div className={brief.checklist ? '' : 'md:flex md:items-center md:justify-between md:gap-8'}>
             {/* Kathy's face inside the brief, on every screen size (Brandi Jo, Dec 19, 2026). */}
-            <div className="flex items-center gap-3 mb-3">
+            <div className={`flex items-center gap-4 mb-4 ${brief.checklist ? '' : 'md:mb-0'}`}>
               {k.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-14 h-14 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
+                <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
               ) : null}
               <div className="min-w-0">
-                <p className="text-white font-semibold text-[15px] leading-tight"><a href="/kathy-schowe" className="hover:underline underline-offset-4">{k.name}</a></p>
-                <p className="text-sand-50/75 text-[12px] leading-snug">La Quinta realtor · {k.brokerage}</p>
+                <p className="font-serif text-white text-2xl sm:text-[28px] leading-tight"><a href="/kathy-schowe" className="hover:underline underline-offset-4">{k.name}</a></p>
+                <p className="text-sand-50/75 text-[14px] leading-snug mt-1">La Quinta realtor · {k.brokerage}</p>
               </div>
             </div>
             <a href={k.sms} className="md:hidden block text-center bg-terracotta hover:bg-terracotta-dark text-palm font-bold text-base px-4 py-3.5 rounded-md">
               Ask {k.first} {v2 ? 'the all-in cost' : 'now'}
             </a>
             <p className="md:hidden mt-2 text-center text-[12px] text-sand-50/75">Opens a text to {k.name}</p>
-            <p className="hidden md:block text-white text-[15px] leading-snug">
-              Ask {k.name} {v2 ? 'the all-in cost' : `about ${k.topic}`}:{' '}
-              <a href={k.tel} className="font-semibold text-terracotta hover:text-white whitespace-nowrap">{k.phone}</a>
-            </p>
+            <div className={`hidden md:block ${brief.checklist ? '' : 'md:text-right flex-shrink-0'}`}>
+              <p className="text-sand-50/85 text-[15px] leading-snug">
+                Ask {k.name} {v2 ? 'the all-in cost' : `about ${k.topic}`}
+              </p>
+              <a href={k.tel} className="inline-block mt-1 font-serif text-2xl text-terracotta hover:text-white whitespace-nowrap">{k.phone}</a>
+            </div>
           </div>
           {brief.checklist && (
             <Link href={brief.checklist} className="block text-center border-[1.5px] border-terracotta text-white font-semibold text-[14px] px-4 py-3 rounded-md hover:bg-palm-700">
