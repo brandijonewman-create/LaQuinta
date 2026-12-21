@@ -117,7 +117,7 @@ export default function JoinIntro({ marketName, realtor = null }) {
       {/* What you get */}
       <section className="bg-palm text-white">
         <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-          <h2 className="font-serif text-3xl leading-tight md:text-5xl">What you get for $199 a month</h2>
+          <h2 className="font-serif text-3xl leading-tight md:text-5xl">What you get for $79 a month</h2>
           <ul className="mt-10 space-y-5 text-lg leading-relaxed text-white/90 md:text-xl">
             {[
               `Your category, closed to every competitor on ${site}`,
@@ -132,6 +132,51 @@ export default function JoinIntro({ marketName, realtor = null }) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+      {/* How it compares (Brandi Jo, Dec 21, 2026). Competitor prices from each
+          company's published pricing and industry reports, checked Dec 21, 2026:
+          Yelp Ads from $150 a month (about $320 average per location, Yelp Q3 2026 10-Q);
+          Angi $15 to $85 per lead plus about $300 a year, each lead shared with 3 to 8 pros;
+          AI article tools (Outrank, RankYak, SEObot) $49 to $99 a month. No links to competitors. */}
+      <section className="bg-sand-50">
+        <div className="mx-auto max-w-5xl px-4 py-16 md:py-24">
+          <h2 className="font-serif text-3xl leading-tight text-ink md:text-5xl">How it compares</h2>
+          <p className="mt-4 text-lg text-ink/75">What local businesses pay for attention, side by side.</p>
+          <div className="mt-10 overflow-x-auto rounded-2xl border border-ink/10 bg-white shadow-sm">
+            <table className="w-full min-w-[720px] border-collapse text-left text-sm md:text-base">
+              <thead>
+                <tr className="border-b border-ink/10">
+                  <th scope="col" className="p-4 font-medium text-ink/60"><span className="sr-only">Feature</span></th>
+                  <th scope="col" className="bg-palm p-4 font-serif text-lg text-white">{site}<span className="block text-xs font-sans uppercase tracking-[0.18em] text-gold">Founding Collaborator</span></th>
+                  <th scope="col" className="p-4 font-serif text-lg text-ink">Yelp Ads</th>
+                  <th scope="col" className="p-4 font-serif text-lg text-ink">Angi</th>
+                  <th scope="col" className="p-4 font-serif text-lg text-ink">AI article tools</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ['Price', '$79 a month', 'From $150 a month, about $320 on average', '$15 to $85 per lead, plus about $300 a year', '$49 to $99 a month'],
+                  ['Your rate', 'Locked for life', 'Clicks priced by auction', 'Lead prices set by Angi', 'Set by the tool'],
+                  ['Your category', 'Yours alone on the site', 'Open to every advertiser', 'Each lead shared with 3 to 8 pros', 'Open to anyone'],
+                  ['Who reads it', 'Golf households in private golf communities', 'Everyone on Yelp', 'Everyone on Angi', 'Whoever finds your site'],
+                  ['Your name in articles', 'Every article we publish', 'Not included', 'Not included', 'Only on your own site'],
+                  ['Built for Google and AI answers', 'Yes, every article', 'Not included', 'Not included', 'Yes, if your site ranks'],
+                  ['Who does the work', 'We do', 'You manage the budget', 'You chase each lead', 'You run your site'],
+                ].map(([label, ours, ...rest]) => (
+                  <tr key={label} className="border-b border-ink/10 last:border-0">
+                    <th scope="row" className="p-4 font-medium text-ink">{label}</th>
+                    <td className="bg-palm/95 p-4 font-semibold text-cream"><span className="flex gap-2"><Check />{ours}</span></td>
+                    {rest.map((v, i) => <td key={i} className="p-4 text-ink/70">{v}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-xs text-ink/55">Competitor prices from each company&rsquo;s published pricing and industry reports, December 2026.</p>
+          <a href="#open-categories" className="mt-8 inline-flex rounded-full bg-gold px-8 py-4 text-sm font-semibold uppercase tracking-wider text-palm hover:bg-gold-dark">
+            Claim Your Category
+          </a>
         </div>
       </section>
     </div>
