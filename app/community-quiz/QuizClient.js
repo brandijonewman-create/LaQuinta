@@ -408,11 +408,41 @@ export default function QuizClient({ communityMeta = {} }) {
               </ul>
             </div>
             {k && (
-              <div className="bg-black/35 backdrop-blur-md border border-white/20 p-5 sm:p-6">
-                <KathyStrip k={k} placement="quiz_intro" dark />
-                <p className="text-sm text-sand-50/80 mt-4 leading-relaxed">
+              <div className="bg-black/35 backdrop-blur-md border border-white/20 p-6 sm:p-8">
+                <div className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-white font-semibold">{MARKET} Real Estate Collaborator</div>
+                <div className="mt-5 flex items-center gap-5">
+                  <Portrait k={k} size="h-24 w-24 sm:h-32 sm:w-32" />
+                  <div className="min-w-0">
+                    <Link
+                      href={k.profile}
+                      onClick={() => track('profile', 'quiz_intro')}
+                      className="font-serif text-3xl sm:text-4xl leading-tight text-white hover:underline underline-offset-4 [text-shadow:_0_1px_8px_rgba(0,0,0,0.6)]"
+                    >
+                      {k.name}
+                    </Link>
+                    <p className="text-sm text-white/85 mt-1">{k.brokerage}</p>
+                  </div>
+                </div>
+                <p className="text-base text-white/90 mt-5 leading-relaxed">
                   La Quinta Country Club member since 2000. Selling La Quinta golf homes since 2007.
                 </p>
+                <div className="mt-6 grid grid-cols-2 gap-2">
+                  {k.tel && (
+                    <a href={`tel:${k.tel}`} onClick={() => track('call', 'quiz_intro')} className="h-12 flex items-center justify-center gap-2 border border-white/50 text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-palm transition">
+                      <Phone size={15} /> Call
+                    </a>
+                  )}
+                  {k.tel && (
+                    <a href={`sms:${k.tel}`} onClick={() => track('text', 'quiz_intro')} className="h-12 flex items-center justify-center gap-2 border border-white/50 text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-palm transition">
+                      <MessageSquare size={15} /> Text
+                    </a>
+                  )}
+                  {k.homes && (
+                    <a href={k.homes} target="_blank" rel="noopener" onClick={() => track('see_homes', 'quiz_intro')} className="col-span-2 h-12 flex items-center justify-center gap-2 bg-white text-palm text-xs font-semibold uppercase tracking-[0.16em] hover:bg-sand-50 transition">
+                      <Search size={15} /> See homes with {k.first}
+                    </a>
+                  )}
+                </div>
               </div>
             )}
           </div>
