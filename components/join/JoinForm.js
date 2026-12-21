@@ -66,6 +66,21 @@ const CATEGORIES = [
   'Home automation and security',
   'Private chefs',
   'Wine cellars',
+  // The 14 categories added Dec 21, 2026 (claude/decision-2026-12-21-join-14-categories.md): 49 total.
+  'Architects and structural engineers',
+  'Painting and wall finishes',
+  'Window coverings, shades and tint',
+  'Art galleries',
+  'Furniture, rugs and antiques',
+  'Garage doors',
+  'Cabinetry and built-ins',
+  'House cleaning',
+  'Demolition and excavation',
+  'Jewelry and watches',
+  'Classic car restoration',
+  'Luxury appliances and repair',
+  'Art framing, installation and shipping',
+  'Artificial turf',
 ];
 
 function matchCategory(q) {
