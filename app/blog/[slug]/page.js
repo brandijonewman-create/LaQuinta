@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
@@ -32,15 +33,15 @@ export function generateMetadata({ params }) {
     title: post.frontmatter.seoTitle
       ? { absolute: post.frontmatter.seoTitle }
       : post.frontmatter.title,
-    description: post.frontmatter.excerpt,
+    description: clampDescription(post.frontmatter.excerpt),
     alternates: { canonical: `/blog/${params.slug}` },
-    openGraph: {
+    openGraph: ogFor(`/blog/${params.slug}`, {
       title: post.frontmatter.seoTitle || post.frontmatter.title,
       description: post.frontmatter.excerpt,
-      images: post.frontmatter.cover ? [post.frontmatter.cover] : [],
+      image: post.frontmatter.cover,
       type: 'article',
       publishedTime: post.frontmatter.date,
-    },
+    }),
   };
 }
 

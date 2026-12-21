@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
@@ -31,15 +32,15 @@ export function generateMetadata({ params }) {
     title: preview?.seoTitle
       ? { absolute: preview.seoTitle }
       : (preview?.title || guide.frontmatter.title),
-    description: preview?.metaDescription || guide.frontmatter.excerpt,
+    description: clampDescription(preview?.metaDescription || guide.frontmatter.excerpt),
     alternates: { canonical: `/guides/${params.slug}` },
-    openGraph: {
+    openGraph: ogFor(`/guides/${params.slug}`, {
       title: preview?.seoTitle || preview?.title || guide.frontmatter.title,
       description: preview?.metaDescription || guide.frontmatter.excerpt,
-      images: guide.frontmatter.cover ? [guide.frontmatter.cover] : [],
+      image: guide.frontmatter.cover,
       type: 'article',
       publishedTime: guide.frontmatter.date,
-    },
+    }),
   };
 }
 

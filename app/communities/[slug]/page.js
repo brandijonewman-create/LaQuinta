@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
 import { NAMED_DISCLAIMER_SHORT } from '@/lib/realtor-disclaimer';
@@ -32,17 +33,22 @@ export function generateMetadata({ params }) {
   const hasLocality = /la quinta/i.test(community.name);
   const base = hasLocality ? community.name : `${community.name}, La Quinta`;
   const seoTitle = content.seoTitle || `${base} | Homes & Real Estate`;
-  const metaDescription = content.metaDescription || content.tagline;
+  // 110 to 160 characters: short taglines get a line on what the page covers.
+  let metaDescription = content.metaDescription || content.tagline || '';
+  if (metaDescription.length < 110) {
+    metaDescription = `${metaDescription} Homes, golf, membership and HOA details for ${base}, CA.`.trim();
+  }
+  metaDescription = clampDescription(metaDescription);
   return {
     title: { absolute: seoTitle },
     description: metaDescription,
     alternates: { canonical: `/communities/${params.slug}` },
-    openGraph: {
+    openGraph: ogFor(`/communities/${params.slug}`, {
       title: seoTitle,
       description: metaDescription,
-      images: content.image ? [content.image] : [],
+      image: content.image,
       type: 'article',
-    },
+    }),
   };
 }
 
