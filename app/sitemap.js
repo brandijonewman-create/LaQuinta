@@ -22,6 +22,7 @@ import { getAllPosts, getAllGuides } from '@/lib/blog';
 import { getLifestyleSlugs, getLifestylePage } from '@/lib/content/lifestyle-content';
 import { categoriesWithListings } from '@/lib/directory';
 import { DIRECTORY_UPDATED } from '@/lib/directory-listings';
+import { PROFILES } from '@/lib/collaborator-profiles';
 
 // Homes-for-sale filter landing pages that resolve today. Kept in lock-step
 // with the FILTERS object in app/homes-for-sale/[filter]/page.js.
@@ -253,6 +254,11 @@ export default function sitemap() {
   // ---- Directory category pages (Dec 8, 2026) ---------------------------
   for (const c of categoriesWithListings()) {
     entries.push({ url: abs(`/directory/${c.slug}`), lastModified: parseDate(DIRECTORY_UPDATED) });
+  }
+
+  // ---- Collaborator profile pages (Dec 21, 2026) -------------------------
+  for (const p of PROFILES) {
+    entries.push({ url: abs(`/${p.slug}`), lastModified: parseDate(p.updated) });
   }
 
   // /downloads/* intentionally omitted, noindex/lead-gated.

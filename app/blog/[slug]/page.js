@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import { linkCollaborators } from '@/lib/collaborator-profiles';
 import remarkGfm from 'remark-gfm';
 import PageHero from '@/components/shared/page-hero';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
@@ -91,7 +92,9 @@ export default function BlogPostPage({ params }) {
   const realtorFeatured = Boolean(featured?.collaborator && featured.service?.realtor);
   // The article's Collaborator seat when the topic is not real estate.
   const seat = featured && !featured.service?.realtor ? featured.service : null;
-  const inlineParts = splitForInlineForm(post.content);
+  // Each Collaborator's name links to their profile page the first time it appears.
+  const body = linkCollaborators(post.content);
+  const inlineParts = splitForInlineForm(body);
   const mdxOptions = { mdxOptions: { remarkPlugins: [remarkGfm] } };
 
   // Author: every article is attributed to the site's publisher until
@@ -163,7 +166,7 @@ export default function BlogPostPage({ params }) {
             </>
           ) : (
             <>
-              <MDXRemote source={post.content} components={mdxComponents} options={mdxOptions} />
+              <MDXRemote source={body} components={mdxComponents} options={mdxOptions} />
               <RealtorInlineForm subject={fm.title} />
             </>
           )}

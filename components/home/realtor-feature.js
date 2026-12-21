@@ -47,7 +47,7 @@ export default function RealtorFeature() {
             Your La Quinta Realtor
           </div>
           <h2 className="font-serif text-4xl md:text-5xl text-palm leading-[1.05]">
-            {k.name}, a golfer selling golf homes.
+            <Link href="/kathy-schowe" className="hover:text-gold transition-colors">{k.name}</Link>, a golfer selling golf homes.
           </h2>
           <p className="text-foreground/75 mt-6 text-base md:text-lg leading-relaxed max-w-2xl">
             Kathy played women&rsquo;s golf at Texas Tech and moved to California in 1989
@@ -95,6 +95,12 @@ export default function RealtorFeature() {
             >
               See Homes for Sale <ArrowUpRight size={15} />
             </a>
+            <Link
+              href="/kathy-schowe"
+              className="inline-flex items-center gap-2 rounded-full border border-palm text-palm font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-palm hover:text-sand-50 transition-colors"
+            >
+              Meet Kathy
+            </Link>
             <Link
               href="/communities/la-quinta-country-club"
               className="inline-flex items-center gap-2 rounded-full border border-palm text-palm font-semibold tracking-[0.18em] uppercase text-xs px-7 py-4 hover:bg-palm hover:text-sand-50 transition-colors"
