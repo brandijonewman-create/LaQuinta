@@ -12,7 +12,8 @@ import { usePathname } from 'next/navigation';
 import { partner } from '@/lib/exclusive-partner';
 import { communities } from '@/lib/site-config';
 
-const EXCLUDED_PATHS = ['/privacy', '/terms', '/admin'];
+// The community quiz carries its own form (Brandi Jo, Dec 21, 2026: take this box off).
+const EXCLUDED_PATHS = ['/privacy', '/terms', '/admin', '/community-quiz'];
 const EXCLUDED_PREFIXES = [
   '/api/',
   '/admin/',
