@@ -195,7 +195,7 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
                 ].map(([label, ours, ...rest]) => (
                   <tr key={label} className="border-b border-ink/10 last:border-0">
                     <th scope="row" className="p-4 font-medium text-ink">{label}</th>
-                    <td className="bg-palm/95 p-4 font-semibold text-cream"><span className="flex gap-2"><Check />{ours}</span></td>
+                    <td className="bg-palm/95 p-4 font-semibold text-white"><span className="flex gap-2"><Check />{ours}</span></td>
                     {rest.map((v, i) => <td key={i} className="p-4 text-ink/70">{v}</td>)}
                   </tr>
                 ))}
