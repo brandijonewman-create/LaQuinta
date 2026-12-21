@@ -67,19 +67,21 @@ export default function CollaboratorProfilePage({ params }) {
 
       <section className="bg-palm text-sand-50">
         <div className="container py-16 lg:py-24 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-4 flex justify-center">
+            <div className="rounded-full bg-gradient-to-br from-gold to-gold/60 p-1.5 shadow-2xl">
             {p.photo ? (
               <img
                 src={p.photo}
                 alt={`${p.name}, ${p.business}`}
-                className="aspect-[4/5] w-full max-w-xs mx-auto rounded-sm object-cover object-top border border-gold/40"
+                className="h-60 w-60 md:h-72 md:w-72 rounded-full object-cover object-top border-4 border-palm"
               />
             ) : (
-              <div className="aspect-[4/5] w-full max-w-xs mx-auto rounded-sm bg-ink/40 flex items-center justify-center font-serif text-7xl" aria-hidden="true">{initials}</div>
+              <div className="h-60 w-60 md:h-72 md:w-72 rounded-full border-4 border-palm bg-ink/40 flex items-center justify-center font-serif text-7xl" aria-hidden="true">{initials}</div>
             )}
+            </div>
           </div>
           <div className="lg:col-span-8">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-gold">{p.market} {p.category}</p>
+            <p className="text-base md:text-lg font-semibold uppercase tracking-[0.2em] text-gold">{p.market} {p.category}</p>
             <h1 className="font-serif text-5xl md:text-6xl leading-[1.05] mt-4">{p.name}</h1>
             <p className="mt-3 text-sm uppercase tracking-[0.2em] text-sand-50/75">{p.business}</p>
             {p.headline && <p className="mt-6 font-serif text-2xl italic text-sand-100">{p.headline}</p>}
@@ -169,7 +171,7 @@ export default function CollaboratorProfilePage({ params }) {
       {tel && (
         <section className="bg-sand-100">
           <div className="container py-14 text-center">
-            <p className="text-[11px] uppercase tracking-[0.28em] text-gold">{p.market} {p.category}</p>
+            <p className="text-sm md:text-base font-semibold uppercase tracking-[0.2em] text-gold">{p.market} {p.category}</p>
             <h2 className="font-serif text-3xl md:text-4xl text-palm mt-3">Talk with {p.firstName || p.name}</h2>
             <div className="mt-8 flex flex-col sm:flex-row justify-center gap-3">
               <a href={`tel:${tel}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-palm text-sand-50 font-semibold tracking-[0.16em] uppercase text-xs px-7 py-4 hover:bg-palm/90"><Phone size={14} /> Call</a>
