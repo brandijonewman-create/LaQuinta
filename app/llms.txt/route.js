@@ -131,7 +131,7 @@ function build() {
   for (const f of HOMES_FILTERS) {
     out.push(line(`/homes-for-sale/${f.slug}`, f.label));
   }
-  out.push(line('/community-quiz', 'Community-fit quiz', 'Five-question quiz that recommends the three La Quinta clubs that best match a buyer profile.'));
+  out.push(line('/community-quiz', 'Community-fit quiz', 'Six-question quiz (how often you play, club life, membership, home style, budget, full time or seasonal) that matches a buyer to a La Quinta community, plus two runners-up.'));
   out.push(line('/home-valuation', 'La Quinta home valuation request', 'Editorial valuation request routed to a licensed California real-estate professional.'));
   out.push(line('/compare', 'Compare communities', 'Side-by-side comparison of La Quinta golf communities.'));
   out.push(line('/desert-lifestyle-map', 'La Quinta desert lifestyle map', 'Interactive map of clubs, landmarks, trailheads, and Old Town La Quinta.'));

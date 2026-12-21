@@ -1,706 +1,683 @@
 'use client';
 
+// La Quinta community quiz (redesign, Dec 21, 2026).
+// One question per screen, big image or icon answers, progress bar and back
+// button, built for one hand on a phone. The result is the payoff: the top
+// match with its image, two lines on why it fits, two runners-up, and Kathy
+// Schowe (the Real Estate Collaborator) front and center. The lead form asks
+// three questions (name, email, where they are moving from) and posts to
+// /api/quiz/gate, which saves the lead and emails OWNER_EMAIL and Kathy.
+// A Collaborator shows in every fold of every screen.
+
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 import { quizQuestions } from '@/lib/quiz-matcher';
-import { magnetForCommunity } from '@/lib/lead-magnets';
+import { partner } from '@/lib/exclusive-partner';
 import { trackEvent } from '@/lib/analytics';
 import {
-  ArrowLeft,
-  RotateCcw,
-  Download,
-  CheckCircle2,
-  Copy as CopyIcon,
-  Check,
-  Mail as MailIcon,
-  MessageCircle,
-  Share2,
+  ArrowLeft, ArrowRight, Check, RotateCcw, Share2, Copy as CopyIcon,
+  Mail as MailIcon, MessageSquare, Phone, Flag, CalendarDays, Users,
+  Mountain, KeyRound, Home, Gem, Crown, Sun, Snowflake, Plane, Search,
 } from 'lucide-react';
 
-// ---- Shareable-URL encoding helpers ---------------------------------------
-// Format: /community-quiz?a=<qid>:<val>,<qid>:<val>,...
-// Answer values are kebab-case in the source data, so they URL-encode cleanly
-// without needing a lookup table.
+const ICONS = {
+  flag: Flag, calendar: CalendarDays, users: Users, mountain: Mountain,
+  key: KeyRound, home: Home, gem: Gem, crown: Crown, sun: Sun,
+  snowflake: Snowflake, plane: Plane,
+};
 
+const INTRO_IMAGE = '/images/hero/homepage-hero-golden-hour.webp';
+const MARKET = 'La Quinta';
+const SHARE_SITE = 'La Quinta Golf Lifestyle';
+
+// ---- Shareable-URL encoding: /community-quiz?a=<qid>:<val>,... ----------
 function encodeAnswers(answers) {
-  return Object.entries(answers)
-    .map(([k, v]) => `${k}:${v}`)
-    .join(',');
+  return quizQuestions.filter((q) => answers[q.id]).map((q) => `${q.id}:${answers[q.id]}`).join(',');
 }
-
 function decodeAnswers(str) {
   if (!str) return null;
   const out = {};
   for (const pair of str.split(',')) {
-    const idx = pair.indexOf(':');
-    if (idx < 0) continue;
-    const k = pair.slice(0, idx);
-    const v = pair.slice(idx + 1);
-    if (k && v) out[k] = v;
+    const i = pair.indexOf(':');
+    if (i > 0) out[pair.slice(0, i)] = pair.slice(i + 1);
   }
-  // Confirm every question has been answered, otherwise the shared URL
-  // is corrupt and we should fall back to the empty quiz.
-  const missing = quizQuestions.find((q) => !out[q.id]);
-  return missing ? null : out;
+  const ok = quizQuestions.every((q) => q.options.some((o) => o.value === out[q.id]));
+  return ok ? out : null;
 }
 
-export default function QuizClient() {
-  // stage: 'q' | 'gate' | 'result' | 'done'
-  const [stage, setStage] = useState('q');
+function digits(phone) {
+  const d = String(phone || '').replace(/\D/g, '');
+  if (!d) return null;
+  return d.length === 10 ? `+1${d}` : `+${d}`;
+}
+
+function joinWords(list) {
+  if (list.length <= 1) return list.join('');
+  if (list.length === 2) return `${list[0]} and ${list[1]}`;
+  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`;
+}
+
+function AiCredit({ className = '' }) {
+  return (
+    <span className={`pointer-events-none absolute z-10 text-[9px] uppercase tracking-[0.2em] text-white/80 [text-shadow:_0_1px_3px_rgba(0,0,0,0.7)] ${className}`}>
+      AI-generated image
+    </span>
+  );
+}
+
+// ---- The Real Estate Collaborator -------------------------------------------
+function useKathy() {
+  const k = partner.status === 'signed' ? partner.signed : null;
+  if (!k) return null;
+  return {
+    ...k,
+    first: k.name.split(' ')[0],
+    tel: digits(k.phone),
+    homes: k.idxUrl || k.website,
+    profile: '/kathy-schowe',
+  };
+}
+
+function track(action, placement) {
+  trackEvent('realtor_click', { action, placement });
+}
+
+function Portrait({ k, size = 'h-14 w-14' }) {
+  return k.photo ? (
+    <img
+      src={k.photo}
+      alt={`${k.name}, ${k.brokerage}`}
+      className={`${size} shrink-0 rounded-full object-cover object-top ring-2 ring-gold ring-offset-2 ring-offset-transparent bg-palm`}
+    />
+  ) : (
+    <div className={`${size} shrink-0 rounded-full bg-palm ring-2 ring-gold flex items-center justify-center font-serif text-sand-50`} aria-hidden="true">
+      {k.name.split(' ').map((w) => w[0]).join('')}
+    </div>
+  );
+}
+
+// Slim strip: photo, name linked to the profile, call and text.
+function KathyStrip({ k, placement, dark = false, compact = false, className = '' }) {
+  if (!k) return null;
+  return (
+    <div className={`flex items-center gap-3 ${className}`}>
+      <Portrait k={k} size="h-11 w-11" />
+      <div className="min-w-0 flex-1">
+        <div className={`text-[10px] uppercase tracking-[0.22em] ${dark ? 'text-gold' : 'text-terracotta-dark'} ${compact ? 'hidden' : ''}`}>{MARKET} Real Estate Collaborator</div>
+        <Link
+          href={k.profile}
+          onClick={() => track('profile', placement)}
+          className={`font-serif ${compact ? 'text-base' : 'text-lg'} leading-tight hover:underline underline-offset-4 ${dark ? 'text-white' : 'text-palm'}`}
+        >
+          {k.name}
+        </Link>
+      </div>
+      {k.tel && (
+        <div className="flex gap-2 shrink-0">
+          <a
+            href={`tel:${k.tel}`}
+            onClick={() => track('call', placement)}
+            aria-label={`Call ${k.first}`}
+            className={`h-11 w-11 rounded-full flex items-center justify-center transition ${dark ? 'bg-gold text-palm hover:bg-sand-50' : 'bg-palm text-sand-50 hover:bg-palm-700'}`}
+          >
+            <Phone size={17} />
+          </a>
+          <a
+            href={`sms:${k.tel}`}
+            onClick={() => track('text', placement)}
+            aria-label={`Text ${k.first}`}
+            className={`h-11 w-11 rounded-full flex items-center justify-center border transition ${dark ? 'border-white/40 text-white hover:bg-white hover:text-palm' : 'border-palm text-palm hover:bg-palm hover:text-sand-50'}`}
+          >
+            <MessageSquare size={17} />
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Full card for the result: photo, name, call, text, See homes with Kathy.
+function KathyCard({ k, placement }) {
+  if (!k) return null;
+  return (
+    <div className="bg-palm text-sand-50 p-6 sm:p-7 relative overflow-hidden">
+      <div className="absolute inset-x-0 top-0 h-px bg-gold/70" />
+      <div className="text-[11px] uppercase tracking-[0.26em] text-gold">Your {MARKET} Real Estate Collaborator</div>
+      <div className="mt-5 flex items-center gap-4">
+        <Portrait k={k} size="h-20 w-20" />
+        <div className="min-w-0">
+          <Link
+            href={k.profile}
+            onClick={() => track('profile', placement)}
+            className="font-serif text-2xl sm:text-[28px] leading-tight text-white hover:underline underline-offset-4"
+          >
+            {k.name}
+          </Link>
+          <p className="text-[13px] text-sand-50/75 mt-1">{k.brokerage} &middot; {k.license}</p>
+        </div>
+      </div>
+      <p className="text-sm text-sand-50/85 leading-relaxed mt-5">
+        La Quinta Country Club member since 2000. Selling La Quinta golf homes since 2007.
+      </p>
+      <div className="mt-6 grid grid-cols-2 gap-2">
+        {k.tel && (
+          <a
+            href={`tel:${k.tel}`}
+            onClick={() => track('call', placement)}
+            className="h-12 flex items-center justify-center gap-2 border border-white/40 text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-palm transition"
+          >
+            <Phone size={15} /> Call
+          </a>
+        )}
+        {k.tel && (
+          <a
+            href={`sms:${k.tel}`}
+            onClick={() => track('text', placement)}
+            className="h-12 flex items-center justify-center gap-2 border border-white/40 text-white text-xs font-semibold uppercase tracking-[0.16em] hover:bg-white hover:text-palm transition"
+          >
+            <MessageSquare size={15} /> Text
+          </a>
+        )}
+        {k.homes && (
+          <a
+            href={k.homes}
+            target="_blank"
+            rel="noopener"
+            onClick={() => track('see_homes', placement)}
+            className="col-span-2 h-12 flex items-center justify-center gap-2 bg-gold text-palm text-xs font-semibold uppercase tracking-[0.16em] hover:bg-sand-50 transition"
+          >
+            <Search size={15} /> See homes with {k.first}
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---- Main ---------------------------------------------------------------------
+export default function QuizClient({ communityMeta = {} }) {
+  const k = useKathy();
+  // stage: 'intro' | 'q' | 'result'
+  const [stage, setStage] = useState('intro');
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
   const [match, setMatch] = useState(null);
-  // Whether the visitor landed on the result via a shared link (vs. having
-  // just completed the quiz themselves). Toggles a small banner.
+  const [scoring, setScoring] = useState(false);
   const [arrivedViaLink, setArrivedViaLink] = useState(false);
-  const [rehydrating, setRehydrating] = useState(false);
+  const [picked, setPicked] = useState(null);
 
-  // gate form (first-name / last-name / email / phone-opt / zip)
-  const [gateFirst, setGateFirst] = useState('');
-  const [gateLast,  setGateLast]  = useState('');
-  const [gateEmail, setGateEmail] = useState('');
-  const [gatePhone, setGatePhone] = useState('');
-  const [gateZip,   setGateZip]   = useState('');
-  const [gateSubmitting, setGateSubmitting] = useState(false);
-  const [gateError, setGateError] = useState('');
-
-  // post-result lead form (guide download / intro request)
+  // Lead form: three questions, no phone.
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
+  const [movingFrom, setMovingFrom] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
-  const [downloadUrl, setDownloadUrl] = useState('');
 
-  // share section
   const [copied, setCopied] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
-  const rehydratedOnce = useRef(false);
+  const topRef = useRef(null);
+  const once = useRef(false);
 
   const total = quizQuestions.length;
-  const currentQ = quizQuestions[step];
-  const currentAns = answers[currentQ?.id];
+  const q = quizQuestions[step];
 
-  // ---- Rehydrate from shared URL on mount --------------------------------
+  function scrollTop() {
+    if (typeof window === 'undefined' || !topRef.current) return;
+    const y = topRef.current.getBoundingClientRect().top + window.scrollY - 150;
+    if (window.scrollY > y) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+
+  async function score(a) {
+    const r = await fetch('/api/quiz/score', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ answers: a }),
+    });
+    const data = await r.json();
+    if (!data.ok || !data.top) throw new Error(data.error || 'Score failed');
+    return data;
+  }
+
+  // Shared link: ?a=... opens straight on the result.
   useEffect(() => {
-    if (rehydratedOnce.current) return;
-    rehydratedOnce.current = true;
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const a = params.get('a');
-    const parsed = decodeAnswers(a);
+    if (once.current) return;
+    once.current = true;
+    const parsed = decodeAnswers(new URLSearchParams(window.location.search).get('a'));
     if (!parsed) return;
-    setRehydrating(true);
     setAnswers(parsed);
-    (async () => {
-      try {
-        const r = await fetch('/api/quiz/score', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ answers: parsed }),
-        });
-        const data = await r.json();
-        if (!data.ok) throw new Error(data.error || 'Score failed');
+    setScoring(true);
+    score(parsed)
+      .then((data) => {
         setMatch(data);
         setStage('result');
         setArrivedViaLink(true);
         trackEvent('quiz_result_shared_view', { top_match: data.top.slug });
-      } catch (e) {
-        // Bad URL, silently fall back to the empty quiz.
-        setError('');
-      } finally {
-        setRehydrating(false);
-      }
-    })();
+      })
+      .catch(() => {})
+      .finally(() => setScoring(false));
   }, []);
 
-  // ---- On result stage entry (fresh completion), sync URL so the current
-  // browser location is itself shareable. Skip when the visitor already
-  // arrived with the URL populated. ----------------------------------------
+  // Keep the address bar shareable on the result.
   useEffect(() => {
     if (stage !== 'result') return;
-    if (typeof window === 'undefined') return;
-    if (Object.keys(answers).length !== total) return;
     const encoded = encodeAnswers(answers);
     const params = new URLSearchParams(window.location.search);
-    if (params.get('a') !== encoded) {
+    if (encoded && params.get('a') !== encoded) {
       params.set('a', encoded);
-      const next = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
-      window.history.replaceState({}, '', next);
+      window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
     }
-    // Capture the final absolute URL into state so the share input renders
-    // the up-to-date value (history.replaceState alone doesn't re-render).
     setShareUrl(window.location.href);
-  }, [stage, answers, total]);
+  }, [stage, answers]);
 
-  async function pick(value) {
-    const next = { ...answers, [currentQ.id]: value };
-    setAnswers(next);
-    if (step < total - 1) {
-      setStep(step + 1);
-    } else {
-      // last question, surface the gate. We DON'T score here; the gate
-      // POST both persists the lead and returns the score.
-      setStage('gate');
-    }
+  function start() {
+    setStage('q');
+    setStep(0);
+    trackEvent('quiz_start', { market: MARKET });
+    setTimeout(scrollTop, 30);
   }
 
-  async function submitGate(e) {
-    e.preventDefault();
-    if (gateSubmitting) return;
-    setGateSubmitting(true);
-    setGateError('');
-    try {
-      const r = await fetch('/api/quiz/gate', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          firstName: gateFirst,
-          lastName:  gateLast,
-          email:     gateEmail,
-          phone:     gatePhone, // optional
-          zip:       gateZip,
-          answers,
-          // honeypot, real users never fill this
-          website: '',
-        }),
-      });
-      const data = await r.json();
-      if (!r.ok || !data.ok) throw new Error(data.error || 'Something went wrong.');
-      setMatch(data);
-      setStage('result');
-      setArrivedViaLink(false);
-      // Pre-fill the post-result lead form so the user doesn't retype.
-      setName(`${gateFirst} ${gateLast}`.trim());
-      setEmail(gateEmail);
-      if (gatePhone) setPhone(gatePhone);
-      trackEvent('generate_lead', { lead_type: 'community_quiz' });
-      trackEvent('quiz_complete', { top_match: data.top?.slug, score: data.top?.score });
-    } catch (err) {
-      setGateError(err.message || 'Please try again.');
-    } finally {
-      setGateSubmitting(false);
-    }
+  function pick(value) {
+    if (picked) return;
+    const next = { ...answers, [q.id]: value };
+    setAnswers(next);
+    setPicked(value);
+    setTimeout(async () => {
+      setPicked(null);
+      if (step < total - 1) {
+        setStep(step + 1);
+        scrollTop();
+        return;
+      }
+      setScoring(true);
+      try {
+        const data = await score(next);
+        setMatch(data);
+        setStage('result');
+        setArrivedViaLink(false);
+        trackEvent('quiz_complete', { top_match: data.top.slug, score: data.top.score });
+        scrollTop();
+      } catch {
+        setError('We could not load your match. Please try again.');
+      } finally {
+        setScoring(false);
+      }
+    }, 260);
   }
 
   function back() {
     setError('');
-    setGateError('');
-    if (stage === 'q') {
-      if (step > 0) setStep(step - 1);
-    } else if (stage === 'gate') {
-      // From the gate, go back to the last question so the user can adjust.
-      setStage('q');
-    } else if (stage === 'result') {
-      // From result, drop back to the gate so answers are preserved.
-      setStage('gate');
-      setArrivedViaLink(false);
-    }
+    if (stage === 'result') { setStage('q'); setStep(total - 1); setSent(false); return; }
+    if (step > 0) setStep(step - 1);
+    else setStage('intro');
+    scrollTop();
   }
 
   function restart() {
-    setStep(0); setAnswers({}); setMatch(null);
-    setName(''); setEmail(''); setPhone('');
-    setGateFirst(''); setGateLast(''); setGateEmail(''); setGatePhone(''); setGateZip('');
-    setGateError(''); setGateSubmitting(false);
-    setDownloadUrl(''); setError(''); setStage('q');
-    setArrivedViaLink(false);
-    setShareUrl('');
-    if (typeof window !== 'undefined') {
-      window.history.replaceState({}, '', window.location.pathname);
-    }
+    setStep(0); setAnswers({}); setMatch(null); setSent(false); setError('');
+    setArrivedViaLink(false); setShareUrl(''); setStage('q');
+    window.history.replaceState({}, '', window.location.pathname);
+    trackEvent('quiz_start', { market: MARKET, restart: true });
+    setTimeout(scrollTop, 30);
   }
 
-  async function submit(e) {
+  async function submitLead(e) {
     e.preventDefault();
+    if (submitting) return;
     setSubmitting(true); setError('');
     try {
-      const magnet = magnetForCommunity(match.top.slug);
-
-      // Fallback path: the matched community has no printable guide PDF
-      // registered. Route to the contextual contact endpoint instead so
-      // we don't advertise a download we can't fulfil.
-      if (!magnet) {
-        const r = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            name, email, phone,
-            community: match.top.name,
-            source: 'community-quiz',
-            message: `Quiz match: ${match.top.name}. Runners-up: ${match.runnersUp.map((r) => r.name).join(', ')}. Please introduce me to a licensed La Quinta professional for this community.`,
-            quizAnswers: answers,
-          }),
-        });
-        const data = await r.json();
-        if (!data.ok) throw new Error(data.error || 'Submission failed');
-        setDownloadUrl('');
-        trackEvent('generate_lead', { lead_type: 'quiz_intro_request' });
-        trackEvent('quiz_intro_request', { community: match.top.name });
-        setStage('done');
-        return;
-      }
-
-      // Standard path: matched community has a printable guide.
-      const slug = `community-guide-${match.top.slug}`;
-      const r = await fetch('/api/leads/magnet', {
+      const r = await fetch('/api/quiz/gate', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({
-          slug,
-          name, email, phone,
-          community: match.top.name,
-          source: 'community-quiz',
-          quizAnswers: answers,
-          runnersUp: match.runnersUp.map((r) => r.name),
-        }),
+        body: JSON.stringify({ name, email, movingFrom, answers, website: '' }),
       });
       const data = await r.json();
-      if (!data.ok) throw new Error(data.error || 'Submission failed');
-      setDownloadUrl(data.downloadUrl);
-      trackEvent('generate_lead', { lead_type: 'guide_download', magnet_slug: slug });
-      trackEvent('lead_capture', { magnet: slug, community: match.top.name });
-      // Auto-download
-      try {
-        const a = document.createElement('a');
-        a.href = data.downloadUrl;
-        a.download = '';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      } catch {}
-      setStage('done');
+      if (!r.ok || !data.ok) throw new Error(data.error || 'Something went wrong.');
+      setSent(true);
+      trackEvent('generate_lead', { lead_type: 'community_quiz' });
+      trackEvent('quiz_lead', { top_match: match?.top?.slug });
     } catch (err) {
-      setError(err.message || 'Something went wrong');
+      setError(err.message || 'Please try again.');
     } finally {
       setSubmitting(false);
     }
   }
 
-  // ---- Share helpers -----------------------------------------------------
-  function currentShareUrl() {
-    return shareUrl || (typeof window !== 'undefined' ? window.location.href : '');
+  // ---- Share -------------------------------------------------------------
+  const url = shareUrl || '';
+  const shareText = match ? `My ${MARKET} golf community match is ${match.top.name}. Take the one-minute quiz to find yours:` : '';
+  async function onCopy() {
+    try { await navigator.clipboard.writeText(url); } catch { /* user can copy by hand */ }
+    setCopied(true);
+    trackEvent('quiz_result_share', { channel: 'copy', top_match: match?.top?.slug });
+    setTimeout(() => setCopied(false), 2400);
   }
-  function shareText() {
-    if (!match) return '';
-    return `My La Quinta community match is ${match.top.name}. Take the 60-second quiz to find yours:`;
-  }
-  async function onCopyLink() {
-    const url = currentShareUrl();
-    if (!url) return;
+  async function onNative() {
+    if (!navigator.share) return onCopy();
     try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      trackEvent('quiz_result_share', { channel: 'copy', top_match: match?.top?.slug });
-      setTimeout(() => setCopied(false), 2400);
-    } catch {
-      // Older browsers, fall back to a temp textarea copy.
-      try {
-        const t = document.createElement('textarea');
-        t.value = url;
-        t.style.position = 'fixed';
-        t.style.opacity = '0';
-        document.body.appendChild(t);
-        t.select();
-        document.execCommand('copy');
-        document.body.removeChild(t);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2400);
-      } catch {
-        // No-op; user can select & copy manually from the input.
-      }
-    }
-  }
-  function smsHref() {
-    // iOS uses `&`, Android uses `?`. Both accept `&body=`; using `?body=` is
-    // the more compatible form and iOS 8+ tolerates it. We keep this simple.
-    return `sms:?&body=${encodeURIComponent(`${shareText()} ${currentShareUrl()}`)}`;
-  }
-  function emailHref() {
-    const subject = encodeURIComponent(`My La Quinta community match: ${match?.top?.name || ''}`);
-    const body = encodeURIComponent(`${shareText()}\n\n${currentShareUrl()}\n\nvia La Quinta Golf Lifestyle`);
-    return `mailto:?subject=${subject}&body=${body}`;
-  }
-  async function onNativeShare() {
-    if (typeof navigator === 'undefined' || !navigator.share) return onCopyLink();
-    try {
-      await navigator.share({
-        title: `My La Quinta community match: ${match?.top?.name || ''}`,
-        text: shareText(),
-        url: currentShareUrl(),
-      });
+      await navigator.share({ title: `My ${MARKET} community match`, text: shareText, url });
       trackEvent('quiz_result_share', { channel: 'native', top_match: match?.top?.slug });
-    } catch {
-      /* user cancelled, no-op */
-    }
+    } catch { /* cancelled */ }
   }
 
-  // ---- LOADING (rehydrating from shared URL) -----------------------------
-  if (rehydrating && stage !== 'result') {
+  // ---- Loading a shared match ---------------------------------------------
+  if (scoring && stage !== 'q') {
     return (
-      <div className="max-w-2xl mx-auto text-center py-20">
-        <div className="inline-block h-6 w-6 border-2 border-palm/25 border-t-palm rounded-full animate-spin" />
-        <p className="text-foreground/60 mt-4 text-sm">Loading the shared match&hellip;</p>
+      <div ref={topRef} className="max-w-2xl mx-auto text-center py-24">
+        <div className="inline-block h-7 w-7 border-2 border-palm/20 border-t-gold rounded-full animate-spin" />
+        <p className="text-foreground/60 mt-4 text-sm">Finding your match&hellip;</p>
       </div>
     );
   }
 
-  // ---- DONE ----
-  if (stage === 'done') {
-    const hasMagnet = !!(match && magnetForCommunity(match.top.slug));
+  // ---- INTRO ------------------------------------------------------------------
+  if (stage === 'intro') {
     return (
-      <div className="max-w-2xl mx-auto">
-        <div className="border border-border bg-sand-50 p-10 lg:p-14 text-center">
-          <CheckCircle2 size={42} className="text-palm mx-auto" />
-          <h2 className="font-serif text-3xl text-palm mt-5">
-            {hasMagnet ? 'Your guide is downloading\u2026' : 'Thank you, we\u2019ll be in touch.'}
-          </h2>
-          <p className="text-foreground/75 mt-4 leading-relaxed max-w-md mx-auto">
-            {hasMagnet ? (
-              <>We&rsquo;ve also sent a copy to <strong>{email}</strong> with a re-download link.</>
-            ) : (
-              <>We&rsquo;ve received your request for an introduction to a licensed La Quinta professional covering <strong>{match?.top?.name}</strong>. Someone will follow up personally at <strong>{email}</strong>.</>
-            )}
+      <div ref={topRef} className="grid lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-14 items-center quiz-fade">
+        <div>
+          <div className="editorial-eyebrow mb-5"><span className="editorial-rule" />Community match</div>
+          <h1 className="font-serif text-palm text-balance text-4xl md:text-5xl lg:text-[3.6rem] leading-[1.04]">
+            Find your {MARKET} golf community.
+          </h1>
+          <p className="text-foreground/75 text-lg mt-5 leading-relaxed max-w-xl">
+            Six questions about how you play and how you want to live. About a minute.
+            Your top match from {Object.keys(communityMeta).length || 28} {MARKET} communities, plus two runners-up.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            {hasMagnet && downloadUrl && (
-              <Button asChild className="rounded-none bg-palm text-sand-50 hover:bg-palm-700 h-12 px-7 text-sm uppercase tracking-[0.18em]">
-                <a href={downloadUrl} download><Download size={14} className="mr-2" /> Download again</a>
-              </Button>
-            )}
-            <Button asChild variant="outline" className="rounded-none border-palm text-palm hover:bg-palm hover:text-sand-50 h-12 px-7 text-sm uppercase tracking-[0.18em]">
-              <Link href={`/communities/${match.top.slug}`}>Read {match.top.name} profile</Link>
-            </Button>
-            <Button onClick={restart} variant="ghost" className="rounded-none text-foreground/70 hover:text-palm">
-              <RotateCcw size={14} className="mr-2" /> Retake quiz
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  // ---- GATE (final step before revealing the match) ---------------------
-  if (stage === 'gate') {
-    return (
-      <div className="max-w-2xl mx-auto">
-        <div className="text-[11px] uppercase tracking-[0.22em] text-terracotta mb-3">
-          <span className="editorial-rule" />Almost there
-        </div>
-        <h2 className="font-serif text-3xl md:text-4xl text-palm leading-tight">
-          Where should we send your match?
-        </h2>
-        <p className="text-foreground/75 mt-4 leading-relaxed">
-          Your answers are complete. Tell us who to reach and we&rsquo;ll reveal your
-          matched La Quinta community, plus two runners-up. Your details go to this
-          site&rsquo;s Collaborators, our Real Estate Collaborator included, as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
-        </p>
-
-        <form onSubmit={submitGate} className="mt-8 border border-border bg-sand-50 p-6 lg:p-8 space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label className="block">
-              <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
-                First name <span className="text-terracotta">*</span>
-              </span>
-              <input
-                required
-                value={gateFirst}
-                onChange={(e) => setGateFirst(e.target.value)}
-                autoComplete="given-name"
-                className="w-full border border-border bg-white px-4 py-3"
-                placeholder="First"
-              />
-            </label>
-            <label className="block">
-              <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
-                Last name <span className="text-terracotta">*</span>
-              </span>
-              <input
-                required
-                value={gateLast}
-                onChange={(e) => setGateLast(e.target.value)}
-                autoComplete="family-name"
-                className="w-full border border-border bg-white px-4 py-3"
-                placeholder="Last"
-              />
-            </label>
-          </div>
-
-          <label className="block">
-            <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
-              Email <span className="text-terracotta">*</span>
-            </span>
-            <input
-              required
-              type="email"
-              value={gateEmail}
-              onChange={(e) => setGateEmail(e.target.value)}
-              autoComplete="email"
-              className="w-full border border-border bg-white px-4 py-3"
-              placeholder="you@example.com"
-            />
-          </label>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label className="block">
-              <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
-                Phone <span className="text-foreground/40 normal-case tracking-normal">(optional)</span>
-              </span>
-              <input
-                type="tel"
-                value={gatePhone}
-                onChange={(e) => setGatePhone(e.target.value)}
-                autoComplete="tel"
-                className="w-full border border-border bg-white px-4 py-3"
-                placeholder="Mobile number"
-              />
-            </label>
-            <label className="block">
-              <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">
-                Current ZIP <span className="text-terracotta">*</span>
-              </span>
-              <input
-                required
-                type="text"
-                inputMode="numeric"
-                pattern="[0-9\-]*"
-                maxLength={10}
-                value={gateZip}
-                onChange={(e) => setGateZip(e.target.value)}
-                autoComplete="postal-code"
-                className="w-full border border-border bg-white px-4 py-3"
-                placeholder="94024"
-              />
-            </label>
-          </div>
-
-          {/* honeypot, off-screen, real users never fill this */}
-          <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: 'auto', width: 1, height: 1, overflow: 'hidden' }}>
-            <label>Do not fill<input type="text" name="_hp" tabIndex={-1} autoComplete="off" /></label>
-          </div>
-
-          {gateError && <p className="text-sm text-destructive">{gateError}</p>}
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Button
-              type="submit"
-              disabled={gateSubmitting}
-              className="rounded-none bg-palm text-sand-50 hover:bg-palm-700 h-12 px-7 text-sm uppercase tracking-[0.18em]"
-            >
-              {gateSubmitting ? 'Revealing\u2026' : 'Reveal my match'}
-            </Button>
-            <Button
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+            <button
               type="button"
-              onClick={back}
-              variant="ghost"
-              className="rounded-none text-foreground/70 hover:text-palm"
+              onClick={start}
+              className="h-14 px-9 bg-palm text-sand-50 text-sm font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-3 hover:bg-palm-700 transition"
             >
-              <ArrowLeft size={14} className="mr-2" /> Adjust answers
-            </Button>
+              Start the quiz <ArrowRight size={16} />
+            </button>
+            <span className="text-sm text-foreground/60">See your match right away. No sign-up.</span>
           </div>
-
-          <p className="text-[11px] text-foreground/55 leading-relaxed pt-2">
-            Your details are used to send the match and go to this site&rsquo;s Collaborators,
-            our Real Estate Collaborator included, as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
-          </p>
-        </form>
+          <div className="mt-10 border-t border-border pt-6 max-w-xl">
+            <KathyStrip k={k} placement="quiz_intro" />
+          </div>
+        </div>
+        <div className="relative aspect-[16/10] sm:aspect-[5/4] lg:aspect-[4/5] overflow-hidden shadow-xl">
+          <img src={INTRO_IMAGE} alt="A desert golf green beside a lake at sunset, with palms and the Santa Rosa Mountains behind" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-palm/80 via-palm/10 to-transparent" />
+          <AiCredit className="top-3 right-4" />
+          <div className="absolute bottom-0 inset-x-0 p-6 text-sand-50">
+            <div className="text-[10px] uppercase tracking-[0.28em] text-gold">Six questions</div>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-sand-50/90">
+              {quizQuestions.map((x) => (
+                <li key={x.id} className="flex items-center gap-2"><Check size={13} className="text-gold" />{x.eyebrow}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     );
   }
 
-  // ---- RESULT + LEAD GATE ----
+  // ---- RESULT ---------------------------------------------------------------
   if (stage === 'result' && match) {
+    const top = match.top;
+    const meta = (s) => communityMeta[s] || {};
+    const topMeta = meta(top.slug);
+    const fit = (top.reasons || []).slice(0, 3);
     return (
-      <div className="max-w-3xl mx-auto">
-
-        {/* Banner when arriving via a shared link */}
+      <>
+      <div ref={topRef} className="quiz-fade pb-24 sm:pb-0">
         {arrivedViaLink && (
-          <div className="mb-8 border border-gold/50 bg-gold/10 p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <div className="text-[10px] uppercase tracking-[0.28em] text-terracotta mb-1">Shared match</div>
-              <p className="text-sm text-foreground/80 leading-relaxed">
-                Someone shared their La Quinta community match with you. Take your own 60-second quiz to find yours.
-              </p>
-            </div>
-            <Button onClick={restart} className="rounded-none bg-palm text-sand-50 hover:bg-palm-700 text-xs uppercase tracking-[0.18em] shrink-0">
-              Start my quiz
-            </Button>
+          <div className="mb-8 border border-gold/50 bg-gold/10 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p className="text-sm text-foreground/80">Someone shared their {MARKET} community match with you. Take the quiz to find yours.</p>
+            <button type="button" onClick={restart} className="h-11 px-5 bg-palm text-sand-50 text-xs font-semibold uppercase tracking-[0.18em] shrink-0">Start my quiz</button>
           </div>
         )}
 
-        <div className="text-xs uppercase tracking-[0.22em] text-terracotta mb-3"><span className="editorial-rule" />Your match</div>
-        <h2 className="font-serif text-3xl md:text-4xl text-palm leading-tight">
-          {match.top.name}
-        </h2>
-        <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span className="text-sm text-foreground/65">Score</span>
-          <span className="font-serif text-3xl text-gold">{match.top.score}<span className="text-foreground/40 text-xl">/{match.top.max}</span></span>
-          {match.top.reasons?.length > 0 && (
-            <span className="text-xs text-foreground/55 uppercase tracking-[0.16em]">
-              &middot; matched on {match.top.reasons.join(', ')}
-            </span>
+        {/* Fold 1: the match, Kathy and the lead form */}
+        <div className="grid lg:grid-cols-[1.45fr_1fr] gap-6 lg:gap-8 items-start">
+          <div>
+            <div className="relative aspect-[16/10] overflow-hidden shadow-xl">
+              {topMeta.image && <img src={topMeta.image} alt={`${top.name}, ${MARKET}`} className="absolute inset-0 w-full h-full object-cover quiz-zoom" />}
+              <div className="absolute inset-0 bg-gradient-to-t from-palm/90 via-palm/25 to-transparent" />
+              {topMeta.image && <AiCredit className="top-3 right-4" />}
+              <div className="absolute bottom-0 inset-x-0 p-5 sm:p-8">
+                <div className="text-[11px] uppercase tracking-[0.3em] text-gold">Your match</div>
+                <h1 className="font-serif text-white text-4xl sm:text-5xl leading-[1.05] mt-2 text-balance">{top.name}</h1>
+              </div>
+            </div>
+            <div className="bg-white border border-border border-t-0 p-5 sm:p-7">
+              <p className="font-serif text-xl text-palm leading-snug">{top.why}</p>
+              {fit.length > 0 && (
+                <p className="text-foreground/70 mt-2 leading-relaxed">It fits what you told us: {joinWords(fit)}.</p>
+              )}
+              <div className="mt-6 flex flex-col sm:flex-row gap-2">
+                <Link href={`/communities/${top.slug}`} className="h-12 px-6 bg-palm text-sand-50 text-xs font-semibold uppercase tracking-[0.18em] inline-flex items-center justify-center gap-2 hover:bg-palm-700 transition">
+                  Explore {top.name} <ArrowRight size={14} />
+                </Link>
+                {topMeta.article && (
+                  <Link href={topMeta.article.href} className="h-12 px-6 border border-palm text-palm text-xs font-semibold uppercase tracking-[0.18em] inline-flex items-center justify-center hover:bg-palm hover:text-sand-50 transition">
+                    Read the buyer&rsquo;s guide
+                  </Link>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            <KathyCard k={k} placement="quiz_result" />
+
+            <div id="send-match" className="bg-sand-100 border border-border p-6 sm:p-7">
+              {sent ? (
+                <div className="text-center py-4">
+                  <div className="h-12 w-12 rounded-full bg-gold text-palm flex items-center justify-center mx-auto"><Check size={22} /></div>
+                  <h2 className="font-serif text-2xl text-palm mt-4">Sent to {k ? k.first : 'our team'}.</h2>
+                  <p className="text-sm text-foreground/70 mt-2 leading-relaxed">
+                    {k ? `${k.name} has your match and your answers.` : 'We have your match and your answers.'}
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={submitLead}>
+                  <div className="text-[11px] uppercase tracking-[0.24em] text-terracotta-dark">Three quick questions</div>
+                  <h2 className="font-serif text-2xl text-palm mt-2 leading-tight">Send your match to {k ? k.first : 'us'}.</h2>
+                  <p className="text-sm text-foreground/70 mt-2 leading-relaxed">
+                    {k ? `${k.first} sees your top match, your runners-up and your answers.` : 'We see your top match, your runners-up and your answers.'}
+                  </p>
+                  <div className="mt-5 space-y-3">
+                    <label className="block">
+                      <span className="sr-only">Your name</span>
+                      <input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder="Your name" className="w-full h-12 border border-border bg-white px-4 text-base focus:outline-none focus:border-palm" />
+                    </label>
+                    <label className="block">
+                      <span className="sr-only">Email</span>
+                      <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" placeholder="Email" className="w-full h-12 border border-border bg-white px-4 text-base focus:outline-none focus:border-palm" />
+                    </label>
+                    <label className="block">
+                      <span className="sr-only">Where are you moving from?</span>
+                      <input required value={movingFrom} onChange={(e) => setMovingFrom(e.target.value)} autoComplete="address-level2" placeholder="Where are you moving from?" className="w-full h-12 border border-border bg-white px-4 text-base focus:outline-none focus:border-palm" />
+                    </label>
+                    <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, overflow: 'hidden' }}>
+                      <label>Do not fill<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
+                    </div>
+                  </div>
+                  {error && <p className="text-sm text-destructive mt-3">{error}</p>}
+                  <button type="submit" disabled={submitting} className="mt-4 w-full py-4 bg-palm text-sand-50 text-xs font-semibold uppercase tracking-[0.2em] hover:bg-palm-700 transition disabled:opacity-60">
+                    {submitting ? 'Sending\u2026' : `Send to ${k ? k.first : 'us'}`}
+                  </button>
+                  <p className="text-[11px] text-foreground/55 mt-3 leading-relaxed">
+                    Your details go to this site&rsquo;s Collaborators, our Real Estate Collaborator included, as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
+                  </p>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Fold 2: runners-up */}
+        <div className="mt-14 lg:mt-20">
+          <div className="editorial-eyebrow mb-3"><span className="editorial-rule" />Also a strong fit</div>
+          <h2 className="font-serif text-3xl text-palm">Your two runners-up</h2>
+          <div className="mt-6 grid sm:grid-cols-2 gap-5">
+            {match.runnersUp.map((r, i) => {
+              const m = meta(r.slug);
+              return (
+                <div key={r.slug} className="bg-white border border-border flex flex-col">
+                  <Link href={`/communities/${r.slug}`} className="relative block aspect-[16/10] overflow-hidden group">
+                    {m.image && <img src={m.image} alt={`${r.name}, ${MARKET}`} className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700" />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-palm/80 to-transparent" />
+                    {m.image && <AiCredit className="top-3 right-3" />}
+                    <div className="absolute bottom-0 p-5">
+                      <div className="text-[10px] uppercase tracking-[0.26em] text-gold">Runner-up {i + 1}</div>
+                      <div className="font-serif text-2xl text-white mt-1">{r.name}</div>
+                    </div>
+                  </Link>
+                  <div className="p-5 flex-1 flex flex-col">
+                    <p className="text-sm text-foreground/75 leading-relaxed flex-1">{r.why}</p>
+                    <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold uppercase tracking-[0.16em]">
+                      <Link href={`/communities/${r.slug}`} className="text-palm hover:text-terracotta-dark inline-flex items-center gap-1.5">See the community <ArrowRight size={13} /></Link>
+                      {m.article && <Link href={m.article.href} className="text-palm hover:text-terracotta-dark">Buyer&rsquo;s guide</Link>}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {k && (
+            <div className="mt-6 bg-white border border-border p-4 sm:p-5">
+              <KathyStrip k={k} placement="quiz_runners_up" />
+            </div>
           )}
         </div>
-        <p className="text-foreground/80 mt-5 leading-relaxed text-lg">{match.top.why}</p>
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
-          {match.runnersUp.map((r, i) => (
-            <div key={r.slug} className="border border-border bg-sand-50 p-5">
-              <div className="text-[10px] uppercase tracking-[0.22em] text-terracotta">Runner-up {i + 1}</div>
-              <div className="font-serif text-xl text-palm mt-1">{r.name}</div>
-              <div className="text-[11px] uppercase tracking-[0.16em] text-foreground/55 mt-1">Score {r.score}/{r.max}</div>
-              <p className="text-sm text-foreground/70 mt-2 leading-relaxed">{r.why}</p>
-            </div>
-          ))}
-        </div>
-
-        <p className="text-sm text-foreground/60 mt-6 italic">
-          A match, not a recommendation to transact. Walk the community and verify everything that matters with a licensed California professional.
-        </p>
-
-        {/* ---- Share this match ---- */}
-        <div className="mt-8 border border-border bg-white p-5 lg:p-6">
-          <div className="flex items-center gap-2 mb-2">
-            <Share2 size={15} className="text-terracotta" />
-            <div className="text-[11px] uppercase tracking-[0.24em] text-terracotta">Share this match</div>
-          </div>
-          <p className="text-sm text-foreground/70 leading-relaxed mb-4">
-            Send it to a spouse, family member, or advisor. The link opens on the same result.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <input
-              readOnly
-              value={currentShareUrl()}
-              onFocus={(e) => e.target.select()}
-              className="flex-1 border border-border bg-sand-50 px-3 py-2 text-xs text-foreground/70 font-mono truncate"
-              aria-label="Share URL"
-            />
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={onCopyLink}
-                className="inline-flex items-center gap-2 border border-palm bg-palm text-sand-50 px-4 py-2 text-[11px] uppercase tracking-[0.18em] hover:bg-palm-700 transition-colors"
-              >
-                {copied ? <><Check size={13} /> Copied</> : <><CopyIcon size={13} /> Copy</>}
+        {/* Fold 3: share, retake, Kathy */}
+        <div className="mt-14 lg:mt-20 bg-palm text-sand-50 p-6 sm:p-10 grid lg:grid-cols-2 gap-8 items-center">
+          <div>
+            <div className="text-[11px] uppercase tracking-[0.26em] text-gold">Share this match</div>
+            <p className="font-serif text-2xl mt-2 leading-snug">Send it to your spouse, family or advisor. The link opens on this result.</p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <button type="button" onClick={onCopy} className="h-11 px-5 bg-gold text-palm text-xs font-semibold uppercase tracking-[0.16em] inline-flex items-center gap-2">
+                {copied ? <><Check size={14} /> Copied</> : <><CopyIcon size={14} /> Copy link</>}
               </button>
-              <a
-                href={smsHref()}
-                onClick={() => trackEvent('quiz_result_share', { channel: 'sms', top_match: match?.top?.slug })}
-                className="inline-flex items-center gap-2 border border-border bg-sand-50 text-palm px-4 py-2 text-[11px] uppercase tracking-[0.18em] hover:bg-palm hover:text-sand-50 hover:border-palm transition-colors"
-              >
-                <MessageCircle size={13} /> Text
-              </a>
-              <a
-                href={emailHref()}
-                onClick={() => trackEvent('quiz_result_share', { channel: 'email', top_match: match?.top?.slug })}
-                className="inline-flex items-center gap-2 border border-border bg-sand-50 text-palm px-4 py-2 text-[11px] uppercase tracking-[0.18em] hover:bg-palm hover:text-sand-50 hover:border-palm transition-colors"
-              >
-                <MailIcon size={13} /> Email
-              </a>
-              {typeof navigator !== 'undefined' && navigator.share ? (
-                <button
-                  type="button"
-                  onClick={onNativeShare}
-                  className="sm:hidden inline-flex items-center gap-2 border border-border bg-sand-50 text-palm px-4 py-2 text-[11px] uppercase tracking-[0.18em] hover:bg-palm hover:text-sand-50 hover:border-palm transition-colors"
-                >
-                  <Share2 size={13} /> More
-                </button>
-              ) : null}
+              <a href={`sms:?&body=${encodeURIComponent(`${shareText} ${url}`)}`} onClick={() => trackEvent('quiz_result_share', { channel: 'sms' })} className="h-11 px-5 border border-white/40 text-xs font-semibold uppercase tracking-[0.16em] inline-flex items-center gap-2 hover:bg-white hover:text-palm transition"><MessageSquare size={14} /> Text</a>
+              <a href={`mailto:?subject=${encodeURIComponent(`My ${MARKET} community match: ${top.name}`)}&body=${encodeURIComponent(`${shareText}\n\n${url}\n\nvia ${SHARE_SITE}`)}`} onClick={() => trackEvent('quiz_result_share', { channel: 'email' })} className="h-11 px-5 border border-white/40 text-xs font-semibold uppercase tracking-[0.16em] inline-flex items-center gap-2 hover:bg-white hover:text-palm transition"><MailIcon size={14} /> Email</a>
+              <button type="button" onClick={onNative} className="sm:hidden h-11 px-5 border border-white/40 text-xs font-semibold uppercase tracking-[0.16em] inline-flex items-center gap-2"><Share2 size={14} /> More</button>
             </div>
+            <div className="mt-6 flex flex-wrap gap-5 text-xs uppercase tracking-[0.16em] text-sand-50/75">
+              <button type="button" onClick={back} className="inline-flex items-center gap-2 hover:text-white"><ArrowLeft size={14} /> Change an answer</button>
+              <button type="button" onClick={restart} className="inline-flex items-center gap-2 hover:text-white"><RotateCcw size={14} /> Retake the quiz</button>
+            </div>
+          </div>
+          <div className="border-t lg:border-t-0 lg:border-l border-white/15 pt-6 lg:pt-0 lg:pl-8">
+            <p className="text-sm text-sand-50/80 mb-4">Want to walk {top.name}? Talk with {k ? k.first : 'a local realtor'}.</p>
+            <KathyStrip k={k} placement="quiz_share" dark />
           </div>
         </div>
 
-        <form onSubmit={submit} className="mt-10 border border-border bg-sand-50 p-6 lg:p-8">
-          {(() => {
-            const hasMagnet = !!magnetForCommunity(match.top.slug);
-            return (
-              <>
-                <div className="text-xs uppercase tracking-[0.22em] text-terracotta mb-3"><span className="editorial-rule" />{hasMagnet ? 'Get the printable guide' : 'Request an introduction'}</div>
-                <p className="text-foreground/75 leading-relaxed mb-5 text-sm">
-                  {hasMagnet ? (
-                    <>A printable {match.top.name} guide, the course, the club, the real estate, the questions to ask.</>
-                  ) : (
-                    <>Tell us how to reach you and we&rsquo;ll route you personally to a licensed California professional who covers {match.top.name}. No automated marketing.</>
-                  )}
-                </p>
-              </>
-            );
-          })()}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <label className="block">
-              <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">Name <span className="text-terracotta">*</span></span>
-              <input required value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-border bg-white px-4 py-3" placeholder="Your name" />
-            </label>
-            <label className="block">
-              <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">Email <span className="text-terracotta">*</span></span>
-              <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full border border-border bg-white px-4 py-3" placeholder="you@example.com" />
-            </label>
-            <label className="block">
-              <span className="block text-[11px] uppercase tracking-[0.22em] text-foreground/55 mb-2">Phone <span className="text-terracotta">*</span></span>
-              <input required type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full border border-border bg-white px-4 py-3" placeholder="Mobile number" />
-            </label>
-          </div>
-          {error && <p className="text-sm text-destructive mt-4">{error}</p>}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button type="submit" disabled={submitting} className="rounded-none bg-palm text-sand-50 hover:bg-palm-700 h-12 px-7 text-sm uppercase tracking-[0.18em]">
-              {submitting ? 'Sending\u2026' : (magnetForCommunity(match.top.slug) ? 'Send me the guide' : 'Request introduction')}
-            </Button>
-            <Button type="button" onClick={arrivedViaLink ? restart : back} variant="ghost" className="rounded-none text-foreground/70 hover:text-palm">
-              <ArrowLeft size={14} className="mr-2" /> {arrivedViaLink ? 'Take my own quiz' : 'Adjust answers'}
-            </Button>
-          </div>
-          <p className="text-[11px] text-foreground/55 mt-4 leading-relaxed">
-            Your details go to this site&rsquo;s Collaborators as our <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a> explains.
-          </p>
-        </form>
+        <p className="text-xs text-foreground/55 mt-8 italic">
+          A match, not a recommendation to buy. Walk the community and verify what matters with a licensed California professional.
+        </p>
       </div>
+      {/* Phone: Kathy stays in reach on every scroll of the result */}
+        {k && (
+          <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-palm/95 backdrop-blur border-t border-gold/40 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <KathyStrip k={k} placement="quiz_result_bar" dark compact />
+          </div>
+        )}
+
+      </>
     );
   }
 
-  // ---- QUESTION ----
-  const progress = Math.round(((step + (currentAns ? 1 : 0)) / total) * 100);
+  // ---- QUESTION ------------------------------------------------------------
+  const answered = answers[q.id];
+  const hasImages = q.options.some((o) => o.image);
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-foreground/55">
-        <span>Question {step + 1} of {total}</span>
-        <span>{progress}%</span>
-      </div>
-      <div className="mt-2 h-px bg-border relative">
-        <div className="absolute inset-y-0 left-0 bg-gold transition-all duration-300" style={{ width: `${progress}%`, height: '2px', top: '-0.5px' }} />
+    <div ref={topRef} className="max-w-4xl mx-auto pb-28 sm:pb-0">
+      {/* Progress and back */}
+      <div className="flex items-center gap-4">
+        <button
+          type="button"
+          onClick={back}
+          aria-label="Back"
+          className="h-11 w-11 shrink-0 rounded-full border border-border bg-white text-palm flex items-center justify-center hover:border-palm transition"
+        >
+          <ArrowLeft size={18} />
+        </button>
+        <div className="flex-1">
+          <div className="flex justify-between text-[11px] uppercase tracking-[0.22em] text-foreground/55">
+            <span>{q.eyebrow}</span>
+            <span>{step + 1} of {total}</span>
+          </div>
+          <div className="mt-2 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${total}, minmax(0, 1fr))` }}>
+            {quizQuestions.map((x, i) => (
+              <div key={x.id} className="h-1.5 bg-border overflow-hidden rounded-full">
+                <div className={`h-full bg-gold transition-all duration-500 ${i < step || (i === step && picked) ? 'w-full' : i === step ? 'w-1/3' : 'w-0'}`} />
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
-      <h2 className="font-serif text-3xl md:text-4xl text-palm leading-tight mt-8">{currentQ.label}</h2>
+      <div key={q.id} className="quiz-fade">
+        <h1 className="font-serif text-palm text-balance text-3xl md:text-[2.6rem] leading-[1.1] mt-8 sm:mt-10">{q.label}</h1>
+        {q.note && <p className="text-sm text-foreground/60 mt-2">{q.note}</p>}
 
-      <div className="mt-8 space-y-3">
-        {currentQ.options.map((opt) => {
-          const selected = currentAns === opt.value;
-          return (
-            <button
-              key={opt.value}
-              onClick={() => pick(opt.value)}
-              className={`w-full text-left border px-5 py-4 transition-colors ${
-                selected
-                  ? 'border-palm bg-palm text-sand-50'
-                  : 'border-border bg-white hover:border-palm hover:bg-sand-50'
-              }`}
-            >
-              <div className="font-serif text-lg">{opt.label}</div>
-              <div className={`text-sm mt-1 ${selected ? 'text-sand-50/80' : 'text-foreground/65'}`}>{opt.detail}</div>
-            </button>
-          );
-        })}
+        <div className={`mt-7 grid gap-3 sm:gap-4 ${q.options.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2'} ${hasImages ? 'lg:grid-cols-4' : ''}`}>
+          {q.options.map((o) => {
+            const on = (picked || answered) === o.value;
+            const Icon = ICONS[o.icon];
+            if (o.image) {
+              return (
+                <button
+                  key={o.value}
+                  type="button"
+                  onClick={() => pick(o.value)}
+                  aria-pressed={on}
+                  className={`group relative text-left overflow-hidden aspect-[4/5] sm:aspect-[3/4] transition-all duration-200 active:scale-[0.98] ${on ? 'ring-[3px] ring-gold ring-offset-2 ring-offset-sand-50' : 'hover:-translate-y-0.5 hover:shadow-xl'}`}
+                >
+                  <img src={o.image} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-palm/95 via-palm/40 to-palm/0" />
+                  <AiCredit className="top-2 right-2.5 !text-[8px]" />
+                  {on && <span className="absolute top-2.5 left-2.5 h-7 w-7 rounded-full bg-gold text-palm flex items-center justify-center"><Check size={15} /></span>}
+                  <span className="absolute bottom-0 inset-x-0 p-3.5 sm:p-5">
+                    <span className="block font-serif text-white text-lg sm:text-xl leading-tight">{o.label}</span>
+                    <span className="block text-[12px] sm:text-[13px] text-sand-50/80 leading-snug mt-1">{o.detail}</span>
+                  </span>
+                </button>
+              );
+            }
+            return (
+              <button
+                key={o.value}
+                type="button"
+                onClick={() => pick(o.value)}
+                aria-pressed={on}
+                className={`relative text-left p-4 sm:p-6 min-h-[150px] sm:min-h-[180px] flex flex-col border transition-all duration-200 active:scale-[0.98] ${on ? 'bg-palm border-palm text-sand-50 shadow-xl' : 'bg-white border-border hover:border-palm hover:-translate-y-0.5 hover:shadow-lg'}`}
+              >
+                <span className={`h-12 w-12 rounded-full flex items-center justify-center ${on ? 'bg-gold text-palm' : 'bg-sand-100 text-terracotta-dark'}`}>
+                  {on ? <Check size={20} /> : Icon ? <Icon size={20} /> : null}
+                </span>
+                <span className={`block font-serif text-lg sm:text-xl leading-tight mt-auto pt-4 ${on ? 'text-white' : 'text-palm'}`}>{o.label}</span>
+                <span className={`block text-[12px] sm:text-[13px] leading-snug mt-1 ${on ? 'text-sand-50/80' : 'text-foreground/60'}`}>{o.detail}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {error && <p className="text-sm text-destructive mt-4">{error}</p>}
+      {scoring && <p className="text-sm text-foreground/60 mt-4">Finding your match&hellip;</p>}
 
-      {step > 0 && (
-        <div className="mt-8">
-          <Button onClick={back} variant="ghost" className="rounded-none text-foreground/70 hover:text-palm">
-            <ArrowLeft size={14} className="mr-2" /> Back
-          </Button>
+      {/* Collaborator in the fold (desktop) */}
+      <div className="hidden sm:block mt-10 border-t border-border pt-6">
+        <KathyStrip k={k} placement="quiz_question" />
+      </div>
+
+      {/* Phone: one-handed bar with back and Kathy */}
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-border px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center gap-3">
+          <button type="button" onClick={back} className="h-11 px-4 border border-border text-palm text-xs font-semibold uppercase tracking-[0.14em] inline-flex items-center gap-1.5 shrink-0">
+            <ArrowLeft size={15} /> Back
+          </button>
+          <KathyStrip k={k} placement="quiz_question_bar" compact className="flex-1 min-w-0" />
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -98,3 +98,10 @@
   .prose-editorial blockquote { @apply border-l-2 border-gold pl-6 my-8 font-serif text-xl text-palm italic; }
   .prose-editorial strong { @apply text-palm font-semibold; }
 }
+
+/* Community quiz (Dec 21, 2026) */
+@keyframes quiz-fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes quiz-zoom-in { from { transform: scale(1.08); } to { transform: scale(1); } }
+.quiz-fade { animation: quiz-fade-in 420ms cubic-bezier(.2,.7,.2,1) both; }
+.quiz-zoom { animation: quiz-zoom-in 1600ms cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .quiz-fade, .quiz-zoom { animation: none; } }

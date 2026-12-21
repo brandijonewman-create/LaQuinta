@@ -3,7 +3,7 @@ import { randomUUID } from 'crypto';
 import { readFile } from 'fs/promises';
 import pathLib from 'path';
 import { quizCollection, valuationCollection, leadCollection } from '@/lib/mongodb';
-import { scoreQuiz } from '@/lib/quiz-matcher';
+import { scoreQuiz, quizQuestions } from '@/lib/quiz-matcher';
 import { getMagnet } from '@/lib/lead-magnets';
 import { sendQuizLeadOwnerEmail, sendQuizLeadConfirmationEmail, sendCollaboratorApplicationEmail, sendContactWelcomeEmail, sendContactPartnerEmail, sendRealEstateLeadEmail } from '@/lib/email';
 import { rateLimit, maybePrune } from '@/lib/rate-limit';
@@ -162,22 +162,28 @@ async function handleQuizGate(request) {
     return json({ ok: true, honey: true, ...result });
   }
 
+  // Dec 21, 2026 redesign: three questions, no phone (name, email, where
+  // they are moving from). Older clients sent first and last name and a ZIP;
+  // both shapes still work.
   const firstName = cleanString(body?.firstName, 120);
   const lastName  = cleanString(body?.lastName, 120);
+  const fullName  = cleanString(body?.name, 200) || `${firstName} ${lastName}`.trim();
   const email     = cleanString(body?.email, 200);
-  const phone     = cleanString(body?.phone, 60); // optional
-  const zip       = cleanString(body?.zip, 15);
+  const phone     = cleanString(body?.phone, 60); // legacy only
+  const zip       = cleanString(body?.zip, 15);   // legacy only
+  const movingFrom = cleanString(body?.movingFrom, 200) || zip;
   const answers   = (body?.answers && typeof body.answers === 'object') ? body.answers : {};
 
-  if (!firstName) return err('Please add your first name.');
-  if (!lastName)  return err('Please add your last name.');
+  if (!fullName) return err('Please add your name.');
   if (!isEmail(email)) return err('Please add a valid email.');
-  if (!zip || !/^\d{5}(-\d{4})?$/.test(zip)) return err('Please add a valid U.S. ZIP code.');
+  if (!movingFrom) return err('Please tell us where you are moving from.');
 
   // Score first (deterministic, safe to precompute) so we can attach the
   // top match to the lead doc for at-a-glance triage in the admin table.
   const result = scoreQuiz(answers);
-  const fullName = `${firstName} ${lastName}`.trim();
+  const answerText = quizQuestions
+    .filter((q) => answers[q.id])
+    .map((q) => [q.label, q.options.find((o) => o.value === answers[q.id])?.label || answers[q.id]]);
 
   const submission = {
     id: randomUUID(),
@@ -189,10 +195,10 @@ async function handleQuizGate(request) {
     email,
     phone,
     subject: result?.top?.name || 'Community quiz',
-    message: `Quiz gate: matched to ${result?.top?.name || '-'}. Runners-up: ${(result?.runnersUp || []).map((r) => r.name).join(', ') || '-'}. ZIP: ${zip}.`,
+    message: `Quiz: matched to ${result?.top?.name || '-'}. Runners-up: ${(result?.runnersUp || []).map((r) => r.name).join(', ') || '-'}. Moving from: ${movingFrom}.`,
     // Full structured record
     payload: {
-      firstName, lastName, email, phone, zip,
+      name: fullName, firstName, lastName, email, phone, movingFrom, zip,
       match:      result?.top || null,
       runnersUp:  result?.runnersUp || [],
       answers,
@@ -206,9 +212,15 @@ async function handleQuizGate(request) {
     return err('Database error.', 500);
   }
 
+  // Straight to OWNER_EMAIL and the Real Estate Collaborator, awaited.
   const sent = await sendRealEstateLeadEmail({
     kind: 'community quiz', name: fullName, email, phone,
-    rows: [['Matched community', result?.top?.name], ['Runners-up', (result?.runnersUp || []).map((r) => r.name).join(', ')], ['ZIP', zip]],
+    rows: [
+      ['Matched community', result?.top?.name],
+      ['Runners-up', (result?.runnersUp || []).map((r) => r.name).join(', ')],
+      ['Moving from', movingFrom],
+      ...answerText,
+    ],
   }).catch((e) => ({ ok: false, error: e?.message }));
   console.log('[email/quiz-gate]', sent);
 
