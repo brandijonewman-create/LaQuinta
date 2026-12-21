@@ -198,6 +198,8 @@ function spotOk(s, main, profileSlugs) {
   if (n && (n.hasAttribute('data-fold-host') || containsMarker(n, profileSlugs))) return false;
   // Never split a heading from what follows it, or a label from its block.
   if (/^H[1-6]$/.test(s.after.tagName)) return false;
+  // Never wedged right under the page's hero.
+  if (s.after.matches('h1') || s.after.querySelector('h1')) return false;
   // Never right after a short label (an eyebrow like "FAQ" or "Map" over its heading).
   const ar = s.after.getBoundingClientRect();
   if (ar.height < 48 && (s.after.innerText || '').trim().length < 60) return false;
@@ -240,6 +242,14 @@ export default function FoldCollaborators({ config }) {
       host.setAttribute('data-collaborator', 'fold');
       host.className = config.hostClass || '';
       if (spot.grid) host.style.gridColumn = '1 / -1';
+      // A full-width section gets the spot in the page's content column, not on the edge.
+      if (spot.parent.getBoundingClientRect().width >= window.innerWidth * 0.95) {
+        host.style.maxWidth = '72rem';
+        host.style.marginLeft = 'auto';
+        host.style.marginRight = 'auto';
+        host.style.paddingLeft = '1.5rem';
+        host.style.paddingRight = '1.5rem';
+      }
       host.style.textTransform = 'none';
       host.style.letterSpacing = 'normal';
       host.style.textAlign = 'left';
