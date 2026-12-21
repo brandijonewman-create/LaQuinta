@@ -62,7 +62,7 @@ export default function RealtorInlineForm({ subject }) {
   const inputCls = 'mt-1 w-full border-b border-palm/30 bg-transparent py-2 text-palm focus:outline-none focus:border-gold transition-colors';
 
   return (
-    <aside id="ask-realtor-inline" className="not-prose my-12 bg-sand-100 border-2 border-gold p-5 sm:p-8 shadow-sm" aria-label={`Ask ${k.name}`}>
+    <aside id="ask-realtor-inline" className="not-prose my-12 scroll-mt-28 bg-sand-100 border-2 border-gold p-5 sm:p-8 shadow-sm" aria-label={`Ask ${k.name}`}>
       <div className="flex items-center gap-4">
         {k.photo ? (
           <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} loading="lazy"
