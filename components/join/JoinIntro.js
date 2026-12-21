@@ -59,7 +59,7 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-5">
             <Claim onClaim={onClaim} />
-            <span className="text-sm uppercase tracking-[0.18em] text-white/70">$79 a month &middot; one business per category</span>
+            <span className="text-sm uppercase tracking-[0.18em] text-white/70">One business per category</span>
           </div>
           <div className="mt-12"><Credit className="text-white/50" /></div>
         </div>
@@ -133,7 +133,7 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
       {/* What you get */}
       <section className="bg-palm text-white">
         <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-          <h2 className="font-serif text-3xl leading-tight md:text-5xl">What you get for $79 a month</h2>
+          <h2 className="font-serif text-3xl leading-tight md:text-5xl">What you get</h2>
           <ul className="mt-10 space-y-5 text-lg leading-relaxed text-white/90 md:text-xl">
             {[
               `Your category, closed to every competitor on ${site}`,

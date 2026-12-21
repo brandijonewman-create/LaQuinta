@@ -20,7 +20,7 @@ const STRIPE_ANNUAL = '/join?plan=annual';
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
   description:
-    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every lead in your category sent directly to you, and your name on every page and in every article, for $79 a month.',
+    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every lead in your category sent directly to you, and your name on every page and in every article.',
   alternates: { canonical: '/collaborators' },
   robots: { index: true, follow: true },
 };
@@ -36,7 +36,7 @@ const collaboratorFeatures = [
 const faqs = [
   {
     q: 'Who is a Collaborator?',
-    a: 'A local business that serves La Quinta golf community owners: lenders, insurance, builders, designers, landscapers, pool service, wealth advisors, dining, fitness and more. One business holds each category. You pay $79 a month or $790 a year.',
+    a: 'A local business that serves La Quinta golf community owners: lenders, insurance, builders, designers, landscapers, pool service, wealth advisors, dining, fitness and more. One business holds each category.',
   },
   {
     q: 'Can I cancel?',
@@ -76,14 +76,14 @@ export default function CollaboratorsPage() {
       <PageHero
         eyebrow="For Businesses"
         title="Reach La Quinta's golf community owners."
-        subtitle={`${site.name} is read by buyers and owners across La Quinta's private clubs and gated communities. One business per category, $79 a month.`}
+        subtitle={`${site.name} is read by buyers and owners across La Quinta's private clubs and gated communities. One business per category.`}
       >
         <div className="flex flex-wrap gap-3">
           <a
             href={STRIPE_MONTHLY}
             className="inline-flex items-center px-6 py-3 bg-gold text-palm font-semibold text-sm uppercase tracking-[0.14em] hover:bg-gold/90"
           >
-            Become a Collaborator, $79 a month
+            Become a Collaborator
           </a>
           <a
             href="#plans"
