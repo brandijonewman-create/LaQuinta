@@ -65,7 +65,7 @@ export default function CollaboratorProfilePage({ params }) {
       <JsonLd data={profileSchema(p)} />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', url: '/' }, { name: p.name, url: `/${p.slug}` }])} />
 
-      <section className="bg-palm text-sand-50">
+      <section className="bg-palm text-sand-50 border-t-2 border-gold mt-[65px] lg:mt-[81px]">
         <div className="container py-16 lg:py-24 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-4 flex justify-center">
             <div className="rounded-full bg-gradient-to-br from-gold to-gold/60 p-1.5 shadow-2xl">
