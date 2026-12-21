@@ -18,12 +18,26 @@
 import Link from 'next/link';
 import { realtorContact } from '@/components/blog/realtor-contact';
 import OpenSeat from '@/components/blog/open-seat';
+import { Tag, Users, Lightbulb } from 'lucide-react';
 
-function Item({ label, children }) {
+// Every brief value starts with a capital letter (Brandi Jo, Dec 21, 2026:
+// "these not capitalized and no icons, it doesn't read well"). Fixed here so
+// every article reads right without touching frontmatter.
+function cap(v) {
+  if (typeof v !== 'string') return v;
+  const i = v.search(/\S/);
+  if (i < 0) return v;
+  return v.slice(0, i) + v.charAt(i).toUpperCase() + v.slice(i + 1);
+}
+
+function Item({ label, icon: Icon, children }) {
   return (
     <div className="border-t-2 border-terracotta pt-3">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">{label}</p>
-      <p className="text-[15px] leading-relaxed text-sand-50">{children}</p>
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">
+        {Icon && <Icon className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={2.25} aria-hidden="true" />}
+        {label}
+      </p>
+      <p className="text-[15px] leading-relaxed text-sand-50">{cap(children)}</p>
     </div>
   );
 }
@@ -64,30 +78,33 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
             </div>
           )}
           <div className="space-y-1.5 text-[14px] leading-relaxed mb-5">
-            {brief.fits && <p><span className="font-semibold text-terracotta">Fits:</span> {brief.fits}</p>}
-            {brief.knowFirst && <p><span className="font-semibold text-terracotta">Know first:</span> {brief.knowFirst}</p>}
+            {brief.fits && <p><span className="font-semibold text-terracotta">Fits:</span> {cap(brief.fits)}</p>}
+            {brief.knowFirst && <p><span className="font-semibold text-terracotta">Know first:</span> {cap(brief.knowFirst)}</p>}
           </div>
         </>
       ) : (
         <>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">The answer</p>
-          <p className="font-serif text-2xl sm:text-3xl leading-snug text-white mb-7">{brief.answer}</p>
+          <p className="font-serif text-2xl sm:text-3xl leading-snug text-white mb-7">{cap(brief.answer)}</p>
           {Array.isArray(brief.points) ? (
             brief.points.length > 0 && (
               <>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">Know this first</p>
+                <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">
+                  <Lightbulb className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={2.25} aria-hidden="true" />
+                  Know this first
+                </p>
                 <ul className="space-y-2 mb-7 text-[15px] leading-relaxed text-sand-50/90">
                   {brief.points.map((t, i) => (
-                    <li key={i} className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-terracotta flex-shrink-0" aria-hidden="true" /><span>{t}</span></li>
+                    <li key={i} className="flex gap-2.5"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-terracotta flex-shrink-0" aria-hidden="true" /><span>{cap(t)}</span></li>
                   ))}
                 </ul>
               </>
             )
           ) : (
             <div className="grid gap-6 sm:grid-cols-3 mb-7">
-              {brief.costs && <Item label="What it costs">{brief.costs}</Item>}
-              {brief.fits && <Item label="Who it fits">{brief.fits}</Item>}
-              {brief.knowFirst && <Item label="Know this first">{brief.knowFirst}</Item>}
+              {brief.costs && <Item label="What it costs" icon={Tag}>{brief.costs}</Item>}
+              {brief.fits && <Item label="Who it fits" icon={Users}>{brief.fits}</Item>}
+              {brief.knowFirst && <Item label="Know this first" icon={Lightbulb}>{brief.knowFirst}</Item>}
             </div>
           )}
         </>
