@@ -375,19 +375,20 @@ export default function QuizClient({ communityMeta = {} }) {
     return (
       <section ref={topRef} className="relative min-h-[100svh] w-full overflow-hidden flex items-end">
         <img src={INTRO_IMAGE} alt="A desert golf green beside a lake at sunset, with palms and the Santa Rosa Mountains behind" className="absolute inset-0 w-full h-full object-cover quiz-zoom" />
-        <div className="absolute inset-0 bg-gradient-to-t from-palm via-palm/60 to-palm/10" />
-        <div className="absolute inset-0 bg-gradient-to-r from-palm/70 via-palm/20 to-transparent hidden lg:block" />
-        <AiCredit className="bottom-3 right-4" />
+        <div className="absolute inset-0 bg-gradient-to-t from-palm/80 via-palm/25 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-palm/45 via-transparent to-transparent hidden lg:block" />
+        <div className="absolute inset-x-0 bottom-0 h-1.5 bg-gold z-10" />
+        <AiCredit className="bottom-5 right-4" />
         <div className="relative w-full container pt-40 pb-14 lg:pb-20 quiz-fade">
           <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
             <div>
-              <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.32em] text-gold">
-                <span className="h-px w-10 bg-gold" />Community match
+              <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.32em] text-white [text-shadow:_0_1px_8px_rgba(6,40,64,0.8)]">
+                <span className="h-0.5 w-10 bg-gold" />Community match
               </div>
-              <h1 className="font-serif text-white text-balance text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] mt-5">
+              <h1 className="font-serif text-white text-balance text-[2.6rem] sm:text-6xl lg:text-7xl leading-[1.02] mt-5 [text-shadow:_0_2px_18px_rgba(6,40,64,0.55)]">
                 Find your {MARKET} golf community.
               </h1>
-              <p className="text-sand-50/85 text-lg sm:text-xl mt-6 leading-relaxed max-w-xl">
+              <p className="text-white text-lg sm:text-xl mt-6 leading-relaxed max-w-xl [text-shadow:_0_1px_10px_rgba(6,40,64,0.7)]">
                 Six questions on how you play and how you want to live. Your match from {Object.keys(communityMeta).length || 28} {MARKET} communities.
               </p>
               <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -398,9 +399,9 @@ export default function QuizClient({ communityMeta = {} }) {
                 >
                   Start the quiz <ArrowRight size={17} />
                 </button>
-                <span className="text-sm text-sand-50/70">About one minute.</span>
+                <span className="text-sm text-white [text-shadow:_0_1px_8px_rgba(6,40,64,0.8)]">About one minute.</span>
               </div>
-              <ul className="mt-8 hidden sm:flex flex-wrap gap-x-6 gap-y-2 text-[12px] uppercase tracking-[0.18em] text-sand-50/75">
+              <ul className="mt-8 hidden sm:flex flex-wrap gap-x-6 gap-y-2 text-[12px] uppercase tracking-[0.18em] text-white [text-shadow:_0_1px_8px_rgba(6,40,64,0.8)]">
                 {quizQuestions.map((x) => (
                   <li key={x.id} className="flex items-center gap-2"><Check size={13} className="text-gold" />{x.eyebrow}</li>
                 ))}

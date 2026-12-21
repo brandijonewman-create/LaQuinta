@@ -25,7 +25,7 @@ function communityMeta() {
 
 export default function QuizPage() {
   return (
-    <section className="bg-sand-50 min-h-[100svh]">
+    <section className="bg-sand-50">
       <QuizClient communityMeta={communityMeta()} />
     </section>
   );
