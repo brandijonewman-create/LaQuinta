@@ -34,7 +34,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
             <Point accent>Every buying, selling and renting contact, sent to you</Point>
             <Point accent>&ldquo;See Homes for Sale&rdquo; opens your own IDX search</Point>
             <Point accent>Your name and link on every page and in every article</Point>
-            <Point accent>Complimentary through December 31, 2027, then $199 a month. One realtor per site.</Point>
+            <Point accent>Complimentary through December 31, 2027, then $79 a month. One realtor per site.</Point>
           </ul>
           <Link
             href="/join/realtor"
