@@ -1,18 +1,18 @@
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { getProfile } from '@/lib/collaborator-profiles';
 
-// Collaborators section DEACTIVATED.
-// These detail routes intentionally return 404 and none are pre-rendered.
-// The underlying data (lib/collaborators) and UI components are left in
-// place so the section can be re-enabled later by restoring this file.
-
-export function generateStaticParams() {
-  return [];
-}
+// Old /collaborators/[slug] addresses move to the Collaborator's root profile
+// page (Brandi Jo, Dec 21, 2026: /kathy-schowe, no folder). Anything else is
+// not a page. Ridgemont stays out.
+// Rendered on request so the 308 carries a Location header.
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 };
 
-export default function CollaboratorPage() {
-  notFound();
+export default function CollaboratorRedirect({ params }) {
+  const p = getProfile(params.slug);
+  if (!p) notFound();
+  permanentRedirect(`/${p.slug}`);
 }

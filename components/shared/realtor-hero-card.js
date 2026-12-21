@@ -42,7 +42,7 @@ export default function RealtorHeroCard({ tone = 'dark', stacked = false, placem
         )}
         <div className="min-w-0">
           <div className="text-[10px] uppercase tracking-[0.26em] text-gold">Your La Quinta realtor</div>
-          <div className={`font-serif text-xl leading-tight mt-1 ${dark ? 'text-white' : 'text-palm'}`}>{k.name}</div>
+          <a href="/kathy-schowe" onClick={() => track('profile', placement)} className={`block font-serif text-xl leading-tight mt-1 hover:underline underline-offset-4 ${dark ? 'text-white' : 'text-palm'}`}>{k.name}</a>
           <p className={`text-sm leading-snug mt-1 ${dark ? 'text-sand-50/85' : 'text-foreground/75'}`}>
             La Quinta Country Club member since 2000. Selling La Quinta golf homes since 2007.
           </p>
