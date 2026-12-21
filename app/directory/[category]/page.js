@@ -1,5 +1,6 @@
-import { SiteFoldSpot } from '@/components/fold-collaborators-site';
-import { foldData } from '@/lib/fold-collaborators';
+import CategorySeat from '@/components/directory/category-seat';
+import RealtorHeroCard from '@/components/shared/realtor-hero-card';
+import { isRealtorCategory, seatFor } from '@/lib/directory-seats';
 import Link from 'next/link';
 import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import { notFound } from 'next/navigation';
@@ -88,7 +89,9 @@ export default function DirectoryCategoryPage({ params }) {
             {listings.length} {listings.length === 1 ? 'business' : 'businesses'} serving La Quinta golf community homeowners, from each business&rsquo;s own Google profile, checked {updatedLabel()}.
           </p>
           {/* This category's Collaborator on the first screen (Brandi Jo, Dec 21, 2026: every fold). */}
-          <div className="max-w-2xl"><SiteFoldSpot data={foldData} category={c.slug} variant="line" /></div>
+          {isRealtorCategory(c.slug)
+            ? <div className="mt-8"><RealtorHeroCard tone="light" placement="directory" /></div>
+            : <CategorySeat seat={seatFor(c.slug)} />}
         </div>
       </section>
 
