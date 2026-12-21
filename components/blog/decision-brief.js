@@ -32,8 +32,8 @@ function cap(v) {
 
 function Item({ label, icon: Icon, children }) {
   return (
-    <div className="border-t-2 border-terracotta pt-3">
-      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">
+    <div className="border-t-2 border-terracotta pt-4">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-2.5">
         {Icon && <Icon className="h-3.5 w-3.5 flex-shrink-0" strokeWidth={2.25} aria-hidden="true" />}
         {label}
       </p>
@@ -53,6 +53,10 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
   // Kathy only on real estate articles (Brandi Jo, Dec 19, 2026).
   const k = showRealtor ? realtorContact(brief) : null;
   const v2 = Boolean(brief.join);
+  // Columns match the items present, so two items get half the width each
+  // (Brandi Jo, Dec 21, 2026: "spread that out a little bit").
+  const itemCount = [brief.costs, brief.fits, brief.knowFirst].filter(Boolean).length;
+  const itemCols = itemCount === 3 ? 'sm:grid-cols-3' : itemCount === 2 ? 'sm:grid-cols-2' : '';
 
   return (
     <section id="decision-brief" aria-label="The Decision Brief" className="not-prose mt-10 bg-palm text-sand-50 rounded-lg px-5 py-6 sm:px-8 sm:py-8 shadow-[0_18px_40px_rgba(6,40,64,0.18)]">
@@ -85,7 +89,7 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
       ) : (
         <>
           <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5">The answer</p>
-          <p className="font-serif text-2xl sm:text-3xl leading-snug text-white mb-7">{cap(brief.answer)}</p>
+          <p className="font-serif text-2xl sm:text-3xl leading-snug text-white mb-9">{cap(brief.answer)}</p>
           {Array.isArray(brief.points) ? (
             brief.points.length > 0 && (
               <>
@@ -101,7 +105,7 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
               </>
             )
           ) : (
-            <div className="grid gap-6 sm:grid-cols-3 mb-7">
+            <div className={`grid gap-8 sm:gap-10 mb-9 ${itemCols}`}>
               {brief.costs && <Item label="What it costs" icon={Tag}>{brief.costs}</Item>}
               {brief.fits && <Item label="Who it fits" icon={Users}>{brief.fits}</Item>}
               {brief.knowFirst && <Item label="Know this first" icon={Lightbulb}>{brief.knowFirst}</Item>}
