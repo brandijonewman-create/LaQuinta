@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
@@ -16,14 +17,14 @@ export function generateMetadata({ params }) {
   if (!page) return {};
   return {
     title: { absolute: page.metaTitle || page.title },
-    description: page.metaDescription,
+    description: clampDescription(page.metaDescription),
     alternates: { canonical: `/lifestyle/${params.slug}` },
-    openGraph: {
+    openGraph: ogFor(`/lifestyle/${params.slug}`, {
       title: page.metaTitle || page.title,
       description: page.metaDescription,
-      images: page.heroImage ? [page.heroImage] : [],
+      image: page.heroImage,
       type: 'article',
-    },
+    }),
   };
 }
 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ListingLogo from '@/components/shared/listing-logo';
@@ -19,10 +20,12 @@ export function generateMetadata({ params }) {
   const c = getCategory(params.category);
   if (!c) return {};
   const title = `${c.name} in La Quinta`;
+  const description = clampDescription(`${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and websites from each business's own Google profile.`);
   return {
-    title,
-    description: `${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and websites from each business's own Google profile.`,
+    title: fitTitle(title),
+    description,
     alternates: { canonical: `/directory/${c.slug}` },
+    openGraph: ogFor(`/directory/${c.slug}`, { title, description }),
     robots: { index: true, follow: true },
   };
 }
