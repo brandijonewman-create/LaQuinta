@@ -97,7 +97,7 @@ export default function CollaboratorProfilePage({ params }) {
               )}
               {tel && (
                 <a href={`sms:${tel}`} className={btnLine}>
-                  <MessageSquare size={14} /> Text {p.firstName || p.name}
+                  <MessageSquare size={14} /> Text{p.firstName ? ` ${p.firstName}` : ''}
                 </a>
               )}
               {p.website && (
