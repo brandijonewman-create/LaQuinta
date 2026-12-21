@@ -12,7 +12,7 @@ const API_HOST = 'https://scottsdalegolflifestyle.com';
 // The Real Estate Collaborator (Kathy Schowe) is listed first on every page
 // and in every article. Her seat is complimentary, so it never shows in Stripe.
 const REALTOR = partner.status === 'signed' && partner.signed
-  ? [{ business: partner.signed.name, category: 'Real Estate Collaborator', url: partner.signed.website || partner.signed.agentPage }]
+  ? [{ business: partner.signed.name, category: 'Real Estate Collaborator', url: '/kathy-schowe', internal: true }]
   : [];
 
 export default function LocalExperts({ market, siteName, variant = 'footer' }) {
@@ -34,7 +34,7 @@ export default function LocalExperts({ market, siteName, variant = 'footer' }) {
   const items = list.map((c) => (
     <li key={`${c.category}-${c.business}`} className={variant === 'article' ? 'text-ink' : ''}>
       {c.url ? (
-        <a href={c.url} rel="sponsored noopener" target="_blank" className="font-semibold underline underline-offset-4 hover:opacity-80">{c.business}</a>
+        <a href={c.url} {...(c.internal ? {} : { rel: 'sponsored noopener', target: '_blank' })} className="font-semibold underline underline-offset-4 hover:opacity-80">{c.business}</a>
       ) : (
         <span className="font-semibold">{c.business}</span>
       )}

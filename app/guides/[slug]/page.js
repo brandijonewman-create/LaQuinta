@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { clampDescription, ogFor, fitTitle } from '@/lib/meta-utils';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
+import { linkCollaborators } from '@/lib/collaborator-profiles';
 import remarkGfm from 'remark-gfm';
 import PageHero from '@/components/shared/page-hero';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
@@ -123,7 +124,7 @@ export default function GuidePage({ params }) {
           )}
 
           <article className="prose-editorial mt-10">
-            <MDXRemote source={guide.content} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+            <MDXRemote source={linkCollaborators(guide.content)} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
           </article>
         </LeadGate>
       </section>

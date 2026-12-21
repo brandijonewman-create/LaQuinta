@@ -120,7 +120,7 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
                 <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-14 h-14 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
               ) : null}
               <div className="min-w-0">
-                <p className="text-white font-semibold text-[15px] leading-tight">{k.name}</p>
+                <p className="text-white font-semibold text-[15px] leading-tight"><a href="/kathy-schowe" className="hover:underline underline-offset-4">{k.name}</a></p>
                 <p className="text-sand-50/75 text-[12px] leading-snug">La Quinta realtor · {k.brokerage}</p>
               </div>
             </div>
