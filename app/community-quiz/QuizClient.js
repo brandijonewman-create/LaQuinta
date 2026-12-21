@@ -380,7 +380,7 @@ export default function QuizClient({ communityMeta = {} }) {
         <div className="absolute inset-x-0 bottom-0 h-1.5 bg-gold z-10" />
         <AiCredit className="bottom-5 right-4" />
         <div className="relative w-full container pt-40 pb-14 lg:pb-20 quiz-fade">
-          <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 items-end">
+          <div className="grid lg:grid-cols-[1.1fr_1fr] gap-10 items-end">
             <div>
               <div className="flex items-center gap-4 text-[11px] uppercase tracking-[0.32em] text-white [text-shadow:_0_1px_8px_rgba(0,0,0,0.8)]">
                 <span className="h-0.5 w-10 bg-gold" />Community match
@@ -408,19 +408,19 @@ export default function QuizClient({ communityMeta = {} }) {
               </ul>
             </div>
             {k && (
-              <div className="bg-black/35 backdrop-blur-md border border-white/20 p-6 sm:p-8">
+              <div className="bg-black/35 backdrop-blur-md border border-white/20 p-6 sm:p-10">
                 <div className="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-white font-semibold">{MARKET} Real Estate Collaborator</div>
-                <div className="mt-5 flex items-center gap-5">
-                  <Portrait k={k} size="h-24 w-24 sm:h-32 sm:w-32" />
+                <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-6">
+                  <Portrait k={k} size="h-36 w-36 sm:h-44 sm:w-44 ring-4" />
                   <div className="min-w-0">
                     <Link
                       href={k.profile}
                       onClick={() => track('profile', 'quiz_intro')}
-                      className="font-serif text-3xl sm:text-4xl leading-tight text-white hover:underline underline-offset-4 [text-shadow:_0_1px_8px_rgba(0,0,0,0.6)]"
+                      className="font-serif text-4xl sm:text-5xl leading-tight text-white hover:underline underline-offset-4 [text-shadow:_0_1px_8px_rgba(0,0,0,0.6)]"
                     >
                       {k.name}
                     </Link>
-                    <p className="text-sm text-white/85 mt-1">{k.brokerage}</p>
+                    <p className="text-base text-white/90 mt-2">{k.brokerage}</p>
                   </div>
                 </div>
                 <p className="text-base text-white/90 mt-5 leading-relaxed">
