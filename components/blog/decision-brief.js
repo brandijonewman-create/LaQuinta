@@ -115,27 +115,31 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
       )}
 
       {k?.sms && (
-        <div className="grid gap-3 sm:grid-cols-2 sm:items-start">
-          <div>
+        <div className={`grid gap-4 ${brief.checklist ? 'sm:grid-cols-2 sm:items-start' : ''}`}>
+          {/* Without a checklist, Kathy fills the full width: face and name on the left,
+              ask and phone on the right, bigger (Brandi Jo, Dec 21, 2026). */}
+          <div className={brief.checklist ? '' : 'md:flex md:items-center md:justify-between md:gap-8'}>
             {/* Kathy's face inside the brief, on every screen size (Brandi Jo, Dec 19, 2026). */}
-            <div className="flex items-center gap-3 mb-3">
+            <div className={`flex items-center gap-4 mb-4 ${brief.checklist ? '' : 'md:mb-0'}`}>
               {k.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-14 h-14 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
+                <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
               ) : null}
               <div className="min-w-0">
-                <p className="text-white font-semibold text-[15px] leading-tight">{k.name}</p>
-                <p className="text-sand-50/75 text-[12px] leading-snug">La Quinta realtor · {k.brokerage}</p>
+                <p className="font-serif text-white text-2xl sm:text-[28px] leading-tight">{k.name}</p>
+                <p className="text-sand-50/75 text-[14px] leading-snug mt-1">La Quinta realtor · {k.brokerage}</p>
               </div>
             </div>
             <a href={k.sms} className="md:hidden block text-center bg-terracotta hover:bg-terracotta-dark text-palm font-bold text-base px-4 py-3.5 rounded-md">
               Ask {k.first} {v2 ? 'the all-in cost' : 'now'}
             </a>
             <p className="md:hidden mt-2 text-center text-[12px] text-sand-50/75">Opens a text to {k.name}</p>
-            <p className="hidden md:block text-white text-[15px] leading-snug">
-              Ask {k.name} {v2 ? 'the all-in cost' : `about ${k.topic}`}:{' '}
-              <a href={k.tel} className="font-semibold text-terracotta hover:text-white whitespace-nowrap">{k.phone}</a>
-            </p>
+            <div className={`hidden md:block ${brief.checklist ? '' : 'md:text-right flex-shrink-0'}`}>
+              <p className="text-sand-50/85 text-[15px] leading-snug">
+                Ask {k.name} {v2 ? 'the all-in cost' : `about ${k.topic}`}
+              </p>
+              <a href={k.tel} className="inline-block mt-1 font-serif text-2xl text-terracotta hover:text-white whitespace-nowrap">{k.phone}</a>
+            </div>
           </div>
           {brief.checklist && (
             <Link href={brief.checklist} className="block text-center border-[1.5px] border-terracotta text-white font-semibold text-[14px] px-4 py-3 rounded-md hover:bg-palm-700">
