@@ -1,5 +1,6 @@
 // The /join sales copy, every site (Brandi Jo, Dec 19, 2026, line by line).
 // Source: claude/drafts/join-page-copy-2026-12-19.md in the network project.
+// Dec 20, 2026: the seat and the form in the hero, "What you get" next, then the approved copy.
 // Layout (Dec 19, 2026): golden-hour hero, the realtor who chose the site,
 // the AI section beside a club image, the Publisher with her photo, and the
 // offer on a navy band. Every word is the approved copy.
@@ -25,7 +26,7 @@ function Check() {
   );
 }
 
-export default function JoinIntro({ marketName, realtor = null }) {
+export default function JoinIntro({ marketName, realtor = null, headline, claim = null }) {
   const site = `${marketName} Golf Lifestyle`;
   return (
     <div>
@@ -35,18 +36,12 @@ export default function JoinIntro({ marketName, realtor = null }) {
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-palm/50 via-palm/70 to-palm" />
         <div className="mx-auto max-w-3xl px-4 pb-16 pt-20 md:pb-24 md:pt-28">
           <p className="text-xs uppercase tracking-[0.28em] text-gold">Founding Collaborator</p>
-          <h1 className="mt-5 font-serif text-5xl leading-[1.05] md:text-7xl">Be the answer your next client finds.</h1>
-          <p className="mt-6 font-serif text-2xl leading-snug text-sand-100 md:text-3xl">
-            Your name on every page. Every lead in your category, straight to you.
+          <h1 className="mt-5 font-serif text-4xl leading-[1.05] md:text-6xl">{headline || 'Be the answer your next client finds.'}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
+            One business per category. Every lead in your category goes straight to you, and your name sits on every page
+            and in every article. $199 a month or $1,990 a year, with your founding rate locked for as long as you stay.
           </p>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
-            Golf Lifestyle Network is a technology company built by a golfer, entrepreneur and real estate investor. We find the
-            questions people ask Google and ChatGPT about living the golf lifestyle in {marketName}, answer them, and send every
-            person who asks about your category directly to you.
-          </p>
-          <a href="#open-categories" className="mt-10 inline-flex rounded-full bg-gold px-8 py-4 text-sm font-semibold uppercase tracking-wider text-palm hover:bg-gold-dark">
-            See Open Categories
-          </a>
+          {claim}
           <div className="mt-12"><Credit className="text-white/50" /></div>
         </div>
       </section>
@@ -69,6 +64,36 @@ export default function JoinIntro({ marketName, realtor = null }) {
           </div>
         </section>
       )}
+
+      {/* What you get */}
+      <section className="bg-palm text-white">
+        <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
+          <h2 className="font-serif text-3xl leading-tight md:text-5xl">What you get for $199 a month</h2>
+          <ul className="mt-10 space-y-5 text-lg leading-relaxed text-white/90 md:text-xl">
+            {[
+              `Your category, closed to every competitor on ${site}`,
+              'Every lead in your category, sent directly to you the moment it arrives',
+              'Your name and link on every page of the site',
+              'Your name in every article we publish, each one built for Google and AI answers',
+              'Your founding rate, locked for life',
+            ].map((t) => (
+              <li key={t} className="flex gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0">
+                <Check />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <section className="bg-sand-50">
+        <div className="mx-auto max-w-3xl px-4 pt-16 md:pt-24">
+          <p className="text-lg leading-relaxed text-ink/80">
+            Golf Lifestyle Network is a technology company built by a golfer, entrepreneur and real estate investor. We find the
+            questions people ask Google and ChatGPT about living the golf lifestyle in {marketName}, answer them, and send every
+            person who asks about your category directly to you.
+          </p>
+        </div>
+      </section>
 
       {/* Your next client is asking AI right now */}
       <section className="bg-sand-50">
@@ -114,26 +139,6 @@ export default function JoinIntro({ marketName, realtor = null }) {
         </div>
       </section>
 
-      {/* What you get */}
-      <section className="bg-palm text-white">
-        <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-          <h2 className="font-serif text-3xl leading-tight md:text-5xl">What you get for $199 a month</h2>
-          <ul className="mt-10 space-y-5 text-lg leading-relaxed text-white/90 md:text-xl">
-            {[
-              `Your category, closed to every competitor on ${site}`,
-              'Every lead in your category, sent directly to you the moment it arrives',
-              'Your name and link on every page of the site',
-              'Your name in every article we publish, each one built for Google and AI answers',
-              'Your founding rate, locked for life',
-            ].map((t) => (
-              <li key={t} className="flex gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0">
-                <Check />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </div>
   );
 }
