@@ -242,7 +242,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
     {step === 'profile' && !formInView && (
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-palm/95 px-4 py-3 text-white shadow-2xl backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
-          <p className="text-sm leading-snug md:text-base"><span className="font-semibold text-gold">$79 a month.</span> One business per category<span className="hidden sm:inline"> on {marketName} Golf Lifestyle</span>.</p>
+          <p className="text-sm leading-snug md:text-base">One business per category<span className="hidden sm:inline"> on {marketName} Golf Lifestyle</span>.</p>
           <a href="#open-categories" className="shrink-0 rounded-full bg-gold px-5 py-3 text-xs font-semibold uppercase tracking-wider text-palm hover:bg-gold-dark md:px-7 md:text-sm">
             Claim Your Category
           </a>
