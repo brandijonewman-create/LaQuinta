@@ -198,6 +198,15 @@ function spotOk(s, main, profileSlugs) {
   if (n && (n.hasAttribute('data-fold-host') || containsMarker(n, profileSlugs))) return false;
   // Never split a heading from what follows it, or a label from its block.
   if (/^H[1-6]$/.test(s.after.tagName)) return false;
+  // Never right after a short label (an eyebrow like "FAQ" or "Map" over its heading).
+  const ar = s.after.getBoundingClientRect();
+  if (ar.height < 48 && (s.after.innerText || '').trim().length < 60) return false;
+  // Never between the questions of an accordion.
+  const acc = (el) => el && (el.matches('details,summary,[aria-expanded]') || el.querySelector('details,summary,[aria-expanded]'));
+  if (acc(s.after) && acc(s.after.nextElementSibling)) return false;
+  // Never between a section's intro and its form.
+  const box = s.after.closest('section') || s.parent;
+  if ([...box.querySelectorAll('form,input,textarea,select')].some((f) => f.getBoundingClientRect().top >= ar.bottom - 1)) return false;
   const lastText = s.after.lastElementChild;
   if (lastText && /^H[1-6]$/.test(lastText.tagName) && !s.after.querySelector('p')) return false;
   const dark = onDark(s.parent, main);
