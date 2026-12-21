@@ -57,7 +57,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
           <Point>Your name and link on every page and in every article</Point>
         </ul>
         <p className="mt-4 text-sm">
-          <span className="font-semibold text-palm">$199 a month</span>{' '}
+          <span className="font-semibold text-palm">$79 a month</span>{' '}
           <span className="text-foreground/65">founding rate, locked for life while you stay</span>
         </p>
         <Link

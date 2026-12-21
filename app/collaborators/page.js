@@ -8,7 +8,7 @@ import { partner, partnerIsSigned } from '@/lib/exclusive-partner';
 const realtorHeld = partnerIsSigned();
 
 // Collaborators: the network offer (hub, Dec 4, 2026).
-// Free Listing $0. Founding Collaborator $199 a month or $1,990 a year, one per
+// Free Listing $0. Founding Collaborator $79 a month or $790 a year, one per
 // category, paid through Stripe payment links (market la-quinta, tier collaborator).
 // The realtor is the Real Estate Collaborator at the same price, one per domain.
 // Every buy button opens Stripe checkout directly. No application step
@@ -20,7 +20,7 @@ const STRIPE_ANNUAL = '/join?plan=annual';
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
   description:
-    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every lead in your category sent directly to you, and your name on every page and in every article, for $199 a month.',
+    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every lead in your category sent directly to you, and your name on every page and in every article, for $79 a month.',
   alternates: { canonical: '/collaborators' },
   robots: { index: true, follow: true },
 };
@@ -36,7 +36,7 @@ const collaboratorFeatures = [
 const faqs = [
   {
     q: 'Who is a Collaborator?',
-    a: 'A local business that serves La Quinta golf community owners: lenders, insurance, builders, designers, landscapers, pool service, wealth advisors, dining, fitness and more. One business holds each category. You pay $199 a month or $1,990 a year.',
+    a: 'A local business that serves La Quinta golf community owners: lenders, insurance, builders, designers, landscapers, pool service, wealth advisors, dining, fitness and more. One business holds each category. You pay $79 a month or $790 a year.',
   },
   {
     q: 'Can I cancel?',
@@ -76,14 +76,14 @@ export default function CollaboratorsPage() {
       <PageHero
         eyebrow="For Businesses"
         title="Reach La Quinta's golf community owners."
-        subtitle={`${site.name} is read by buyers and owners across La Quinta's private clubs and gated communities. One business per category, $199 a month.`}
+        subtitle={`${site.name} is read by buyers and owners across La Quinta's private clubs and gated communities. One business per category, $79 a month.`}
       >
         <div className="flex flex-wrap gap-3">
           <a
             href={STRIPE_MONTHLY}
             className="inline-flex items-center px-6 py-3 bg-gold text-palm font-semibold text-sm uppercase tracking-[0.14em] hover:bg-gold/90"
           >
-            Become a Collaborator, $199 a month
+            Become a Collaborator, $79 a month
           </a>
           <a
             href="#plans"
@@ -116,9 +116,9 @@ export default function CollaboratorsPage() {
           <div className="border-2 border-gold bg-sand-50 p-8 flex flex-col">
             <div className="editorial-eyebrow">Founding Collaborator</div>
             <div className="font-serif text-4xl text-palm mt-4">
-              $199<span className="text-lg text-foreground/60"> a month</span>
+              $79<span className="text-lg text-foreground/60"> a month</span>
             </div>
-            <p className="text-sm text-foreground/60 mt-1">Or $1,990 a year, two months free</p>
+            <p className="text-sm text-foreground/60 mt-1">Or $790 a year, two months free</p>
             <ul className="mt-6 space-y-2 text-foreground/80 text-sm flex-1">
               {collaboratorFeatures.map((f) => (
                 <li key={f} className="flex gap-2">
