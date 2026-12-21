@@ -118,15 +118,15 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
         <div className={`grid gap-4 ${brief.checklist ? 'sm:grid-cols-2 sm:items-start' : ''}`}>
           {/* Without a checklist, Kathy fills the full width: face and name on the left,
               ask and phone on the right, bigger (Brandi Jo, Dec 21, 2026). */}
-          <div className={brief.checklist ? '' : 'md:flex md:items-center md:justify-between md:gap-8'}>
+          <div className={brief.checklist ? '' : 'md:grid md:grid-cols-2 md:items-center md:gap-6'}>
             {/* Kathy's face inside the brief, on every screen size (Brandi Jo, Dec 19, 2026). */}
-            <div className={`flex items-center gap-4 mb-4 ${brief.checklist ? '' : 'md:mb-0'}`}>
+            <div className={`flex items-center gap-4 mb-4 min-w-0 ${brief.checklist ? '' : 'md:mb-0'}`}>
               {k.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
+                <img src={k.photo} alt={`${k.name}, ${k.brokerage}`} className="w-20 h-20 rounded-full object-cover object-top flex-shrink-0 ring-2 ring-terracotta" />
               ) : null}
               <div className="min-w-0">
-                <p className="font-serif text-white text-2xl sm:text-[28px] leading-tight"><a href="/kathy-schowe" className="hover:underline underline-offset-4">{k.name}</a></p>
+                <p className="font-serif text-white text-2xl leading-tight whitespace-nowrap"><a href="/kathy-schowe" className="hover:underline underline-offset-4">{k.name}</a></p>
                 <p className="text-sand-50/75 text-[14px] leading-snug mt-1">La Quinta realtor · {k.brokerage}</p>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function DecisionBrief({ brief: given, tldr, excerpt, seat, showR
               Ask {k.first} {v2 ? 'the all-in cost' : 'now'}
             </a>
             <p className="md:hidden mt-2 text-center text-[12px] text-sand-50/75">Opens a text to {k.name}</p>
-            <div className={`hidden md:block ${brief.checklist ? '' : 'md:text-right flex-shrink-0'}`}>
+            <div className={`hidden md:block ${brief.checklist ? '' : 'md:text-right min-w-0'}`}>
               <p className="text-sand-50/85 text-[15px] leading-snug">
                 Ask {k.name} {v2 ? 'the all-in cost' : `about ${k.topic}`}
               </p>
