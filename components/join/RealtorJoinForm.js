@@ -1,7 +1,7 @@
 'use client';
 
 // The Real Estate Collaborator seat (Brandi Jo, Dec 19, 2026): free through
-// December 31, 2027, then $199 a month from January 1, 2028. The first realtor
+// December 31, 2027, then $79 a month from January 1, 2028. The first realtor
 // to put a card on file holds the seat. We also ask for their IDX home search,
 // so our "See Homes for Sale" buttons open their listings.
 
@@ -106,7 +106,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
           You now represent {done.marketName} Golf Lifestyle as its Real Estate Collaborator. Every buying, selling and renting contact from the site comes to {done.email}.
         </p>
         <p className="mt-4 text-lg leading-relaxed text-ink/80">
-          Within one business day, every &ldquo;See Homes for Sale&rdquo; button on the site opens your IDX search. Your seat is complimentary through December 31, 2027. Membership is $199 a month starting January 1, 2028. Your welcome email is on its way.
+          Within one business day, every &ldquo;See Homes for Sale&rdquo; button on the site opens your IDX search. Your seat is complimentary through December 31, 2027. Membership is $79 a month starting January 1, 2028. Your welcome email is on its way.
         </p>
       </section>
     );
@@ -144,7 +144,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             {[
               ['One seat', `The only realtor on ${site}`],
               ['Complimentary', 'Through December 31, 2027'],
-              ['$199 a month', 'Starting January 1, 2028'],
+              ['$79 a month', 'Starting January 1, 2028'],
             ].map(([k, v]) => (
               <div key={k} className="rounded-2xl border border-white/20 bg-white/10 p-5 backdrop-blur-sm">
                 <dt className="font-serif text-2xl">{k}</dt>
@@ -181,7 +181,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
               ['Reserve your seat', `Share your details and a card to reserve the ${marketName} seat in your name. Your first charge is January 1, 2028.`],
               ['Go live', 'Within one business day, every "See Homes for Sale" button on the site opens your IDX search.'],
               ['Get the contacts', 'Every buying, selling and renting contact from the site comes straight to your email the moment it arrives.'],
-              ['January 1, 2028', 'Membership continues at $199 a month.'],
+              ['January 1, 2028', 'Membership continues at $79 a month.'],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink font-serif text-white">{i + 1}</span>
@@ -198,7 +198,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
         <div id="hold-seat" className="scroll-mt-24">
           <div className="rounded-2xl border-2 border-amber-500 bg-white p-6 shadow-sm md:sticky md:top-24 md:p-8">
             <p className="text-xs uppercase tracking-[0.22em] text-amber-700">Reserve the {marketName} seat</p>
-            <p className="mt-2 font-serif text-2xl leading-snug">Complimentary through 2027. $199 a month from January 1, 2028.</p>
+            <p className="mt-2 font-serif text-2xl leading-snug">Complimentary through 2027. $79 a month from January 1, 2028.</p>
 
             {step === 'taken' && (
               <div className="mt-6 rounded-lg border border-ink/15 bg-sand-50 p-5">
@@ -231,7 +231,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
                 <button type="submit" disabled={busy} className="w-full rounded-full bg-ink px-7 py-4 text-sm font-semibold uppercase tracking-wider text-white hover:opacity-90 disabled:opacity-60">
                   {busy ? 'Checking availability…' : 'Reserve my seat'}
                 </button>
-                <p className="text-xs text-ink/60">Complimentary through December 31, 2027, then $199 a month starting January 1, 2028. One realtor represents {marketName}, reserved in the order realtors join.</p>
+                <p className="text-xs text-ink/60">Complimentary through December 31, 2027, then $79 a month starting January 1, 2028. One realtor represents {marketName}, reserved in the order realtors join.</p>
                 {onOtherCategory && (
                   <p className="text-sm text-ink/70">Not a realtor? <button type="button" onClick={onOtherCategory} className="font-semibold underline underline-offset-4">Explore other categories</button></p>
                 )}
@@ -240,7 +240,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
 
             <div className={step === 'card' ? 'mt-6' : 'hidden'}>
               <p className="mb-4 text-sm text-ink/70">
-                {form.name}, Real Estate Collaborator, {marketName}. Complimentary through 2027. $199 a month from January 1, 2028.
+                {form.name}, Real Estate Collaborator, {marketName}. Complimentary through 2027. $79 a month from January 1, 2028.
               </p>
               <div ref={mountRef} />
             </div>
@@ -276,7 +276,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             <h2 className="mt-14 font-serif text-3xl md:text-4xl">Questions realtors ask</h2>
             <dl className="mt-6 divide-y divide-ink/10 border-y border-ink/10">
               {[
-                ['When does billing begin?', 'January 1, 2028, at $199 a month. Your seat is complimentary until then.'],
+                ['When does billing begin?', 'January 1, 2028, at $79 a month. Your seat is complimentary until then.'],
                 ['Why a card now?', `Each site carries one realtor. Your card reserves the ${marketName} seat in your name.`],
                 ['Do you list homes?', `We publish the guide to living the golf lifestyle in ${marketName}. Your IDX search shows the listings: every "See Homes for Sale" button on the site opens it.`],
                 ['What if the seat is taken?', 'Reply to any of our emails to be first in line, or reserve the seat in another market in the network.'],
