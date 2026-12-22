@@ -35,6 +35,21 @@ const EXCLUDED_PREFIXES = [
   '/blog/',
 ];
 
+// True when this page shows the contact section above the footer.
+export function hasContactSection(pathname) {
+  const p = pathname || '/';
+  return !EXCLUDED_PATHS.includes(p) && !EXCLUDED_PREFIXES.some((x) => p.startsWith(x));
+}
+
+// Where "Ask Kathy" goes: the form on this page, or the form on her profile
+// page when this page has none (Brandi Jo, Dec 22, 2026: "I want everything
+// that you click on to go somewhere").
+export function contactHref(pathname) {
+  const p = pathname || '/';
+  if (p.startsWith('/blog/')) return '#ask-realtor-inline';
+  return hasContactSection(p) ? '#contact' : '/kathy-schowe#contact';
+}
+
 // Given a pathname, produce a subject line for the contact form. The subject
 // is what shows up on the page ("Interested in The Madison Club?") and in the
 // welcome-package email.
@@ -78,8 +93,7 @@ function deriveSubject(pathname) {
 export default function GlobalContactSection() {
   const pathname = usePathname() || '/';
 
-  if (EXCLUDED_PATHS.includes(pathname)) return null;
-  if (EXCLUDED_PREFIXES.some((p) => pathname.startsWith(p))) return null;
+  if (!hasContactSection(pathname)) return null;
 
   const subject = deriveSubject(pathname);
   return (

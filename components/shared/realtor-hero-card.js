@@ -6,7 +6,9 @@
 // Facts match the home page RealtorFeature (Kathy's agent page, checked
 // Dec 8, 2026). tone="dark" sits on an image hero; tone="light" on a cream hero.
 
+import { usePathname } from 'next/navigation';
 import { partner } from '@/lib/exclusive-partner';
+import { contactHref } from '@/components/global-contact-section';
 
 function track(action, placement) {
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
@@ -15,6 +17,7 @@ function track(action, placement) {
 }
 
 export default function RealtorHeroCard({ tone = 'dark', stacked = false, placement = 'hero' }) {
+  const pathname = usePathname();
   const k = partner.signed;
   if (partner.status !== 'signed' || !k) return null;
 
@@ -63,7 +66,7 @@ export default function RealtorHeroCard({ tone = 'dark', stacked = false, placem
           See homes for sale
         </a>
         <a
-          href="#contact"
+          href={contactHref(pathname)}
           onClick={() => track('ask', placement)}
           className={
             dark
