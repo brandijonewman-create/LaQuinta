@@ -265,6 +265,9 @@ export default function FoldCollaborators({ config }) {
       if (busy.current) return;
       const main = document.querySelector('main');
       if (!main) return;
+      // A seat that follows the reader (right rail on desktop, bottom bar on a
+      // phone) already puts the Collaborator in every fold (Dec 22, 2026).
+      if (main.querySelector('[data-fold-follow]')) return;
       busy.current = true;
       try {
         const H = window.innerHeight;

@@ -202,7 +202,7 @@ export default function BlogPostPage({ params }) {
           <Link href="/blog" className="text-xs uppercase tracking-[0.22em] text-terracotta hover:text-palm">&larr; All posts</Link>
         </div>
       </section>
-      <div className="relative">
+      <div className="relative [overflow-x:clip]">
         <RealtorFollow k={featured && !featured.service?.realtor ? null : realtorContact(fm.brief)} seat={seat} />
       </div>
       </div>
