@@ -159,7 +159,7 @@ export default function BlogPostPage({ params }) {
         {/* Kathy appears three times on an article: the brief button, the inline form and the end card (Brandi Jo, Dec 19, 2026). */}
         {/* Inline "Featured ... this spot is open" blocks removed: looked cheap (Brandi Jo, Dec 19, 2026). */}
 
-        <article className="prose-editorial mt-10">
+        <article className="article-body prose-editorial mt-10">
           {inlineParts ? (
             <>
               <MDXRemote source={inlineParts[0]} components={mdxComponents} options={mdxOptions} />

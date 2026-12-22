@@ -105,3 +105,19 @@
 .quiz-fade { animation: quiz-fade-in 420ms cubic-bezier(.2,.7,.2,1) both; }
 .quiz-zoom { animation: quiz-zoom-in 1600ms cubic-bezier(.2,.7,.2,1) both; }
 @media (prefers-reduced-motion: reduce) { .quiz-fade, .quiz-zoom { animation: none; } }
+
+/* Article body readability (Brandi Jo, Dec 22, 2026: "tiny print... I can't even see it").
+   Large body text, full-strength ink, generous line height, bigger headings. */
+.article-body :is(p, li):not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *, details *, nav *) {
+  font-size: 1.1875rem; line-height: 1.75; color: hsl(var(--foreground));
+}
+.article-body :is(h2, h3):not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *) { color: hsl(var(--foreground)); margin-bottom: 0.75rem; }
+.article-body h2:not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *) { font-size: 2rem; line-height: 1.2; margin-top: 3rem; }
+.article-body h3:not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *) { font-size: 1.5rem; line-height: 1.3; margin-top: 2.25rem; }
+.article-body p:not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *) + p { margin-top: 1.4em; }
+@media (min-width: 768px) {
+  .article-body :is(p, li):not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *, details *, nav *) { font-size: 1.3125rem; line-height: 1.8; }
+  .article-body h2:not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *) { font-size: 2.5rem; }
+  .article-body h3:not(aside *, .not-prose *, [data-fold-host] *, [data-collaborator] *) { font-size: 1.75rem; }
+}
+
