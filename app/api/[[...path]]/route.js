@@ -7,6 +7,9 @@ import { scoreQuiz, quizQuestions } from '@/lib/quiz-matcher';
 import { getMagnet } from '@/lib/lead-magnets';
 import { sendQuizLeadOwnerEmail, sendQuizLeadConfirmationEmail, sendCollaboratorApplicationEmail, sendContactWelcomeEmail, sendContactPartnerEmail, sendRealEstateLeadEmail } from '@/lib/email';
 import { rateLimit, maybePrune } from '@/lib/rate-limit';
+import { site } from '@/lib/site-config';
+
+const SITE_URL = String(site.url || 'https://laquintagolflifestyle.com').replace(/\/$/, '');
 
 const PASSPHRASE = process.env.LEADS_ACCESS_KEY || process.env.LEAD_RETRIEVAL_PASSPHRASE || '';
 const CSV_KEY = process.env.LEADS_ACCESS_KEY || '';
@@ -456,9 +459,13 @@ async function handleListingsAlert(request) {
   };
   try { await (await leadCollection()).insertOne(doc); } catch { return err('Database error.', 500); }
 
+  const pageUrl = `${SITE_URL}${page && page.startsWith('/') ? page : '/'}`;
+  const signedUpOn = !page || page === '/' ? `Home page (${pageUrl})` : pageUrl;
   const sent = await sendRealEstateLeadEmail({
     kind: 'golf homes alert', name, email, phone: '',
-    rows: [['Wants new golf home listings at', place], ['Moving from', movingFrom || 'Not given'], ['Signed up on', page]],
+    intro: `${name || 'A buyer'} wants new golf home listings at ${place}. Reply to this email to reach them directly.`,
+    estimate: false,
+    rows: [['Wants new golf homes at', place], ['Moving from', movingFrom], ['Signed up on', signedUpOn]],
   }).catch((e) => ({ ok: false, error: e?.message }));
   console.log('[email/listings-alert]', sent);
 
