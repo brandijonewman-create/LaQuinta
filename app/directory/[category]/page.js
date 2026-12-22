@@ -23,7 +23,7 @@ export function generateMetadata({ params }) {
   const c = getCategory(params.category);
   if (!c) return {};
   const title = `${c.name} in La Quinta`;
-  const description = clampDescription(`${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and websites from each business's own Google profile.`);
+  const description = clampDescription(`${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and websites.`);
   return {
     title: fitTitle(title),
     description,
@@ -86,7 +86,7 @@ export default function DirectoryCategoryPage({ params }) {
           <p className="mt-8 text-xs uppercase tracking-[0.32em] text-gold">{group?.name}</p>
           <h1 className="mt-3 font-serif text-4xl md:text-5xl leading-[1.05] text-palm">{c.name} in La Quinta</h1>
           <p className="mt-4 max-w-2xl text-foreground/75 leading-relaxed">
-            {listings.length} {listings.length === 1 ? 'business' : 'businesses'} serving La Quinta golf community homeowners, from each business&rsquo;s own Google profile, checked {updatedLabel()}.
+            {listings.length} {listings.length === 1 ? 'business' : 'businesses'} serving La Quinta golf community homeowners. Last updated {updatedLabel()}.
           </p>
           {/* This category's Collaborator on the first screen (Brandi Jo, Dec 21, 2026: every fold). */}
           {isRealtorCategory(c.slug)
