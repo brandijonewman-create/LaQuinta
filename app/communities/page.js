@@ -22,12 +22,12 @@ export default function CommunitiesIndexPage() {
 
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/pga-west.jpg" credit="AI-generated image"
         eyebrow="Communities"
         title={'La Quinta\u2019s golf and gated communities.'}
         subtitle="An editorial guide to the flagship private clubs, semi-private clubs, resort residences, active-adult and gated residential HOAs across La Quinta: with listings and private tours arranged by a licensed California real-estate professional."
       >
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
 
       <section className="container py-16 lg:py-24">

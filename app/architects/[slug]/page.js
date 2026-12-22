@@ -102,11 +102,11 @@ export default function ArchitectDetailPage({ params }) {
       <JsonLd data={crumbData} />
       {faqData && <JsonLd data={faqData} />}
 
-      <PageHero
+      <PageHero variant="image" image="/images/communities/pga-west.jpg" credit="AI-generated image"
         eyebrow="Course Architect"
         title={architect.name}
         subtitle={content.hero || content.summary}>
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs

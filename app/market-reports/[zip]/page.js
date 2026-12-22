@@ -79,12 +79,12 @@ export default function MarketReportZipPage({ params }) {
       <JsonLd data={faq} />
       <JsonLd data={article} />
 
-      <PageHero
+      <PageHero variant="image" image="/images/communities/rancho-la-quinta-country-club.jpg" credit="AI-generated image"
         eyebrow={`ZIP ${params.zip} · Q3 2026`}
         title={`La Quinta · ${params.zip} Market Report`}
         subtitle={copy.metaDescription}
       >
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
 
       <section className="container pt-10">

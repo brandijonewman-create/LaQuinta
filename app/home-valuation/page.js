@@ -13,12 +13,12 @@ export const metadata = {
 export default function ValuationPage() {
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/griffin-ranch.jpg" credit="AI-generated image"
         eyebrow="Home Valuation"
         title="Honest range valuation for your La Quinta home."
         subtitle="A no-cost range opinion delivered by a California-licensed realtor. No automated AVM gimmicks."
       >
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Home Valuation' }]} />

@@ -15,11 +15,11 @@ export default function BlogIndexPage() {
   const posts = getAllPosts();
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/coral-mountain-club.jpg" credit="AI-generated image"
         eyebrow="From the Blog"
         title="Long-form coverage of La Quinta golf and lifestyle."
         subtitle="Community deep-dives, architect profiles, and honest market commentary.">
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Blog' }]} />

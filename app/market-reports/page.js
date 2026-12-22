@@ -15,12 +15,12 @@ export default function MarketReportsIndex() {
   const zips = market.cities.flatMap((c) => c.zips);
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/mountain-view-country-club.jpg" credit="AI-generated image"
         eyebrow="Market Reports"
         title="Honest market context for La Quinta."
         subtitle="Quarterly reports for the 92253 ZIP: ranges only, with the verify-with-a-licensed-pro disclaimer."
       >
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Market Reports' }]} />

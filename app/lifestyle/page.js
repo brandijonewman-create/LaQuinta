@@ -14,11 +14,11 @@ export default function LifestyleIndexPage() {
   const entries = Object.entries(LIFESTYLE_PAGES);
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/lifestyle/golf-season.webp" credit="AI-generated image"
         eyebrow="Lifestyle"
         title="The golf lifestyle in La Quinta."
         subtitle="How golf households live here: the season, the club and the courses every golfer can play.">
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Lifestyle' }]} />

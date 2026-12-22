@@ -13,11 +13,11 @@ export const metadata = {
 export default function ArchitectsIndexPage() {
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/the-quarry-at-la-quinta.jpg" credit="AI-generated image"
         eyebrow="The Architects"
         title="The seven names behind La Quinta golf."
         subtitle="Pete Dye, Tom Fazio, Jack Nicklaus, Greg Norman, Arnold Palmer, Tom Weiskopf, and Rees Jones: the architects whose routings shaped the city.">
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Architects' }]} />

@@ -12,12 +12,12 @@ export const metadata = {
 export default function ComparePage() {
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/andalusia-country-club.jpg" credit="AI-generated image"
         eyebrow="Compare"
         title="Two clubs, side by side."
         subtitle="Compare any two La Quinta private communities across architecture, courses, membership, and real-estate character."
       >
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Compare' }]} />

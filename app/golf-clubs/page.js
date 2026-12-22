@@ -14,11 +14,11 @@ export const metadata = {
 export default function GolfClubsIndex() {
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/the-hideaway.jpg" credit="AI-generated image"
         eyebrow="Golf Clubs"
         title="The seven private clubs of La Quinta."
         subtitle="Private membership clubs are the heart of La Quinta golf. Public and resort access lives elsewhere in the city: we&rsquo;ll cover both.">
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Golf Clubs' }]} />

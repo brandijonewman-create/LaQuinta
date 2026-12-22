@@ -68,12 +68,12 @@ export default function HomesForSaleIndex() {
     <>
       <JsonLd data={crumb} />
       <JsonLd data={faqSchema(faqs)} />
-      <PageHero
+      <PageHero variant="image" image="/images/communities/la-quinta-country-club.jpg" credit="AI-generated image"
         eyebrow="Homes for Sale"
         title="La Quinta golf property for sale."
         subtitle={`Golf course homes and condos for sale at La Quinta Country Club, listed by Kathy Schowe, our La Quinta realtor. ${kathyListings.length} listings, checked ${CHECKED_ON_LABEL}.`}
       >
-        <RealtorHeroCard tone="light" placement="homes-for-sale" />
+        <RealtorHeroCard tone="dark" placement="homes-for-sale" />
       </PageHero>
 
       <section className="container py-16 lg:py-24">

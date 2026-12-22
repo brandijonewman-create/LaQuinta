@@ -40,12 +40,12 @@ export default function HomesForSaleFilterPage({ params }) {
       <JsonLd data={crumb} />
       <JsonLd data={faq} />
 
-      <PageHero
+      <PageHero variant="image" image="/images/communities/santa-rosa-cove.jpg" credit="AI-generated image"
         eyebrow="Homes for Sale"
         title={copy.heroTitle}
         subtitle={copy.heroSubtitle}
       >
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
 
       <section className="container pt-10">

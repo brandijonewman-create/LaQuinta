@@ -22,8 +22,8 @@ const terms = [
 export default function GlossaryPage() {
   return (
     <>
-      <PageHero eyebrow="Glossary" title="Terms used on this site." subtitle="Golf-club and California-real-estate terminology used across La Quinta Golf Lifestyle.">
-        <RealtorHeroCard tone="light" />
+      <PageHero variant="image" image="/images/communities/the-citrus-club.jpg" credit="AI-generated image" eyebrow="Glossary" title="Terms used on this site." subtitle="Golf-club and California-real-estate terminology used across La Quinta Golf Lifestyle.">
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Glossary' }]} />

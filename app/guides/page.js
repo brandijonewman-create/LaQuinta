@@ -15,18 +15,18 @@ export default function GuidesIndexPage() {
   const guides = getAllGuides();
   return (
     <>
-      <PageHero
+      <PageHero variant="image" image="/images/communities/the-tradition-golf-club.jpg" credit="AI-generated image"
         eyebrow="Guides"
         title="Find Your Perfect La Quinta Golf Home."
         subtitle="Every course, every community, every price range: covered. Start with our 60-second quiz to find your match."
       >
         <Link
           href="/community-quiz"
-          className="inline-flex items-center gap-2 bg-palm text-sand-50 px-8 py-4 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-terracotta transition-colors"
+          className="inline-flex items-center gap-2 mb-6 bg-gold text-palm px-8 py-4 text-xs uppercase tracking-[0.22em] font-semibold hover:bg-white transition-colors"
         >
           Find Your Lifestyle Profile <ArrowUpRight size={14} />
         </Link>
-        <RealtorHeroCard tone="light" />
+        <RealtorHeroCard tone="dark" />
       </PageHero>
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Guides' }]} />

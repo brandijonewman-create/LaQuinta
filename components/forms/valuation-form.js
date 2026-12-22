@@ -94,7 +94,7 @@ export default function ValuationForm() {
       {error && <p className="text-sm text-destructive">{error}</p>}
 
       <div className="pt-2">
-        <Button type="submit" disabled={submitting} className="rounded-none bg-palm text-sand-50 hover:bg-palm-700 h-12 px-8 text-sm uppercase tracking-[0.18em]">
+        <Button type="submit" disabled={submitting} className="rounded-none bg-palm text-sand-50 hover:bg-palm-700 h-auto min-h-12 py-3 whitespace-normal px-8 text-sm uppercase tracking-[0.18em]">
           {submitting ? 'Submitting…' : 'Request honest range valuation'}
         </Button>
         <p className="text-[11px] text-foreground/55 mt-4 leading-relaxed">
