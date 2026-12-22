@@ -413,6 +413,12 @@ async function handleContact(request) {
 }
 
 
+function isDottedGmailBot(email) {
+  const [local, domain] = String(email || '').toLowerCase().split('@');
+  if (domain !== 'gmail.com' && domain !== 'googlemail.com') return false;
+  return (local.match(/\./g) || []).length >= 4;
+}
+
 // ---- POST /api/listings-alert, new golf homes alert (Dec 20, 2026) ----
 // One email box on every page. Saves the buyer to the leads collection
 // (type 'listings-alert', the La Quinta buyers list) and sends the request to
@@ -430,6 +436,11 @@ async function handleListingsAlert(request) {
   const community = cleanString(body?.community, 200);
   const page = cleanString(body?.page, 500);
   if (!isEmail(email)) return err('Please add a valid email.');
+  // Bot filter (Dec 22, 2026): spam bots sign up with Gmail addresses broken
+  // up by dots (a.xa.g.a.ga.ge@gmail.com). Gmail ignores the dots, so bots use
+  // them to make one inbox look like many. Four or more dots in a Gmail name
+  // is a bot: answer like a success, save nothing, send nothing.
+  if (isDottedGmailBot(email)) return json({ ok: true });
 
   const place = community || 'La Quinta (any golf community)';
   const doc = {
@@ -446,7 +457,7 @@ async function handleListingsAlert(request) {
   try { await (await leadCollection()).insertOne(doc); } catch { return err('Database error.', 500); }
 
   const sent = await sendRealEstateLeadEmail({
-    kind: 'new golf homes alert', name, email, phone: '',
+    kind: 'golf homes alert', name, email, phone: '',
     rows: [['Wants new golf home listings at', place], ['Moving from', movingFrom || 'Not given'], ['Signed up on', page]],
   }).catch((e) => ({ ok: false, error: e?.message }));
   console.log('[email/listings-alert]', sent);
