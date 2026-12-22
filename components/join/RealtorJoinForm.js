@@ -9,12 +9,12 @@ import { useEffect, useRef, useState } from 'react';
 import { loadStripe } from './stripe-client';
 
 const GIVE = [
-  'Every buying, selling and renting contact from the site, sent straight to you the moment it arrives',
   'Every "See Homes for Sale" button on the site opens your own IDX search',
   'Your name and link on every page and in every article',
   'The top card on every community guide',
   'Featured as the local expert in at least one of our articles every month',
   'The only realtor on the site, closed to every other agent while you stay',
+  'Bonus: every buying, selling and renting contact from the site comes straight to you',
 ];
 
 export default function RealtorJoinForm({ markets, initialMarket, siteName, apiBase, onOtherCategory, hero }) {
@@ -138,7 +138,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
           <p className="text-xs uppercase tracking-[0.22em] text-amber-300">By invitation · One realtor for {site}</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">Be the realtor every golf buyer in {marketName} finds.</h1>
           <p className="mt-5 max-w-2xl font-serif text-xl leading-snug text-white/90 md:text-2xl">
-            One realtor per site. Every buying, selling and renting contact from {site}, sent straight to you.
+            One realtor per site, named as the local real estate expert on every page and in every article.
           </p>
           <dl className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
             {[
@@ -180,7 +180,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             {[
               ['Reserve your seat', `Share your details and a card to reserve the ${marketName} seat in your name. Your first charge is January 1, 2028.`],
               ['Go live', 'Within one business day, every "See Homes for Sale" button on the site opens your IDX search.'],
-              ['Get the contacts', 'Every buying, selling and renting contact from the site comes straight to your email the moment it arrives.'],
+              ['Become the name', 'Your name and link go live on every page and article of the site. Buying, selling and renting contacts come straight to your email as a bonus.'],
               ['January 1, 2028', 'Membership continues at $79 a month.'],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">

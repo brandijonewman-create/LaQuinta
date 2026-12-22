@@ -34,7 +34,7 @@ export function seatCopy(seat) {
     noun,
     join: `${JOIN}?category=${encodeURIComponent(seat.key)}`,
     pitch: `La Quinta golf households search this question. This page answers it.`,
-    promise: `One ${noun} gets every ${seat.topic} lead from this site, sent straight to them, with their name on every page.`,
+    promise: `One ${noun} holds this seat, named as the local ${seat.topic} expert on every page and article of this site.`,
     cta: `Claim the ${noun} seat`,
   };
 }

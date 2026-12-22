@@ -50,12 +50,12 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
           <p className="text-xs uppercase tracking-[0.28em] text-gold">Founding Collaborator</p>
           <h1 className="mt-5 font-serif text-5xl leading-[1.05] md:text-7xl">Be the answer your next client finds.</h1>
           <p className="mt-6 font-serif text-2xl leading-snug text-sand-100 md:text-3xl">
-            Your name on every page. Every lead in your category, straight to you.
+            Your name on every page. The local authority in your category.
           </p>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
             Golf Lifestyle Network is a technology company built by a golfer, entrepreneur and real estate investor. We find the
-            questions people ask Google and ChatGPT about living the golf lifestyle in {marketName}, answer them, and send every
-            person who asks about your category directly to you.
+            questions people ask Google and ChatGPT about living the golf lifestyle in {marketName}, answer them, and name you as
+            the local expert in your category.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-5">
             <Claim onClaim={onClaim} />
@@ -137,9 +137,10 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
           <ul className="mt-10 space-y-5 text-lg leading-relaxed text-white/90 md:text-xl">
             {[
               `Your category, closed to every competitor on ${site}`,
-              'Every lead in your category, sent directly to you the moment it arrives',
+              'Named as the local expert in your category, on the site that answers golf buyers\' questions',
               'Your name and link on every page of the site',
               'Your name in every article we publish, each one built for Google and AI answers',
+              'Bonus: contacts in your category go straight to you',
               'Your founding rate, locked for life',
             ].map((t) => (
               <li key={t} className="flex gap-4 border-b border-white/10 pb-5 last:border-0 last:pb-0">

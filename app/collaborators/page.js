@@ -20,16 +20,17 @@ const STRIPE_ANNUAL = '/join?plan=annual';
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
   description:
-    'Put your business in front of La Quinta golf community buyers and owners. One business per category: every lead in your category sent directly to you, and your name on every page and in every article, for $79 a month.',
+    'Put your business in front of La Quinta golf community buyers and owners. One business per category: your name on every page and in every article as the local expert in your category, for $79 a month.',
   alternates: { canonical: '/collaborators' },
   robots: { index: true, follow: true },
 };
 
 const collaboratorFeatures = [
   'Your category, closed to every competitor on this site',
-  'Every lead in your category, sent directly to you the moment it arrives',
+  'Named as the local expert in your category, on the site that answers golf buyers\' questions',
   'Your name and link on every page of the site',
   'Your name in every article we publish, each one built for Google and AI answers',
+  'Bonus: contacts in your category go straight to you',
   'Your founding rate stays locked as long as you stay a Collaborator',
 ];
 

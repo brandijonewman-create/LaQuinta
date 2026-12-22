@@ -19,7 +19,7 @@ function track(placement, key, state) {
 
 // market: seat-list key; joinBase: the join page (the La Quinta and Palm
 // Beaches repos pass the scottsdale /join URL, which takes ?market=).
-export default function FeaturedServiceBlock({ service, placement = 'top', place, directoryHref, collaborator: configured, market = 'la-quinta', joinBase = 'https://scottsdalegolflifestyle.com/join' }) {
+export default function FeaturedServiceBlock({ service, placement = 'top', place, directoryHref, collaborator: configured, market = 'la-quinta', joinBase = '/join' }) {
   const [paid, setPaid] = useState(null);
 
   useEffect(() => {
@@ -64,9 +64,6 @@ export default function FeaturedServiceBlock({ service, placement = 'top', place
   }
 
   const top = placement === 'top';
-  const reach = service.realtor
-    ? 'Every reader who asks about buying, selling or renting goes straight to them'
-    : `Every reader who asks for ${topic} help goes straight to them`;
 
   return (
     <aside data-collaborator="featured" className="not-prose my-10 border-2 border-dashed border-terracotta bg-sand-50 p-6 md:p-7 text-base" aria-label={heading}>
@@ -75,10 +72,10 @@ export default function FeaturedServiceBlock({ service, placement = 'top', place
       <p className="mt-2 leading-relaxed text-foreground/75">
         {top
           ? `The business chosen here is our local expert, named in every ${topic} article we publish.`
-          : `${reach}, and the business chosen here is named in every ${topic} article we publish.`}
+          : `The business chosen here is our local ${topic} expert, named in every ${topic} article we publish.`}
       </p>
       <Link
-        href={`${joinBase}?market=${encodeURIComponent(market)}&category=${encodeURIComponent(service.key)}`}
+        href={service.realtor && joinBase === '/join' ? '/join/realtor' : `${joinBase}?category=${encodeURIComponent(service.key)}`}
         onClick={() => track(placement, service.key, 'open')}
         className="mt-5 inline-flex items-center gap-2 bg-palm text-sand-50 px-5 py-3 text-xs uppercase tracking-[0.2em] hover:bg-palm-700 transition-colors"
       >
