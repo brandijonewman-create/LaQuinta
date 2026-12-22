@@ -73,6 +73,7 @@ function useKathy() {
     ...k,
     first: k.name.split(' ')[0],
     tel: digits(k.phone),
+    email: k.leadEmail || null,
     homes: k.idxUrl || k.website,
     profile: '/kathy-schowe',
   };
@@ -92,6 +93,25 @@ function Portrait({ k, size = 'h-14 w-14' }) {
   ) : (
     <div className={`${size} shrink-0 rounded-full bg-palm ring-2 ring-gold flex items-center justify-center font-serif text-sand-50`} aria-hidden="true">
       {k.name.split(' ').map((w) => w[0]).join('')}
+    </div>
+  );
+}
+
+// Her number and email written out, for phones where the buttons fail.
+function KathyContactLines({ k, placement, className = '' }) {
+  if (!k.phone && !k.email) return null;
+  return (
+    <div className={`space-y-1.5 text-white ${className}`}>
+      {k.phone && (
+        <a href={`tel:${k.tel}`} onClick={() => track('call_number', placement)} className="flex items-center gap-2.5 text-base hover:underline underline-offset-4">
+          <Phone size={15} className="text-gold shrink-0" /> {k.phone}
+        </a>
+      )}
+      {k.email && (
+        <a href={`mailto:${k.email}`} onClick={() => track('email', placement)} className="flex items-center gap-2.5 text-base hover:underline underline-offset-4 break-all">
+          <MailIcon size={15} className="text-gold shrink-0" /> {k.email}
+        </a>
+      )}
     </div>
   );
 }
@@ -190,6 +210,7 @@ function KathyCard({ k, placement }) {
           </a>
         )}
       </div>
+      <KathyContactLines k={k} placement={placement} className="mt-5" />
     </div>
   );
 }
@@ -443,6 +464,7 @@ export default function QuizClient({ communityMeta = {} }) {
                     </a>
                   )}
                 </div>
+                <KathyContactLines k={k} placement="quiz_intro" className="mt-5 [text-shadow:_0_1px_6px_rgba(0,0,0,0.6)]" />
               </div>
             )}
           </div>
