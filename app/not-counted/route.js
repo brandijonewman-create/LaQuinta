@@ -26,13 +26,8 @@ const SITES = [
   'ranchomiragegolflifestyle.com',
   'sandiegogolflifestyle.com',
   'lasvegasgolflifestyle.com',
-  'hillcountrygolflifestyle.com',
   'pineywoodsgolflifestyle.com',
-  'cabogolflifestyle.com',
   'mauritiusgolflifestyle.com',
-  'atlantagolflifestyle.com',
-  'bahamasgolflifestyle.com',
-  'oklahomacitygolflifestyle.com',
 ];
 
 export async function GET(request) {
