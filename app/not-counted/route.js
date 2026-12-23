@@ -28,6 +28,7 @@ const SITES = [
   'lasvegasgolflifestyle.com',
   'pineywoodsgolflifestyle.com',
   'mauritiusgolflifestyle.com',
+  'golflifestyle.net', // last: a static page that shows Done and links nowhere
 ];
 
 export async function GET(request) {
