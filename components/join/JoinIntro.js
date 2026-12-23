@@ -84,6 +84,34 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
         </section>
       )}
 
+      {/* In front of buyers ready to decide (Brandi Jo, Dec 23, 2026: "We place our collaborators in front of intent buyers ... We provide authority.") */}
+      <section className="bg-cream">
+        <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+          <div className="max-w-3xl">
+            <p className="text-xs uppercase tracking-[0.22em] text-gold-dark">Intent buyers</p>
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-ink md:text-5xl">In front of buyers who are ready to decide</h2>
+            <p className="mt-6 text-lg leading-relaxed text-ink/80">
+              Other services sell lists of people who once searched. We place you in front of the buyers themselves. The readers of {site} are
+              home buyers and homeowners in {marketName}&rsquo;s private golf communities, researching a decision they are about to make. They
+              come for answers, and they find you named as the local authority.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {[
+              ['Intent', 'Every reader arrives with a question about a decision in front of them: the community, the home, the build, the loan.'],
+              ['Qualified', 'High-net-worth golf households buying, owning and improving homes in private golf communities.'],
+              ['Ready', 'They are researching now, before they call anyone. Your name is the one they read.'],
+            ].map(([k, v]) => (
+              <div key={k} className="rounded-2xl border border-ink/10 bg-white p-7 shadow-sm">
+                <p className="font-serif text-2xl text-ink">{k}</p>
+                <p className="mt-3 leading-relaxed text-ink/75">{v}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-10 font-serif text-2xl italic text-ink md:text-3xl">We bring the buyers. You become the authority.</p>
+        </div>
+      </section>
+
       {/* Your next client is asking AI right now */}
       <section className="bg-sand-50">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:gap-14 md:py-24">

@@ -166,6 +166,12 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             Golf Lifestyle Network is a technology company built by a golfer, entrepreneur and real estate investor. We answer the questions people ask Google and ChatGPT about living the golf lifestyle in {marketName}: which community fits, what the HOA costs, how club membership works. Every reader who asks about a home goes to one realtor. That realtor can be you.
           </p>
 
+          {/* Intent buyers (Brandi Jo, Dec 23, 2026: "We place our collaborators in front of intent buyers ... We provide authority.") */}
+          <h2 className="mt-12 font-serif text-2xl md:text-3xl">In front of buyers who are ready to decide</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink/80">
+            Other services sell lists of people who once searched. We place you in front of the buyers themselves: qualified golf buyers and homeowners in {marketName}, researching which community, which home and which realtor, and ready to make a decision. We provide the authority. You become the name they call.
+          </p>
+
           <h2 className="mt-12 font-serif text-2xl md:text-3xl">What you get</h2>
           <ul className="mt-5 space-y-3">
             {GIVE.map((g) => (
