@@ -76,6 +76,8 @@ export default function ConsentAndAnalytics() {
       <Script id="ga-init" strategy="afterInteractive">
         {`
           window.dataLayer = window.dataLayer || [];
+          // Our own devices (see /not-counted) stay out of the numbers.
+          if (document.cookie.indexOf('gln_not_counted=1') > -1) window['ga-disable-${GA_ID}'] = true;
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
