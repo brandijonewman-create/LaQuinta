@@ -83,6 +83,8 @@ const CATEGORIES = [
   'Artificial turf',
   // Added Dec 21, 2026 (claude/decision-2026-12-21-join-in-home-care.md): 50 total.
   'In-home care and home health',
+  // Added Dec 25, 2026: tree service is its own category, separate from landscaping. 51 total.
+  'Tree service',
 ];
 
 function matchCategory(q) {
