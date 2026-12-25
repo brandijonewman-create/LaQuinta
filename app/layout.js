@@ -7,6 +7,7 @@ import GlobalContactSection from '@/components/global-contact-section';
 import QuizFab from '@/components/quiz-fab';
 import ListingsAlert from '@/components/listings-alert';
 import ConsentAndAnalytics from '@/components/analytics/consent-and-analytics';
+import SiteChrome from '@/components/shared/site-chrome';
 import SiteFolds from '@/components/fold-collaborators-site';
 import { foldData } from '@/lib/fold-collaborators';
 import { site, owner } from '@/lib/site-config';
@@ -81,15 +82,17 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground">
         <Providers>
-          <SiteHeader />
+          <SiteChrome><SiteHeader /></SiteChrome>
           <main className="flex-1 pt-11 md:pt-[4.5rem]">{children}</main>
-          <ListingsAlert />
-          <GlobalContactSection />
-          <SiteFooter />
-          <QuizFab />
-          <SiteFolds data={foldData} />
+          <SiteChrome>
+            <ListingsAlert />
+            <GlobalContactSection />
+            <SiteFooter />
+            <QuizFab />
+            <SiteFolds data={foldData} />
+          </SiteChrome>
         </Providers>
-        <ConsentAndAnalytics />
+        <SiteChrome><ConsentAndAnalytics /></SiteChrome>
       </body>
     </html>
   );
