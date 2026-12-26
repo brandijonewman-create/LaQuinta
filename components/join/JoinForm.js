@@ -221,7 +221,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
   const input = 'mt-1 w-full rounded-md border border-ink/20 bg-white px-4 py-3 text-base text-ink focus:border-ink focus:outline-none';
   const label = 'block text-sm font-semibold text-ink';
 
-  // The realtor seat (Dec 19, 2026): its own form. Card on file holds the seat; free through 2027, $79 a month from Jan 1, 2028.
+  // The realtor seat (Dec 19, 2026): its own form. $79 a month from day one.
   if (form.category === 'Real estate agent' && (step === 'profile' || step === 'taken')) {
     return (
       <RealtorJoinForm

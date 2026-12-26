@@ -166,7 +166,7 @@ export default function CollaboratorsPage() {
             <>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
-            Complimentary through December 31, 2027, then $79 a month. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in every article, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+            $79 a month, locked for life while you stay. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in every article, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
             href="/join/realtor"
