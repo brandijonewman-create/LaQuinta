@@ -9,10 +9,8 @@ const link = 'font-semibold underline decoration-gold decoration-2 underline-off
 
 const plan = [
   ['Before it lists', 'You and Kathy choose what leads', 'Fairway position, views, the club, the HOA. The details a golf buyer asks about first are ready on day one.'],
-  ['Listing week', 'Your home gets its own article', 'A full article on La Quinta Golf Lifestyle with your photos, your community and Kathy as the contact.'],
-  ['Listing week', 'Your home gets its own reel', 'A narrated video made from your listing photos, published on our Golf Lifestyle Network Instagram.'],
   ['While it is for sale', 'It joins our homes for sale page', 'Your home sits with Kathy\u2019s other golf listings, and each one leads to her.'],
-  ['When it sells', 'The article is marked Sold', 'Your home becomes part of the community\u2019s story on the site.'],
+  ['Throughout', 'Buyers researching the community find Kathy', 'She is the realtor named on our La Quinta community pages, with her own call and text buttons.'],
 ];
 
 const ready = [
@@ -100,17 +98,6 @@ export default function Presentation({ data }) {
             ))}
           </ol>
           <p className="mt-4 text-sm text-sand-50/80">Nothing about your home is published until you approve it. Pricing, showings and the MLS are Kathy&rsquo;s part of the plan, and she covers them with you in person.</p>
-        </div>
-      </section>
-
-      <section className={`${wrap} py-16 md:py-24 grid gap-12 md:grid-cols-[minmax(0,320px)_1fr] md:items-center`}>
-        <video controls playsInline preload="none" poster="/previews/kathy-49430/poster.jpg" className="mx-auto w-full max-w-[320px] rounded-[2rem] border-8 border-palm bg-palm" aria-label="Listing reel for 49430 Avenida Club La Quinta">
-          <source src="/previews/kathy-49430/reel.mp4" type="video/mp4" />
-        </video>
-        <div>
-          <h2 className={h2}>See one we made for Kathy</h2>
-          <p className="mt-6">This is the reel for Kathy&rsquo;s listing at 49430 Avenida Club La Quinta, inside La Quinta Country Club. It uses the real listing photos, room by room, and closes with Kathy.</p>
-          <p className="mt-4 text-sm text-palm/75">Published December 2026. Price shown as of that date. Listing photos courtesy of California Lifestyle Realty. AI-generated voiceover.</p>
         </div>
       </section>
 
