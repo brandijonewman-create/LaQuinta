@@ -60,6 +60,7 @@ const STATIC_PAGES = [
   '/terms',
   '/collaborators',
   '/directory',
+  '/calendar',
 ];
 
 // Filter landing pages (all currently share a single last-content-edit date
@@ -79,6 +80,7 @@ const MARKET_ZIP_LASTMOD = {
 // Format: ISO date (YYYY-MM-DD). Dates should be truthful, do not bump a
 // page's date without an actual content change.
 const PAGE_LAST_MODIFIED = {
+  '/calendar':             '2026-12-27',
   '/':                     '2026-06-08',
   '/about':                '2026-06-08',
   '/communities':          '2026-06-08',

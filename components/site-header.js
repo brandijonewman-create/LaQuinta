@@ -71,14 +71,14 @@ export default function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`relative inline-flex items-center h-10 px-2.5 2xl:px-3.5 text-[12px] uppercase tracking-[0.12em] whitespace-nowrap transition-colors ${
+                className={`relative inline-flex items-center h-10 px-2 2xl:px-3.5 text-[12px] uppercase tracking-[0.08em] 2xl:tracking-[0.12em] whitespace-nowrap transition-colors ${
                   active ? 'text-gold' : 'text-sand-50/85 hover:text-gold'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-2.5 right-2.5 -bottom-0.5 h-px bg-gold ${active ? '' : 'hidden'}`}
+                  className={`absolute left-2 right-2 -bottom-0.5 h-px bg-gold ${active ? '' : 'hidden'}`}
                 />
               </Link>
             );
