@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { MapPin, Menu, X } from 'lucide-react';
+import { MapPin, Menu, Search, X } from 'lucide-react';
 import { NAV_MENU, NAV_BUSINESS, NAV_CTA, site } from '@/lib/site-config';
 import { Button } from '@/components/ui/button';
 import AnnouncementBand from '@/components/promo/announcement-band';
@@ -103,6 +103,10 @@ export default function SiteHeader() {
           </Button>
         </div>
 
+        <div className="flex items-center gap-1 shrink-0">
+        <Link href="/search" aria-label="Search" className="inline-flex h-11 w-11 items-center justify-center text-sand-50 hover:text-gold transition-colors">
+          <Search size={20} aria-hidden="true" />
+        </Link>
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
@@ -112,6 +116,7 @@ export default function SiteHeader() {
         >
           {mobileOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
+        </div>
       </div>
 
       {mobileOpen && <MobileMenu pathname={pathname} onNavigate={() => setMobileOpen(false)} />}

@@ -4,6 +4,7 @@ import FeaturedCommunities from '@/components/home/featured-communities';
 import CommunityMapSnippet from '@/components/home/community-map-snippet';
 import QuizCta from '@/components/home/quiz-cta';
 import LatestJournal from '@/components/home/latest-journal';
+import SearchBox from '@/components/search/search-box';
 import RealtorFeature from '@/components/home/realtor-feature';
 
 export const metadata = {
@@ -21,6 +22,7 @@ export default function HomePage() {
     <>
       <Hero />
       <RealtorFeature />
+      <SearchBox />
       <CommunityMapSnippet />
       <FeaturedCommunities />
       <QuizCta />

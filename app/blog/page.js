@@ -3,6 +3,7 @@ import PageHero from '@/components/shared/page-hero';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { getAllPosts } from '@/lib/blog';
+import SearchBox from '@/components/search/search-box';
 import { ArrowUpRight } from 'lucide-react';
 
 export const metadata = {
@@ -21,6 +22,7 @@ export default function BlogIndexPage() {
         subtitle="Community deep-dives, architect profiles, and honest market commentary.">
         <RealtorHeroCard tone="dark" />
       </PageHero>
+      <SearchBox />
       <section className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Blog' }]} />
 

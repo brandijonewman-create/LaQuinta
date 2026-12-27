@@ -20,6 +20,7 @@ import { getCategory } from '@/lib/directory';
 import RealtorInlineForm from '@/components/blog/realtor-inline-form';
 import DecisionBrief from '@/components/blog/decision-brief';
 import RealtorFollow from '@/components/blog/realtor-follow';
+import RememberArticle from '@/components/search/remember-article';
 import OpenSeat from '@/components/blog/open-seat';
 import { realtorContact } from '@/components/blog/realtor-contact';
 
@@ -110,6 +111,7 @@ export default function BlogPostPage({ params }) {
 
   return (
     <>
+      {!fm.draft && <RememberArticle href={`/blog/${post.slug}`} title={fm.title} />}
       <JsonLd data={articleData} />
       <JsonLd data={faqData} />
       <JsonLd data={crumbData} />
