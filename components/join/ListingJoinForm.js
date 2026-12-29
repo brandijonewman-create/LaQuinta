@@ -110,9 +110,9 @@ export default function ListingJoinForm({ market, siteName, complimentaryHref })
             <form onSubmit={submit} className="mt-6 space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">
                 {field('business', 'Business name', { autoComplete: 'organization', maxLength: 200 }, true)}
-                {field('category', 'What you do', { placeholder: 'Example: landscaping', maxLength: 100 }, true)}
+                {field('category', 'What you do, for example landscaping', { maxLength: 100 }, true)}
                 {field('description', 'One-line description', { maxLength: 300 }, true)}
-                {field('website', 'Website', { inputMode: 'url', autoComplete: 'url', maxLength: 300 }, true)}
+                {field('website', 'Website, for example yourbusiness.com', { inputMode: 'url', autoComplete: 'url', maxLength: 300 }, true)}
                 {field('street', 'Street address', { autoComplete: 'street-address', maxLength: 200 }, true)}
                 {field('city', 'City', { autoComplete: 'address-level2', maxLength: 100 })}
                 <div className="grid grid-cols-2 gap-5">
