@@ -167,7 +167,7 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
               `Your category, closed to every competitor on ${site}`,
               'Named as the local expert in your category, on the site that answers golf buyers\' questions',
               'Your name and link on every page of the site',
-              'Your name in every article we publish, each one built for Google and AI answers',
+              'Your name in the articles that fit your expertise, each one built for Google and AI answers',
               'Bonus: contacts in your category go straight to you',
               'Your founding rate, locked for life',
             ].map((t) => (
@@ -218,7 +218,7 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
                   ['Your rate', 'Locked for life', 'Clicks priced by auction', 'Lead prices set by Angi', 'Set by the tool'],
                   ['Your category', 'Yours alone on the site', 'Open to every advertiser', 'Each lead shared with 3 to 8 pros', 'Open to anyone'],
                   ['Who reads it', 'Golf households in private golf communities', 'Everyone on Yelp', 'Everyone on Angi', 'Whoever finds your site'],
-                  ['Your name in articles', 'Every article we publish', 'Not included', 'Not included', 'Only on your own site'],
+                  ['Your name in articles', 'Every article that fits your expertise', 'Not included', 'Not included', 'Only on your own site'],
                   ['Built for Google and AI answers', 'Yes, every article', 'Not included', 'Not included', 'Yes, if your site ranks'],
                   ['Who does the work', 'We do', 'You manage the budget', 'You chase each lead', 'You run your site'],
                 ].map(([label, ours, ...rest]) => (

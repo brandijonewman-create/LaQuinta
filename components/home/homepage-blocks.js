@@ -158,7 +158,7 @@ export function FeaturedRealtorSlot() {
               <div>
                 <dt className="text-[10px] uppercase tracking-[0.22em] text-gold/70">What you receive</dt>
                 <dd className="text-sm text-sand-50/85 leading-relaxed mt-1">
-                  Every buying and selling inquiry from the site, instantly, and your name and link on every page and in every article.
+                  Every buying and selling inquiry from the site, instantly, and your name and link on every page and in our real estate articles.
                 </dd>
               </div>
               <div>

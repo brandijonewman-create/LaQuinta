@@ -20,7 +20,7 @@ const STRIPE_ANNUAL = '/join?plan=annual';
 export const metadata = {
   title: 'Collaborators: List Your La Quinta Business',
   description:
-    'Put your business in front of La Quinta golf community buyers and owners. One business per category: your name on every page and in every article as the local expert in your category, for $79 a month.',
+    'Put your business in front of La Quinta golf community buyers and owners. One business per category: your name on every page, and in the articles that fit your expertise, as the local expert in your category, for $79 a month.',
   alternates: { canonical: '/collaborators' },
   robots: { index: true, follow: true },
 };
@@ -29,7 +29,7 @@ const collaboratorFeatures = [
   'Your category, closed to every competitor on this site',
   'Named as the local expert in your category, on the site that answers golf buyers\' questions',
   'Your name and link on every page of the site',
-  'Your name in every article we publish, each one built for Google and AI answers',
+  'Your name in the articles that fit your expertise, each one built for Google and AI answers',
   'Bonus: contacts in your category go straight to you',
   'Your founding rate stays locked as long as you stay a Collaborator',
 ];
@@ -166,7 +166,7 @@ export default function CollaboratorsPage() {
             <>
           <h2 className="font-serif text-2xl text-palm mt-3">One realtor for La Quinta Golf Lifestyle.</h2>
           <p className="mt-3 text-foreground/80 leading-relaxed max-w-3xl">
-            $79 a month, locked for life while you stay. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in every article, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
+            $79 a month, locked for life while you stay. One California-licensed realtor holds this site, exclusively: every buying and selling contact from our site, instantly, your name and link on every page and in our real estate articles, and our &ldquo;See Homes for Sale&rdquo; buttons link to your own IDX search.
           </p>
           <a
             href="/join/realtor"

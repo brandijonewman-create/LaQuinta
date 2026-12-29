@@ -31,7 +31,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
             Every article here is written for golfers living the golf lifestyle in {region}&rsquo;s private golf communities. One realtor is their trusted name for every home question.
           </p>
           <ul className="mt-4 space-y-2 text-sm text-foreground/85">
-            <Point accent>Named as the local real estate expert on every page and in every article</Point>
+            <Point accent>Named as the local real estate expert on every page and in our real estate articles</Point>
             <Point accent>&ldquo;See Homes for Sale&rdquo; opens your own IDX search</Point>
             <Point accent>Bonus: buying, selling and renting contacts go straight to you</Point>
             <Point accent>$79 a month, locked for life while you stay. One realtor per site.</Point>
@@ -54,7 +54,7 @@ export default function ArticlePromoCards({ siteName, region, realtorSeatOpen })
         </p>
         <ul className="mt-4 space-y-2 text-sm text-foreground/85">
           <Point>Named as the local expert in your category&rsquo;s articles</Point>
-          <Point>Your name and link on every page and in every article</Point>
+          <Point>Your name and link on every page and in the articles that fit your expertise</Point>
         </ul>
         <p className="mt-4 text-sm">
           <span className="font-semibold text-palm">$79 a month</span>{' '}

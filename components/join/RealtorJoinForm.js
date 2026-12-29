@@ -9,7 +9,7 @@ import { loadStripe } from './stripe-client';
 
 const GIVE = [
   'Every "See Homes for Sale" button on the site opens your own IDX search',
-  'Your name and link on every page and in every article',
+  'Your name and link on every page and in our real estate articles',
   'The top card on every community guide',
   'Featured as the local expert in at least one of our articles every month',
   'The only realtor on the site, closed to every other agent while you stay',
@@ -137,7 +137,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
           <p className="text-xs uppercase tracking-[0.22em] text-amber-300">By invitation · One realtor for {site}</p>
           <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-6xl">Be the realtor every golf buyer in {marketName} finds.</h1>
           <p className="mt-5 max-w-2xl font-serif text-xl leading-snug text-white/90 md:text-2xl">
-            One realtor per site, named as the local real estate expert on every page and in every article.
+            One realtor per site, named as the local real estate expert on every page and in our real estate articles.
           </p>
           <dl className="mt-10 grid max-w-3xl gap-4 sm:grid-cols-3">
             {[
@@ -185,7 +185,7 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
             {[
               ['Reserve your seat', `Share your details and pay your first month, $79. The ${marketName} seat is yours.`],
               ['Go live', 'Within one business day, every "See Homes for Sale" button on the site opens your IDX search.'],
-              ['Become the name', 'Your name and link go live on every page and article of the site. Buying, selling and renting contacts come straight to your email as a bonus.'],
+              ['Become the name', 'Your name and link go live on every page of the site and in our real estate articles. Buying, selling and renting contacts come straight to your email as a bonus.'],
               ['Keep your rate', 'Membership renews at $79 a month for as long as you stay.'],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">
