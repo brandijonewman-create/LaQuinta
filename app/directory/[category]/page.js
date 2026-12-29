@@ -8,7 +8,7 @@ import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ListingLogo from '@/components/shared/listing-logo';
 import { site } from '@/lib/site-config';
 import { DIRECTORY_UPDATED } from '@/lib/directory-listings';
-import { categoriesWithListings, getCategory, groupOf, listingsFor, logoFor, websiteFor } from '@/lib/directory';
+import { categoriesWithListings, getCategory, groupOf, listingsFor, logoFor, phoneFor, streetFor, websiteFor } from '@/lib/directory';
 
 // One page per directory category (Dec 8, 2026), so a reader sees one kind of
 // business at a time instead of every listing on one page.
@@ -41,12 +41,13 @@ function listingSchema(l) {
     description: l.description,
     ...(websiteFor(l) ? { url: websiteFor(l) } : {}),
     ...(logo ? { logo } : {}),
+    ...(phoneFor(l) ? { telephone: phoneFor(l) } : {}),
     address: {
       '@type': 'PostalAddress',
-      ...(l.street ? { streetAddress: l.street } : {}),
+      ...(streetFor(l) ? { streetAddress: streetFor(l) } : {}),
       addressLocality: l.city,
       addressRegion: 'CA',
-      ...(l.zip ? { postalCode: l.zip } : {}),
+      ...(l.paid && l.zip ? { postalCode: l.zip } : {}),
       addressCountry: 'US',
     },
   };
@@ -106,9 +107,8 @@ export default function DirectoryCategoryPage({ params }) {
                   <p className="mt-1 text-sm text-foreground/65">{l.description}</p>
                 </div>
               </div>
-              {l.street ? (
-                <p className="mt-4 text-sm text-foreground/70">{l.street}, {l.city}</p>
-              ) : null}
+              {streetFor(l) || l.city ? <p className="mt-4 text-sm text-foreground/70">{[streetFor(l), l.city].filter(Boolean).join(', ')}</p> : null}
+              {phoneFor(l) ? <a href={`tel:${phoneFor(l).replace(/[^\d+]/g, '')}`} className="mt-2 text-sm underline underline-offset-4">{phoneFor(l)}</a> : null}
               {websiteFor(l) ? (
                 <a
                   href={websiteFor(l)}
