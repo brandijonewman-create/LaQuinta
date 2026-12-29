@@ -126,7 +126,7 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
             <p className="mt-5 text-lg leading-relaxed text-ink/80">
               Most local businesses run a website that sells and a social feed that posts. Neither answers the questions your
               clients are asking. We do that for you: every article we publish answers a real question people in {marketName} are
-              searching, built to rank on Google and get cited by AI. Your name sits inside every one of those answers.
+              searching, built to rank on Google and get cited by AI. Your name sits inside the answers that fit your expertise.
             </p>
             <Claim onClaim={onClaim} light className="mt-8">Become the Answer</Claim>
           </div>
