@@ -48,7 +48,7 @@ export default function DirectoryPage() {
           <DirectorySearch index={index} categories={categories.map(({ slug, name, count }) => ({ slug, name, count }))} />
         </div>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          <a href="#add-your-business" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Add your business free</a>
+          <a href="/join/listing" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">List your business, $19 a month</a>
           <Link href="/join" className="text-palm underline decoration-gold underline-offset-4 hover:text-palm-700">Become a Collaborator</Link>
         </div>
         <RealtorHeroCard tone="light" />
@@ -96,7 +96,7 @@ export default function DirectoryPage() {
         <div className="mt-20 bg-sand-50 border border-border p-8">
           <h2 className="font-serif text-2xl text-palm">About these listings</h2>
           <p className="mt-4 text-foreground/75 leading-relaxed">
-            Every business here is located in La Quinta and offers the service shown. Last updated {updatedLabel()}. Logos are each business&rsquo;s own. A few firms based elsewhere are listed because their own websites show completed work in La Quinta golf communities. A listing here is not an endorsement. Verify licenses, insurance and references before you hire. Free listings are never paid placements. Some businesses featured on this site are Collaborators who support it. We take no referral fees.
+            Every business here is located in La Quinta and offers the service shown. Last updated {updatedLabel()}. Logos are each business&rsquo;s own. A few firms based elsewhere are listed because their own websites show completed work in La Quinta golf communities. A listing here is not an endorsement. Verify licenses, insurance and references before you hire. Paid listings show an address, phone and website link. Some businesses featured on this site are Collaborators who support it. We take no referral fees.
           </p>
           <p className="mt-4 text-foreground/75 leading-relaxed">
             Own a business here and want it added, changed or removed? Use the form below.
@@ -106,8 +106,8 @@ export default function DirectoryPage() {
 
       <div id="add-your-business" className="bg-sand-50/40 border-t border-border scroll-mt-28">
         <ContextualContactForm
-          subject="a free La Quinta directory listing"
-          eyebrow="Free Listing"
+          subject="a complimentary La Quinta directory listing"
+          eyebrow="Complimentary Listing"
           headline="Add, change or remove a listing."
           intro="Send your business name, website and a one-line description, or tell us what to change. We review every request by hand."
           questionLabel="Business name, website and a short description"
