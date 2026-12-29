@@ -8,7 +8,7 @@ import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ListingLogo from '@/components/shared/listing-logo';
 import { site } from '@/lib/site-config';
 import { DIRECTORY_UPDATED } from '@/lib/directory-listings';
-import { categoriesWithListings, getCategory, groupOf, listingsFor, logoFor } from '@/lib/directory';
+import { categoriesWithListings, getCategory, groupOf, listingsFor, logoFor, phoneFor, streetFor, websiteFor } from '@/lib/directory';
 
 // One page per directory category (Dec 8, 2026), so a reader sees one kind of
 // business at a time instead of every listing on one page.
@@ -23,7 +23,7 @@ export function generateMetadata({ params }) {
   const c = getCategory(params.category);
   if (!c) return {};
   const title = `${c.name} in La Quinta`;
-  const description = clampDescription(`${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and websites.`);
+  const description = clampDescription(`${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and services.`);
   return {
     title: fitTitle(title),
     description,
@@ -39,14 +39,15 @@ function listingSchema(l) {
     '@type': 'LocalBusiness',
     name: l.name,
     description: l.description,
-    ...(l.website ? { url: l.website } : {}),
+    ...(websiteFor(l) ? { url: websiteFor(l) } : {}),
     ...(logo ? { logo } : {}),
+    ...(phoneFor(l) ? { telephone: phoneFor(l) } : {}),
     address: {
       '@type': 'PostalAddress',
-      ...(l.street ? { streetAddress: l.street } : {}),
+      ...(streetFor(l) ? { streetAddress: streetFor(l) } : {}),
       addressLocality: l.city,
       addressRegion: 'CA',
-      ...(l.zip ? { postalCode: l.zip } : {}),
+      ...(l.paid && l.zip ? { postalCode: l.zip } : {}),
       addressCountry: 'US',
     },
   };
@@ -106,13 +107,12 @@ export default function DirectoryCategoryPage({ params }) {
                   <p className="mt-1 text-sm text-foreground/65">{l.description}</p>
                 </div>
               </div>
-              {l.street ? (
-                <p className="mt-4 text-sm text-foreground/70">{l.street}, {l.city}</p>
-              ) : null}
-              {l.website ? (
+              {streetFor(l) || l.city ? <p className="mt-4 text-sm text-foreground/70">{[streetFor(l), l.city].filter(Boolean).join(', ')}</p> : null}
+              {phoneFor(l) ? <a href={`tel:${phoneFor(l).replace(/[^\d+]/g, '')}`} className="mt-2 text-sm underline underline-offset-4">{phoneFor(l)}</a> : null}
+              {websiteFor(l) ? (
                 <a
-                  href={l.website}
-                  rel="nofollow noopener"
+                  href={websiteFor(l)}
+                  rel="sponsored nofollow noopener"
                   target="_blank"
                   className="mt-auto pt-5 inline-flex text-sm font-semibold uppercase tracking-[0.12em] text-palm underline decoration-gold underline-offset-4 hover:text-palm-700"
                 >
