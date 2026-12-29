@@ -100,17 +100,17 @@ export default function CollaboratorsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
           <div className="border border-border bg-white p-8 flex flex-col">
-            <div className="editorial-eyebrow">Free Listing</div>
-            <div className="font-serif text-4xl text-palm mt-4">$0</div>
-            <p className="text-sm text-foreground/60 mt-1">Free, always</p>
+            <div className="editorial-eyebrow">Directory Listing</div>
+            <div className="font-serif text-4xl text-palm mt-4">$19<span className="text-lg text-foreground/60"> a month</span></div>
+            <p className="text-sm text-foreground/60 mt-1">Until you cancel</p>
             <ul className="mt-6 space-y-2 text-foreground/80 text-sm flex-1">
-              <li>Your business name and a short description</li>
+              <li>Your business name, address, phone and website link, plus one article in your first month</li>
             </ul>
             <a
-              href="#free-listing"
+              href="/join/listing"
               className="mt-8 inline-flex justify-center px-6 py-3 border border-palm text-palm text-sm uppercase tracking-[0.14em] hover:bg-palm hover:text-sand-50"
             >
-              Add your business free
+              List your business
             </a>
           </div>
 
@@ -193,10 +193,10 @@ export default function CollaboratorsPage() {
 
       <div className="bg-sand-50/40 border-t border-border">
         <ContextualContactForm
-          subject="a free La Quinta listing"
-          eyebrow="Free Listing"
-          headline="Add your business free."
-          intro="Send your business name, website and a one-line description. We add free listings within one business day."
+          subject="a complimentary La Quinta listing"
+          eyebrow="Complimentary Listing"
+          headline="Request a complimentary listing."
+          intro="Send your business name, website and a one-line description. A complimentary listing shows your business name, city and description. We review every request by hand."
           questionLabel="Business name, website and a short description"
           questionPlaceholder="Example: Desert Pool Care, desertpoolcare.com, weekly pool service in La Quinta"
           submitLabel="Send my listing"

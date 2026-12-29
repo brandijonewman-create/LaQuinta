@@ -142,7 +142,7 @@ export default function DirectoryCategoryPage({ params }) {
           <div className="max-w-2xl">
             <h2 className="font-serif text-2xl text-palm">Own a La Quinta business?</h2>
             <p className="mt-2 text-foreground/75">
-              Free listings are never paid placements. A listing here is not an endorsement; verify licenses, insurance and references before you hire. Some businesses featured on this site are Collaborators who support it.
+              Paid listings show an address, phone and website link. A listing here is not an endorsement; verify licenses, insurance and references before you hire. Some businesses featured on this site are Collaborators who support it.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
