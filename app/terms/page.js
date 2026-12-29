@@ -21,6 +21,13 @@ export default function TermsPage() {
           <p>
             All market figures referenced on this site are presented as ranges. {MARKET_DISCLAIMER}
           </p>
+          <h2 className="font-serif text-2xl text-palm">Paid directory listings</h2>
+          <p>
+            A paid directory listing is $19 a month, billed monthly until you cancel. It includes your listing in the directory, a link to your website, and one article written for search engines and AI answer engines. We publish the article within the first month. Paid links are marked as sponsored in the page code.
+          </p>
+          <p>
+            When your subscription ends, we remove your listing and your website link. The article belongs to the Site and stays published. We remove your business name and link from it, and we may feature another business in that place.
+          </p>
           <p className="italic text-foreground/65 text-sm">
             Full legal language ships before public launch.
           </p>
