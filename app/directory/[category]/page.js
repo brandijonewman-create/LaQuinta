@@ -8,7 +8,7 @@ import Breadcrumbs from '@/components/shared/breadcrumbs';
 import ListingLogo from '@/components/shared/listing-logo';
 import { site } from '@/lib/site-config';
 import { DIRECTORY_UPDATED } from '@/lib/directory-listings';
-import { categoriesWithListings, getCategory, groupOf, listingsFor, logoFor } from '@/lib/directory';
+import { categoriesWithListings, getCategory, groupOf, listingsFor, logoFor, websiteFor } from '@/lib/directory';
 
 // One page per directory category (Dec 8, 2026), so a reader sees one kind of
 // business at a time instead of every listing on one page.
@@ -23,7 +23,7 @@ export function generateMetadata({ params }) {
   const c = getCategory(params.category);
   if (!c) return {};
   const title = `${c.name} in La Quinta`;
-  const description = clampDescription(`${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and websites.`);
+  const description = clampDescription(`${c.count} ${c.name.toLowerCase()} in La Quinta, CA, for golf community homeowners: names, logos and services.`);
   return {
     title: fitTitle(title),
     description,
@@ -39,7 +39,7 @@ function listingSchema(l) {
     '@type': 'LocalBusiness',
     name: l.name,
     description: l.description,
-    ...(l.website ? { url: l.website } : {}),
+    ...(websiteFor(l) ? { url: websiteFor(l) } : {}),
     ...(logo ? { logo } : {}),
     address: {
       '@type': 'PostalAddress',
@@ -109,10 +109,10 @@ export default function DirectoryCategoryPage({ params }) {
               {l.street ? (
                 <p className="mt-4 text-sm text-foreground/70">{l.street}, {l.city}</p>
               ) : null}
-              {l.website ? (
+              {websiteFor(l) ? (
                 <a
-                  href={l.website}
-                  rel="nofollow noopener"
+                  href={websiteFor(l)}
+                  rel="sponsored nofollow noopener"
                   target="_blank"
                   className="mt-auto pt-5 inline-flex text-sm font-semibold uppercase tracking-[0.12em] text-palm underline decoration-gold underline-offset-4 hover:text-palm-700"
                 >
