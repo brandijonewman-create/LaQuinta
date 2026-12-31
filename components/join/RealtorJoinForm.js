@@ -4,6 +4,7 @@
 // the day they join (Dec 26, 2026). The first realtor to pay holds the seat. We also ask for their IDX home search,
 // so our "See Homes for Sale" buttons open their listings.
 
+import { PRICE_NOTE, StruckPrice } from './JoinPrice';
 import { useEffect, useRef, useState } from 'react';
 import { loadStripe } from './stripe-client';
 
@@ -203,7 +204,8 @@ export default function RealtorJoinForm({ markets, initialMarket, siteName, apiB
         <div id="hold-seat" className="scroll-mt-24">
           <div className="rounded-2xl border-2 border-amber-500 bg-white p-6 shadow-sm md:sticky md:top-24 md:p-8">
             <p className="text-xs uppercase tracking-[0.22em] text-amber-700">Reserve the {marketName} seat</p>
-            <p className="mt-2 font-serif text-2xl leading-snug">$79 a month. Your rate is locked for life while you stay.</p>
+            <p className="mt-2 font-serif text-2xl leading-snug"><StruckPrice className="mr-2 text-ink/60" />$79 a month</p>
+            <p className="mt-2 text-base text-ink/80">{PRICE_NOTE}</p>
 
             {step === 'taken' && (
               <div className="mt-6 rounded-lg border border-ink/15 bg-sand-50 p-5">
