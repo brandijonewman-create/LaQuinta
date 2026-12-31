@@ -4,6 +4,8 @@
 // the AI section beside a club image, the Publisher with her photo, and the
 // offer on a navy band. Every word is the approved copy.
 
+import { PRICE_NOTE, StruckPrice } from './JoinPrice';
+
 const HERO = {
   image: '/images/hero/homepage-hero-golden-hour.webp',
   alt: 'A desert golf green beside a lake at sunset, with palms and the Santa Rosa Mountains behind',
@@ -59,7 +61,10 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-5">
             <Claim onClaim={onClaim} />
-            <span className="text-sm uppercase tracking-[0.18em] text-white/70">$79 a month &middot; one business per category</span>
+            <div>
+              <p className="font-serif text-3xl leading-none"><StruckPrice className="mr-3 text-white/60" />$79<span className="ml-2 font-sans text-base">a month</span></p>
+              <p className="mt-2 text-sm text-white/80">{PRICE_NOTE} One business per category.</p>
+            </div>
           </div>
           <div className="mt-12"><Credit className="text-white/50" /></div>
         </div>
@@ -179,12 +184,12 @@ export default function JoinIntro({ marketName, realtor = null, onClaim }) {
           </ul>
           <div className="mt-14 grid gap-5 sm:grid-cols-2">
             {[
-              ['monthly', 'Monthly', '$79', 'a month', 'Founding rate, locked for life', 'Claim Monthly'],
+              ['monthly', 'Monthly', '$79', 'a month', PRICE_NOTE, 'Claim Monthly'],
               ['annual', 'Annual', '$790', 'a year', 'Two months free, locked for life', 'Claim Annual'],
             ].map(([plan, name, amount, per, note, cta]) => (
               <div key={plan} className={`flex flex-col rounded-2xl p-7 ${plan === 'annual' ? 'bg-gold text-palm' : 'bg-white/5 ring-1 ring-white/20'}`}>
                 <p className={`text-xs uppercase tracking-[0.22em] ${plan === 'annual' ? 'text-palm/70' : 'text-gold'}`}>{name}</p>
-                <p className="mt-3 font-serif text-5xl leading-none">{amount}<span className="ml-2 font-sans text-base">{per}</span></p>
+                <p className="mt-3 font-serif text-5xl leading-none">{plan === 'monthly' && <StruckPrice className="mr-3 text-white/60" />}{amount}<span className="ml-2 font-sans text-base">{per}</span></p>
                 <p className={`mt-3 ${plan === 'annual' ? 'text-palm/80' : 'text-white/75'}`}>{note}</p>
                 <Claim onClaim={onClaim} plan={plan} light={plan === 'annual'} className="mt-6 w-full">{cta}</Claim>
               </div>

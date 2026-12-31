@@ -5,6 +5,7 @@
 // payment on the same page through Stripe Embedded Checkout. The longer
 // onboarding questions come after payment, optional.
 
+import { PRICE_NOTE, StruckPrice } from './JoinPrice';
 import { useEffect, useRef, useState } from 'react';
 import JoinIntro from './JoinIntro';
 import RealtorJoinForm from './RealtorJoinForm';
@@ -273,7 +274,7 @@ export default function JoinForm({ market: siteMarket = 'scottsdale', siteName =
         <div>
           <p className="text-xs uppercase tracking-[0.22em] text-gold-dark">Founding Collaborator</p>
           <h2 className="mt-3 font-serif text-3xl leading-snug text-ink md:text-4xl">Claim your category on {marketName} Golf Lifestyle</h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink/80">$79 a month or $790 a year, two months free. One business per category.</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink/80"><StruckPrice className="mr-2 text-ink/60" /><span className="font-semibold">$79 a month</span> or $790 a year, two months free. {PRICE_NOTE} One business per category.</p>
         </div>
       )}
 
