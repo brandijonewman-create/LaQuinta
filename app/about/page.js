@@ -2,6 +2,8 @@ import PageHero from '@/components/shared/page-hero';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { owner, site } from '@/lib/site-config';
+import { JsonLd } from '@/lib/json-ld';
+import { publisherPerson } from '@/lib/publisher';
 
 export const metadata = {
   title: 'About',
@@ -32,7 +34,8 @@ export default function AboutPage() {
               We publish lifestyle context: architecture, membership, and daily character. Each site has one Real Estate Collaborator, a licensed local realtor who receives every buying and selling inquiry from the site.
             </p>
 
-            <h2 className="font-serif text-3xl text-palm pt-6">Meet the owner and creator</h2>
+            <JsonLd data={{ '@context': 'https://schema.org', ...publisherPerson() }} />
+            <h2 id="publisher" className="scroll-mt-28 font-serif text-3xl text-palm pt-6">Meet the owner and creator</h2>
             <div className="flex flex-col sm:flex-row gap-6 items-start pt-1">
               <img
                 src="/images/brandi-jo-newman.jpg"

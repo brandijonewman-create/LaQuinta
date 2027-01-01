@@ -167,7 +167,7 @@ function build() {
     '- All real-estate transactions are routed to a California-licensed real estate professional.'
   );
   out.push(
-    `- The site is owned and operated by ${owner.name}. No individual name is published as author or agent.`
+    `- The site is owned and operated by ${owner.name}. Brandi Jo Newman is the Publisher.`
   );
   out.push(
     '- Content covers La Quinta, California only. Palm Desert, Rancho Mirage, Indian Wells, and Palm Springs each have their own dedicated sites in the network.'
