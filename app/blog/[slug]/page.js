@@ -20,6 +20,8 @@ import RealtorInlineForm from '@/components/blog/realtor-inline-form';
 import DecisionBrief from '@/components/blog/decision-brief';
 import RealtorFollow from '@/components/blog/realtor-follow';
 import RememberArticle from '@/components/search/remember-article';
+import { PUBLISHER } from '@/lib/publisher';
+import PublisherCard from '@/components/blog/publisher-card';
 import OpenSeat from '@/components/blog/open-seat';
 import { realtorContact } from '@/components/blog/realtor-contact';
 
@@ -130,11 +132,11 @@ export default function BlogPostPage({ params }) {
 
         {/* Byline. Every article is attributed to the site's publisher,
             rendered as plain text with a headshot (no profile link). */}
-        <div className="mt-8 flex items-center gap-3 text-sm text-foreground/70">
-          <span className="w-9 h-9 rounded-full bg-palm text-gold flex items-center justify-center font-serif text-sm flex-shrink-0" aria-hidden="true">LQ</span>
+        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground/70">
+          <img src={PUBLISHER.image} alt="" width={36} height={36} className="h-9 w-9 flex-shrink-0 rounded-full object-cover" />
           <span>
-            <span className="block text-foreground/55 text-[11px] uppercase tracking-[0.2em]">By</span>
-            <span className="block text-palm font-medium">The La Quinta Golf Lifestyle Team</span>
+            <span className="block text-foreground/55 text-[11px] uppercase tracking-[0.2em]">Published by</span>
+            <Link href={PUBLISHER.path} className="block text-palm font-medium hover:underline underline-offset-4">{PUBLISHER.name}</Link>
           </span>
           <span className="text-foreground/30">·</span>
           <span className="text-foreground/65">{formatDate(fm.date)}</span>
@@ -193,6 +195,8 @@ export default function BlogPostPage({ params }) {
         )}
 
         {/* Kathy appears only on real estate articles (Brandi Jo, Dec 19, 2026). */}
+
+        <PublisherCard />
 
         {/* The Collaborator offer sits below the FAQ, after the reader is done (Brandi Jo, Dec 19, 2026). */}
         {/* promo: false hides the Collaborator offer on a Collaborator showcase article (Brandi Jo, Dec 21, 2026). */}

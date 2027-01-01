@@ -2,6 +2,8 @@ import PageHero from '@/components/shared/page-hero';
 import RealtorHeroCard from '@/components/shared/realtor-hero-card';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
 import { owner, site } from '@/lib/site-config';
+import { JsonLd } from '@/lib/json-ld';
+import { publisherPerson } from '@/lib/publisher';
 
 export const metadata = {
   title: 'About',
@@ -32,7 +34,8 @@ export default function AboutPage() {
               We publish lifestyle context: architecture, membership, and daily character. Each site has one Real Estate Collaborator, a licensed local realtor who receives every buying and selling inquiry from the site.
             </p>
 
-            <h2 className="font-serif text-3xl text-palm pt-6">Meet the owner and creator</h2>
+            <JsonLd data={{ '@context': 'https://schema.org', ...publisherPerson() }} />
+            <h2 id="publisher" className="scroll-mt-28 font-serif text-3xl text-palm pt-6">Meet the owner and creator</h2>
             <div className="flex flex-col sm:flex-row gap-6 items-start pt-1">
               <img
                 src="/images/brandi-jo-newman.jpg"
@@ -41,7 +44,7 @@ export default function AboutPage() {
               />
               <div className="space-y-4">
                 <p>
-                  <strong className="text-palm">Brandi Jo Newman</strong> is the owner and creator of {site.name}. Golf has been the throughline of her life: from 1994 to 2003 she competed as a touring professional, playing across six continents.
+                  <strong className="text-palm">Brandi Jo Newman</strong> is the owner and creator of {site.name}. Golf has been the throughline of her life: from 1994 to 2005 she competed as a touring professional, playing across six continents.
                 </p>
                 <p>
                   She has spent three decades building financial services and marketing businesses, and created the Golf Lifestyle Network to give serious buyers an honest, community-by-community read on the places golfers want to live, written before a single showing is arranged. La Quinta is one of the network&rsquo;s live markets, alongside Scottsdale and Palm Beach.

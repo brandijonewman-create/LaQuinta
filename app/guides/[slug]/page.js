@@ -14,7 +14,7 @@ import { getGuide, getGuideSlugs } from '@/lib/blog';
 import { mdxComponents } from '@/components/mdx-components';
 import { JsonLd, articleSchema, faqSchema, breadcrumbSchema } from '@/lib/json-ld';
 import { GUIDE_PREVIEW_COPY } from '@/lib/content/thin-page-copy';
-import { author } from '@/lib/site-config';
+import { PUBLISHER } from '@/lib/publisher';
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -77,11 +77,11 @@ export default function GuidePage({ params }) {
 
         {/* Byline, every guide is authored by the site's publisher until
             additional strategic partners contribute. */}
-        <div className="mt-8 flex items-center gap-3 text-sm text-foreground/70">
-          <span className="w-9 h-9 rounded-full bg-palm text-gold flex items-center justify-center font-serif text-sm flex-shrink-0" aria-hidden="true">LQ</span>
+        <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-foreground/70">
+          <img src={PUBLISHER.image} alt="" width={36} height={36} className="h-9 w-9 flex-shrink-0 rounded-full object-cover" />
           <span>
-            <span className="block text-foreground/55 text-[11px] uppercase tracking-[0.2em]">By</span>
-            <span className="block text-palm font-medium">The La Quinta Golf Lifestyle Team</span>
+            <span className="block text-foreground/55 text-[11px] uppercase tracking-[0.2em]">Published by</span>
+            <Link href={PUBLISHER.path} className="block text-palm font-medium hover:underline underline-offset-4">{PUBLISHER.name}</Link>
           </span>
           {fm.date ? (
             <>
