@@ -14,7 +14,8 @@ export const mdxComponents = {
   ul: (props) => <ul className="list-disc pl-6 my-5 space-y-2 text-foreground/80 leading-[1.7]" {...props} />,
   ol: (props) => <ol className="list-decimal pl-6 my-5 space-y-2 text-foreground/80 leading-[1.7]" {...props} />,
   li: (props) => <li className="pl-1" {...props} />,
-  a:  ({ href = '#', ...props }) => (
+  // A link to the switched-off directory renders as plain text.
+  a:  ({ href = '#', ...props }) => /^(https?:\/\/[^/]+golflifestyle\.com)?\/directory(?=[/?#]|$)/.test(href) ? <span>{props.children}</span> : (
     <Link href={href} className="text-terracotta hover:text-palm underline underline-offset-2 decoration-terracotta/40" {...props} />
   ),
   blockquote: (props) => (

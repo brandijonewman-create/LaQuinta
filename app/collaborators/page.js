@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import PageHero from '@/components/shared/page-hero';
 import Breadcrumbs from '@/components/shared/breadcrumbs';
-import ContextualContactForm from '@/components/contextual-contact-form';
 import { site } from '@/lib/site-config';
 import { partner, partnerIsSigned } from '@/lib/exclusive-partner';
 
@@ -49,7 +48,7 @@ const faqs = [
   },
   {
     q: 'What happens after I pay?',
-    a: 'We email you to collect your logo, photos and business details, then publish your listing and schedule your first article.',
+    a: 'We email you to collect your logo, photos and business details, then schedule your first article.',
   },
   {
     q: 'Do you take referral fees or sell ads?',
@@ -98,22 +97,7 @@ export default function CollaboratorsPage() {
       <section id="plans" className="container py-16 lg:py-24">
         <Breadcrumbs items={[{ label: 'Collaborators' }]} />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
-          <div className="border border-border bg-white p-8 flex flex-col">
-            <div className="editorial-eyebrow">Directory Listing</div>
-            <div className="font-serif text-4xl text-palm mt-4">$19<span className="text-lg text-foreground/60"> a month</span></div>
-            <p className="text-sm text-foreground/60 mt-1">Until you cancel</p>
-            <ul className="mt-6 space-y-2 text-foreground/80 text-sm flex-1">
-              <li>Your business name, address, phone and website link, plus one article in your first month</li>
-            </ul>
-            <a
-              href="/join/listing"
-              className="mt-8 inline-flex justify-center px-6 py-3 border border-palm text-palm text-sm uppercase tracking-[0.14em] hover:bg-palm hover:text-sand-50"
-            >
-              List your business
-            </a>
-          </div>
-
+        <div className="grid grid-cols-1 gap-8 mt-10 max-w-xl">
           <div className="border-2 border-gold bg-sand-50 p-8 flex flex-col">
             <div className="editorial-eyebrow">Founding Collaborator</div>
             <div className="font-serif text-4xl text-palm mt-4">
@@ -191,18 +175,6 @@ export default function CollaboratorsPage() {
         </div>
       </section>
 
-      <div className="bg-sand-50/40 border-t border-border">
-        <ContextualContactForm
-          subject="a complimentary La Quinta listing"
-          eyebrow="Complimentary Listing"
-          headline="Request a complimentary listing."
-          intro="Send your business name, website and a one-line description. A complimentary listing shows your business name, city and description. We review every request by hand."
-          questionLabel="Business name, website and a short description"
-          questionPlaceholder="Example: Desert Pool Care, desertpoolcare.com, weekly pool service in La Quinta"
-          submitLabel="Send my listing"
-          formId="free-listing"
-        />
-      </div>
     </>
   );
 }

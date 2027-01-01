@@ -2,8 +2,6 @@
 import { communities, architects } from '@/lib/site-config';
 import { getAllPosts, getAllGuides } from '@/lib/blog';
 import { getLifestyleSlugs, getLifestylePage } from '@/lib/content/lifestyle-content';
-import { categoriesWithListings } from '@/lib/directory';
-import { WORDS } from '@/lib/search-words';
 import { wordsOf } from '@/lib/site-search';
 
 export const dynamic = 'force-static';
@@ -34,7 +32,6 @@ export async function GET() {
     ['Compare Communities', '/compare', 'Golf communities side by side.'],
     ['Calendar', '/calendar', 'A new subject every day.'],
   ]) add('guide', n, h, s, '');
-  for (const c of categoriesWithListings()) add('service', c.title || c.name, `/directory/${c.slug}`, 'La Quinta directory', text([c.name, c.includes, WORDS[c.slug]]));
   const seen = new Set();
   return Response.json(rows.filter((r) => !seen.has(r.h) && seen.add(r.h)), { headers: { 'X-Robots-Tag': 'noindex' } });
 }
