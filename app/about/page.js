@@ -44,7 +44,7 @@ export default function AboutPage() {
               />
               <div className="space-y-4">
                 <p>
-                  <strong className="text-palm">Brandi Jo Newman</strong> is the owner and creator of {site.name}. Golf has been the throughline of her life: from 1994 to 2003 she competed as a touring professional, playing across six continents.
+                  <strong className="text-palm">Brandi Jo Newman</strong> is the owner and creator of {site.name}. Golf has been the throughline of her life: from 1994 to 2005 she competed as a touring professional, playing across six continents.
                 </p>
                 <p>
                   She has spent three decades building financial services and marketing businesses, and created the Golf Lifestyle Network to give serious buyers an honest, community-by-community read on the places golfers want to live, written before a single showing is arranged. La Quinta is one of the network&rsquo;s live markets, alongside Scottsdale and Palm Beach.
