@@ -30,6 +30,15 @@ const nextConfig = {
     maxInactiveAge: 10000,
     pagesBufferLength: 2,
   },
+  // Jan 1 2027 (Brandi Jo: "Remove the directories."): /directory answers 404 and
+  // the $19 listing page goes to the Collaborator seats. The pages and listings
+  // stay in the code. To bring the directory back, revert that release.
+  async rewrites() {
+    return { beforeFiles: [
+      { source: '/directory', destination: '/__directory-off' },
+      { source: '/directory/:path*', destination: '/__directory-off' },
+    ] };
+  },
   async headers() {
     return [
       {
@@ -51,6 +60,7 @@ const nextConfig = {
   // https://www.laquintagolflifestyle.com/* are evicted.
   async redirects() {
     return [
+      { source: '/join/listing', destination: '/join', permanent: false },
       { source: '/lifestyle/fritz-burns-park', destination: '/lifestyle/la-quinta-golf-season', permanent: true },
       { source: '/lifestyle/bear-creek-trail', destination: '/lifestyle/resort-and-public-golf', permanent: true },
       { source: '/lifestyle/old-town-la-quinta', destination: '/lifestyle/private-club-life', permanent: true },

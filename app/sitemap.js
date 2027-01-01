@@ -20,8 +20,6 @@
 import { site, communities, architects, market } from '@/lib/site-config';
 import { getAllPosts, getAllGuides } from '@/lib/blog';
 import { getLifestyleSlugs, getLifestylePage } from '@/lib/content/lifestyle-content';
-import { categoriesWithListings } from '@/lib/directory';
-import { DIRECTORY_UPDATED } from '@/lib/directory-listings';
 import { PROFILES } from '@/lib/collaborator-profiles';
 
 // Homes-for-sale filter landing pages that resolve today. Kept in lock-step
@@ -59,7 +57,6 @@ const STATIC_PAGES = [
   '/privacy',
   '/terms',
   '/collaborators',
-  '/directory',
   '/calendar',
 ];
 
@@ -99,7 +96,6 @@ const PAGE_LAST_MODIFIED = {
   '/privacy':              '2026-06-08',
   '/terms':                '2026-06-08',
   '/collaborators':        '2026-12-01',
-  '/directory':            '2026-12-08',
 };
 
 // Per-slug overrides for detail pages whose underlying source isn't a dated
@@ -251,11 +247,6 @@ export default function sitemap() {
       url: abs(path),
       lastModified,
     });
-  }
-
-  // ---- Directory category pages (Dec 8, 2026) ---------------------------
-  for (const c of categoriesWithListings()) {
-    entries.push({ url: abs(`/directory/${c.slug}`), lastModified: parseDate(DIRECTORY_UPDATED) });
   }
 
   // ---- Collaborator profile pages (Dec 21, 2026) -------------------------

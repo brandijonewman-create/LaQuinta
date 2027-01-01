@@ -16,7 +16,6 @@ import { owner, author, site, market } from '@/lib/site-config';
 import { partner } from '@/lib/exclusive-partner';
 import ArticlePromoCards from '@/components/promo/article-promo-cards';
 import { featuredServiceFor } from '@/lib/featured-service';
-import { getCategory } from '@/lib/directory';
 import RealtorInlineForm from '@/components/blog/realtor-inline-form';
 import DecisionBrief from '@/components/blog/decision-brief';
 import RealtorFollow from '@/components/blog/realtor-follow';
@@ -84,7 +83,7 @@ export default function BlogPostPage({ params }) {
   const featured = service ? {
     service,
     place: market.region,
-    directoryHref: getCategory(service.dir) ? `/directory/${service.dir}` : null,
+    directoryHref: null,
     collaborator: service.realtor && partner.status === 'signed' && partner.signed?.name
       ? { name: partner.signed.name, url: partner.signed.idxUrl || partner.signed.website || null }
       : null,

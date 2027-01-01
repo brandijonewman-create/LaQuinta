@@ -126,7 +126,6 @@ export default function SearchPage({ latest, experts, place }) {
 
       {!asked && <Titles heading="Articles you read" items={read.slice(0, 10)} />}
       {(!asked || (rows && !results.length)) && <Titles heading="Newest articles" items={latest} />}
-      <p className="mt-10 text-sm text-palm/75">Looking for a business by name? <Link href="/directory" className="text-terracotta-dark underline underline-offset-4">Search the directory</Link></p>
     </div>
   );
 }
