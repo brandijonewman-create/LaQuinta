@@ -9,7 +9,7 @@
   },
   "entries": [
     {"date": "2027-01-01", "id": "collecting-your-first-gallery-piece", "group": "Art and taste", "title": "Collecting your first gallery piece", "line": "How to walk in, what to ask and when to trust your eye.", "seat": "Art galleries", "slug": "buy-your-first-piece-of-art-la-quinta-home"},
-    {"date": "2027-01-02", "id": "a-chef-in-your-kitchen", "group": "Art and taste", "title": "A chef in your kitchen", "line": "What to ask before you hand over the stove for a dinner party.", "seat": "Private chefs"},
+    {"date": "2027-01-02", "id": "a-chef-in-your-kitchen", "slug": "what-to-ask-a-private-chef-la-quinta-dinner-party", "group": "Art and taste", "title": "A chef in your kitchen", "line": "What to ask before you hand over the stove for a dinner party.", "seat": "Private chefs"},
     {"date": "2027-01-03", "id": "the-household-balance-sheet", "group": "Money", "title": "The household balance sheet", "line": "One page that shows a couple where they stand.", "seat": "Wealth management"},
     {"date": "2027-01-04", "id": "collector-cars-at-home", "group": "Drive and fly", "title": "Collector cars at home", "line": "Storage, climate, a lift. A garage built around the car.", "seat": "Classic car restoration"},
     {"date": "2027-01-05", "id": "one-button-for-everything", "group": "Home", "title": "One button for everything", "line": "Lights, shades, music, locks. Smart homes that stay simple.", "seat": "Home automation and security"},
